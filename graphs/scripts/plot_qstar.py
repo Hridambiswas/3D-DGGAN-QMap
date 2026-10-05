@@ -126,15 +126,15 @@ def fig_subjects():
                        label=name if j == 0 else None)
             xt.append(x)
             xl.append(f"{ORGAN_TITLE[o]}\n{name}")
-    ref_line(ax, 0.05, "5% target", where="right-above")
+    ax.axhline(0.05, color=MUTED, lw=0.8, zorder=2, label="5% target")
     ax.set_xticks(xt)
     ax.set_xticklabels(xl, fontsize=6.5)
     ax.set_ylabel("false-cluster rate per subject")
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     h, l = ax.get_legend_handles_labels()
-    order = [l.index(n) for n in ("published", "Q*", "exact 5% rule, 90% range")]
+    order = [l.index(n) for n in ("published", "Q*", "exact 5% rule, 90% range", "5% target")]
     ax.legend([h[i] for i in order], [l[i] for i in order], loc="lower left", bbox_to_anchor=(0, 1.0),
-              ncol=3, fontsize=6.5, handletextpad=0.3, columnspacing=1.0, borderaxespad=0.2)
+              ncol=2, fontsize=6.5, handletextpad=0.3, columnspacing=1.0, borderaxespad=0.2)
     ax.grid(axis="x", visible=False)
     fig.tight_layout()
     save(fig, "calibration_subjects", OUT, paper=True)
