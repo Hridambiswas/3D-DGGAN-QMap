@@ -2,9 +2,11 @@
 Figures of the Q* studies on native-resolution crops (qstar/study_native.py):
 
   calibration_fwer        false-cluster rate on lesion-free volumes per rule
-                          and organ, exact 95% intervals, 5% target
-  calibration_subjects    each subject's false-cluster rate, published rule
-                          against Q*: the spread a 6-map threshold leaves
+                          and organ, 95% intervals over subjects, 5% target
+                          (_warp: 2 mm warp; _replication: five null sets)
+  calibration_subjects    each subject's false-cluster rate over all its null
+                          sets, published rule against Q*, with the range a
+                          rule exactly at 5% would show
   detection_by_contrast   detection rate and Dice against lesion contrast
   misalignment            detected-to-true volume ratio under a 2 mm warp
 
@@ -41,28 +43,36 @@ def records(study, organ):
 
 
 def fig_calibration(S):
-    organs = [o for o in ORGANS if S.get(o, {}).get("calibration", {}).get("tau0")]
-    if not organs:
-        return
-    for cond, tag in (("tau0", ""), ("tau3_warp2", "_warp")):
+    """Intervals resample subjects (a null set's test volumes share its
+    threshold); the replication panel pools every null set of a subject."""
+    blocks = [("tau0", "", lambda o: S[o]["calibration"].get("tau0", {}).get("fwer", {}), RULES),
+              ("tau3_warp2", "_warp", lambda o: S[o]["calibration"].get("tau3_warp2", {}).get("fwer", {}),
+               RULES),
+              ("replication", "_replication", lambda o: S[o].get("replication", {}),
+               [r for r in RULES if r[0] in ("cluster", "maxstat", "published")])]
+    for cond, tag, get, rules in blocks:
+        organs = [o for o in ORGANS if S.get(o, {}).get("calibration", {}).get("tau0") and get(o)]
+        if not organs:
+            continue
         fig, axes = plt.subplots(1, len(organs), figsize=(2.4 * len(organs) + 0.9, 2.3), sharey=True,
                                  squeeze=False)
         for ax, o in zip(axes[0], organs):
-            f = S[o]["calibration"].get(cond, {}).get("fwer", {})
-            ax.set_xlim(-0.6, len(RULES) - 0.4)
+            f = get(o)
+            ax.set_xlim(-0.6, len(rules) - 0.4)
             ax.set_ylim(0, 0.32)
-            for i, (key, _) in enumerate(RULES):
+            for i, (key, _) in enumerate(rules):
                 if key not in f:
                     continue
                 r = f[key]
                 bar(ax, i, r["rate"], 0.56, BLUE if key == "cluster" else DEEMPH)
-                whisker(ax, i, r["cp"][0], min(r["cp"][1], 0.32))
+                lo, hi = r.get("subject_boot", r["cp"])
+                whisker(ax, i, lo, min(hi, 0.32))
             ax.axhline(0.05, color=MUTED, lw=0.8, zorder=1)
             ax.set_yticks([0, 0.05, 0.1, 0.2, 0.3])
-            ax.set_xticks(range(len(RULES)))
-            ax.set_xticklabels([n for _, n in RULES], rotation=35, ha="right")
+            ax.set_xticks(range(len(rules)))
+            ax.set_xticklabels([n for _, n in rules], rotation=35, ha="right")
             n = f.get("cluster", {}).get("n", 0)
-            ax.set_title(f"{ORGAN_TITLE[o]}  ({n} lesion-free volumes)", loc="left")
+            ax.set_title(f"{ORGAN_TITLE[o]}  ({n:,} lesion-free volumes)", loc="left")
             ax.grid(axis="x", visible=False)
         axes[0][0].set_ylabel("volumes with a false cluster\n(target 5%)")
         axes[0][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
@@ -70,19 +80,45 @@ def fig_calibration(S):
         save(fig, f"calibration_fwer{tag}", OUT, paper=(cond == "tau0"))
 
 
+def subject_sets(o):
+    """Each subject's null sets at tau 0: the calibration's own and, once the
+    replication covers every subject, the replication's."""
+    cal = {r["sid"]: r["conditions"]["tau0"]["fwer"] for r in records("calibration", o)}
+    rep = {r["sid"]: [s["fwer"] for s in r["sets"]] for r in records("replication", o)}
+    if cal and set(rep) >= set(cal):
+        return {sid: [f] + rep[sid] for sid, f in cal.items()}
+    return {sid: [f] for sid, f in cal.items()}
+
+
+def exact_rule_band(n_sets, tests=10, n_null=39, alpha=0.05, q=(0.05, 0.95), draws=200_000):
+    """Range of a subject's rate for a rule exactly at alpha whose threshold
+    is the order statistic of n_null maps: each null set's conditional rate
+    is Beta(N + 1 - k, k), its test volumes binomial given it."""
+    k = int(np.ceil((n_null + 1) * (1 - alpha)))
+    rng = np.random.default_rng(1)
+    F = rng.beta(n_null + 1 - k, k, (draws, n_sets))
+    rate = rng.binomial(tests, F).sum(1) / (tests * n_sets)
+    return np.quantile(rate, q)
+
+
 def fig_subjects():
-    data = {o: records("calibration", o) for o in ORGANS}
-    data = {o: r for o, r in data.items() if r}
+    data = {o: subject_sets(o) for o in ORGANS}
+    data = {o: d for o, d in data.items() if d}
     if not data:
         return
-    fig, ax = plt.subplots(figsize=(3.5, 2.4))
+    fig, ax = plt.subplots(figsize=(3.5, 2.5))
     rng = np.random.default_rng(0)
     xt, xl = [], []
-    for j, (o, recs) in enumerate(data.items()):
+    for j, (o, subj) in enumerate(data.items()):
+        n_sets = len(next(iter(subj.values())))
         for k, (key, color, name) in enumerate((("published", DEEMPH, "published"),
                                                 ("cluster", BLUE, "Q*"))):
-            v = np.array([np.mean(r["conditions"]["tau0"]["fwer"][key]) for r in recs])
+            v = np.array([np.mean([f for s in sets for f in s[key]]) for sets in subj.values()])
             x = j * 2.6 + k
+            if key == "cluster":
+                lo, hi = exact_rule_band(n_sets)
+                ax.fill_between([x - 0.4, x + 0.4], lo, hi, color=DEEMPH, alpha=0.35, linewidth=0,
+                                zorder=1, label="exact 5% rule, 90% range" if j == 0 else None)
             ax.scatter(x + rng.uniform(-0.18, 0.18, len(v)), v, s=14, color=color,
                        edgecolor="#fcfcfb", linewidth=0.6, zorder=3,
                        label=name if j == 0 else None)
@@ -93,7 +129,10 @@ def fig_subjects():
     ax.set_xticklabels(xl, fontsize=6.5)
     ax.set_ylabel("false-cluster rate per subject")
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-    ax.legend(loc="upper left")
+    h, l = ax.get_legend_handles_labels()
+    order = [l.index(n) for n in ("published", "Q*", "exact 5% rule, 90% range")]
+    ax.legend([h[i] for i in order], [l[i] for i in order], loc="lower left", bbox_to_anchor=(0, 1.0),
+              ncol=3, fontsize=6.5, handletextpad=0.3, columnspacing=1.0, borderaxespad=0.2)
     ax.grid(axis="x", visible=False)
     fig.tight_layout()
     save(fig, "calibration_subjects", OUT, paper=True)
@@ -109,7 +148,7 @@ def fig_detection(S):
         return
     deltas = ("0.05", "0.1", "0.2")
     fig, axes = plt.subplots(2, len(organs), figsize=(2.4 * len(organs) + 0.6, 4.0), sharex=True,
-                             squeeze=False)
+                             sharey="row", squeeze=False)
     for j, o in enumerate(organs):
         pc = S[o]["detection"]["per_config"]
         for key, name, color in DET:
@@ -123,10 +162,10 @@ def fig_detection(S):
             axes[0][j].plot(x, det, color=color, label=name, **marker_kw(color))
             axes[1][j].plot(x, dice, color=color, label=name, **marker_kw(color))
         axes[0][j].set_title(ORGAN_TITLE[o], loc="left")
-        axes[0][j].set_ylim(-0.03, 1.03)
-        axes[1][j].set_ylim(-0.02, max(0.8, axes[1][j].get_ylim()[1]))
         axes[1][j].set_xlabel("lesion contrast Δ (window units)")
         axes[1][j].set_xticks([0.05, 0.1, 0.2])
+    axes[0][0].set_ylim(-0.03, 1.03)
+    axes[1][0].set_ylim(-0.02, max(0.6, max(a.get_ylim()[1] for a in axes[1])))
     axes[0][0].set_ylabel("detection rate")
     axes[0][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     axes[1][0].set_ylabel("Dice")
@@ -151,7 +190,9 @@ def fig_misalignment(S):
         vals = [m[k]["ratio"]["median"] if k in m else np.nan for k, _ in MIS]
         ax.set_xlim(-0.6, len(MIS) - 0.4)
         ax.set_yscale("log")
-        ax.set_ylim(0.3, 300)
+        ax.set_ylim(0.3, 3000)
+        ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:g}"))
+        ax.yaxis.set_minor_locator(plt.NullLocator())
         for i, v in enumerate(vals):
             if np.isfinite(v):
                 ax.bar(i, v, 0.56, color=BLUE if i == 3 else DEEMPH, linewidth=0)
