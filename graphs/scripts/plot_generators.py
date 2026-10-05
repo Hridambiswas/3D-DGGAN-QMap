@@ -14,7 +14,7 @@ import os
 import numpy as np
 import matplotlib.pyplot as plt
 
-from style import (setup, save, ref_line, fit_ylim, marker_kw, ROOT, BLUE, ORANGE, AQUA, INK2,
+from style import (setup, save, ref_line, fit_ylim, marker_kw, ROOT, BLUE, ORANGE, AQUA, YELLOW, INK2,
                    ORGAN_TITLE)
 
 HU = {"liver": 320, "spine": 1400, "brain": 200}
@@ -27,7 +27,8 @@ RUNS = {
               ("r2 Adam", "r2/spine_adam", BLUE)],
     "brain": [("first run (105 vol., sagittal)", "v1/brain", AQUA),
               ("r2 RMSprop", "r2/brain_rmsprop", ORANGE),
-              ("r2 Adam", "r2/brain_adam", BLUE)]}
+              ("r2 Adam", "r2/brain_adam", BLUE),
+              ("r2 RMSprop, 52 vol.", "r2/brain_rmsprop_half", YELLOW)]}
 METRICS = {"ssim_fg": ("held-out in-body SSIM", 1.0), "mae_fg": ("held-out in-body MAE (HU)", None)}
 
 
@@ -83,7 +84,7 @@ def main():
             ax.legend(loc="lower right" if metric == "ssim_fg" else "upper right")
             save(fig, f"heldout_{metric}_by_epoch", os.path.join(ROOT, "graphs", organ))
     # manuscript: SSIM for the three organs side by side
-    fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.3))
+    fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.55))
     for ax, (organ, runs) in zip(axes, data.items()):
         panel(ax, organ, "ssim_fg", runs)
     axes[0].set_ylabel("held-out in-body SSIM")
@@ -91,9 +92,9 @@ def main():
     for ax in axes:
         for h, l in zip(*ax.get_legend_handles_labels()):
             handles.setdefault(l.split(" (")[0], h)
-    fig.legend(handles.values(), handles.keys(), loc="lower center", ncol=3,
-               bbox_to_anchor=(0.5, -0.08))
-    fig.tight_layout()
+    fig.legend(handles.values(), handles.keys(), loc="lower center", ncol=len(handles),
+               bbox_to_anchor=(0.5, 0.0), columnspacing=1.2)
+    fig.tight_layout(rect=(0, 0.09, 1, 1))
     save(fig, "generators_heldout", os.path.join(ROOT, "graphs", "generators"), paper=True)
     print("wrote held-out curves for", ", ".join(o for o, r in data.items() if r))
 
