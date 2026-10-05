@@ -1,0 +1,21 @@
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+ & model (training & held-out & MAE & PSNR & beats & gap \\
+organ & volumes) & SSIM & (HU) & (dB) & NN (\%) & (dB) \\
+\midrule
+Liver & mean training volume & 0.128 & 68 & 12.22 & -- & -- \\
+ & first run (140, sag.) & 0.143 & 67 & 12.71 & 94 & +5.5 \\
+ & RMSprop (783) & 0.207 & 58 & 13.98 & 100 & +3.5 \\
+ & Adam (783) & 0.225 & 57 & 14.01 & 100 & +4.4 \\
+\addlinespace
+Spine & mean training volume & 0.273 & 113 & 21.26 & -- & -- \\
+ & first run (128, sag.) & 0.272 & 115 & 22.40 & 83 & +3.8 \\
+\addlinespace
+Brain & mean training volume & 0.327 & 20 & 20.90 & -- & -- \\
+ & first run (105, sag.) & 0.375 & 17 & 22.41 & 100 & +4.1 \\
+ & Adam (105) & 0.401 & 18 & 22.62 & 100 & +5.1 \\
+ & RMSprop (105) & 0.407 & 17 & 23.07 & 100 & +3.6 \\
+ & RMSprop (52) & 0.379 & 18 & 22.68 & 100 & +2.4 \\
+\bottomrule
+\end{tabular}
