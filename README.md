@@ -10,10 +10,14 @@ explicit anomaly set with a stated error level: a mask-restricted window in
 millimetres, deformation-tolerant matching, a Monte-Carlo null, false-discovery
 control and a cluster-extent threshold.
 
-**Status:** manuscript under revision for IEEE Journal of Biomedical and
-Health Informatics. The draft that started the revision is in
-[`paper/manuscript`](paper/manuscript); the review that drives the revision is
-in [`qstar/FINDINGS.md`](qstar/FINDINGS.md).
+**Status:** revised manuscript and supplement for the IEEE Journal of
+Biomedical and Health Informatics in [`paper/revision`](paper/revision)
+(`main.pdf`, `supplementary.pdf`; what is left before submission is in
+[`SUBMISSION_CHECKLIST.md`](paper/revision/SUBMISSION_CHECKLIST.md)). The draft
+that started the revision is in [`paper/manuscript`](paper/manuscript), the
+review that drove it in [`qstar/FINDINGS.md`](qstar/FINDINGS.md), and every
+change in [`CHANGES.md`](paper/revision/CHANGES.md). The spine generator is
+still being retrained.
 
 ## Repository layout
 
@@ -41,18 +45,29 @@ corrupted copies of the reference, converts it to an empirical p-value by
 its rank among the pooled leave-one-out null maps, forms clusters at
 p < 0.001, and reports those larger than the second-largest leave-one-out
 maximum: if the maps are exchangeable, the chance of reporting any false
-cluster is at most 5% (Proposition 1 of the revision). Q\*-G does the same on
-real generator output, with a null learned from the generator's errors on
-unseen patients and a split-conformal threshold.
+cluster is at most 5% (Proposition 1 of the revision). The same calibration
+combines SSIM with a local intensity difference by a per-voxel maximum, and
+Q\*-G does it on real generator output, with a null learned from the
+generator's errors on unseen patients and a split-conformal threshold.
 
-| lesion-free volumes with a false cluster (30 subjects × 10 volumes) | liver | spine |
-|---|---|---|
-| rule of the draft (normal-theory p, BH clusters, 6 null maps) | 8.3% | 13.3% |
-| **Q\*** | **3.0%** | **2.7%** |
+| lesion-free volumes with a false cluster (30 subjects × 5 null sets × 10 volumes) | liver | spine | brain |
+|---|---|---|---|
+| rule of the draft (normal-theory p, BH clusters, 6 null maps) | 9.8% | 12.7% | 11.6% |
+| **Q\*** | **5.1%** | **4.1%** | **4.7%** |
 
-On real reconstructions of 83 unseen livers, the draft's corruption null
-flags 100% of tissue; Q\*-G reports a false cluster for 4.8% of patients.
-Full results, including brain, are generated into the revised manuscript.
+- Intensity lesions (9 sizes and contrasts): SSIM alone detects 74%, the
+  local intensity difference 96%, the calibrated combination 96%.
+- Failures that keep the local mean (lost texture, checkerboard artefacts):
+  the intensity difference is blind; SSIM and the combination see them.
+- With a lesion present, BH-formed clusters report false clusters far from
+  it in 60–67% of volumes; Q\* in 4%.
+- Real reconstructions: the draft's corruption null flags 99–100% of tissue;
+  Q\*-G reports a false cluster for 4.8% of 83 unseen livers and 4.7% of 64
+  unseen brains, and localizes erased 15 mm lesions in 48% (liver) and 55%
+  (brain) of patients.
+
+Every number of the manuscript is generated from the result files by
+`paper/revision/make_tables.py`.
 
 ## Generators: held-out reconstruction G(E(x))
 
@@ -74,6 +89,7 @@ training volume, and retrieving the closest training volume.
 | brain | first run (105 volumes, sagittal) | 0.375 | 0.087 (17 HU) | 22.41 |
 | brain | r2 Adam | 0.401 | 0.088 (18 HU) | 22.62 |
 | brain | **r2 RMSprop** | **0.407** | **0.083 (17 HU)** | **23.07** |
+| brain | r2 RMSprop, 52 volumes (for Q\*-G) | 0.379 | 0.089 (18 HU) | 22.68 |
 
 The first spine generator does not beat the mean volume; spine is being
 retrained with the r2 settings. Brain checkpoints were selected on the same
