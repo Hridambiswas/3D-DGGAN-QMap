@@ -44,13 +44,19 @@ def records(study, organ):
     return [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
 
 
+def complete_replication(S, o):
+    """The replication summary once it covers every calibration subject."""
+    r = S[o].get("replication", {})
+    return r if r and r.get("subjects") == S[o]["calibration"].get("subjects") else {}
+
+
 def fig_calibration(S):
     """Intervals resample subjects (a null set's test volumes share its
     threshold); the replication panel pools every null set of a subject."""
     blocks = [("tau0", "", lambda o: S[o]["calibration"].get("tau0", {}).get("fwer", {}), RULES),
               ("tau3_warp2", "_warp", lambda o: S[o]["calibration"].get("tau3_warp2", {}).get("fwer", {}),
                RULES),
-              ("replication", "_replication", lambda o: S[o].get("replication", {}),
+              ("replication", "_replication", lambda o: complete_replication(S, o),
                [r for r in RULES if r[0] in ("cluster", "maxstat", "published")])]
     for cond, tag, get, rules in blocks:
         organs = [o for o in ORGANS if S.get(o, {}).get("calibration", {}).get("tau0") and get(o)]
