@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+run & vol. & axis & optim. & $\eta_G$ & $\eta_D$ & $\eta_E$ & batch & $n_\mathrm{crit}$ & $\alpha_\mathrm{rec}$ & adv.\ norm. & EMA & epochs \\
+\midrule
+r2\_brain\_adam & 105 & axial & adam & 0.0001 & 0.0004 & 1e-05 & 4 & 2 & 3 & 1 & 0.999 & 400 \\
+r2\_brain\_rmsprop & 105 & axial & rmsprop & 2e-05 & 2e-05 & 2e-06 & 4 & 2 & 3 & 1 & 0.999 & 400 \\
+r2\_brain\_rmsprop\_half & 52 & axial & rmsprop & 2e-05 & 2e-05 & 2e-06 & 4 & 2 & 3 & 1 & 0.999 & 400 \\
+r2\_liver\_adam & 783 & axial & adam & 0.0001 & 0.0004 & 1e-05 & 4 & 2 & 3 & 1 & 0.999 & 400 \\
+r2\_liver\_rmsprop & 783 & axial & rmsprop & 2e-05 & 2e-05 & 2e-06 & 4 & 2 & 3 & 1 & 0.999 & 400 \\
+v1\_brain & 105 & sag. & rmsprop & 2e-05 & 2e-05 & 2e-06 & 4 & 2 & 3 & 1 & -- & 400 \\
+v1\_liver & 140 & sag. & rmsprop & 2e-05 & 2e-05 & 2e-06 & 4 & 2 & 3 & 1 & -- & 400 \\
+v1\_spine & 128 & sag. & rmsprop & 2e-05 & 2e-05 & 2e-06 & 4 & 2 & 3 & 1 & -- & 400 \\
+\bottomrule
+\end{tabular}
