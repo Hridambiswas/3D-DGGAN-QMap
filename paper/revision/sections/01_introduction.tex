@@ -50,18 +50,20 @@ deformation-tolerant matching that removes the alignment requirement and
 returns a displacement field, and a Monte-Carlo null with leave-one-out
 empirical p-values and permutation cluster-extent inference. The probability
 of reporting any false cluster is at most $\alpha$ in finite samples
-(Proposition~\ref{prop:fwer}); a two-stage detector then resolves the extent
-of each detected cluster at a finer scale (Section~\ref{sec:method}).
+(Proposition~\ref{prop:fwer}), and the same calibration combines local SSIM
+with a local intensity difference, two statistics that see different
+failures, without weakening the guarantee (Section~\ref{sec:method}).
 \item \textbf{\QG}, a null learned from a trained generator's own errors on
 patients it never saw, calibrated by split conformal
 inference~\cite{vovk2005alrw,lei2018conformal}, which makes \Qs{} applicable
 to real synthesis output, where any hand-made corruption null fails.
 \item A \textbf{multi-organ validation} on 90 CT organs (30 livers, spines and
 brains) with exact ground truth: false-cluster rates on lesion-free volumes,
-detection and extent over lesion size and contrast, robustness to elastic
-misalignment, and comparisons with parametric, voxel-level and
-intensity-difference alternatives, all with confidence intervals
-(Sections~\ref{sec:setup} and~\ref{sec:results}).
+detection and extent over lesion size and contrast, failures of structure
+that keep the local intensity, robustness to elastic misalignment, and
+comparisons with parametric, voxel-level and intensity-difference
+alternatives, all with confidence intervals (Sections~\ref{sec:setup}
+and~\ref{sec:results}).
 \item An \textbf{application to trained generators}: a 3D-DGGAN
 reimplementation trained on TotalSegmentator CT, evaluated on held-out
 patients and analysed with \QG, which quantifies the smallest synthesis
