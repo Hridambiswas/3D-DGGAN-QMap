@@ -6,6 +6,7 @@ misalignment and geometry tables comes from this file.
     python study_native.py calibration  --organ liver
     python study_native.py detection    --organ liver
     python study_native.py misalignment --organ liver
+    python study_native.py replication  --organ liver
     python study_native.py geometry     --organ liver
 
 Each study appends one JSON line per subject to
@@ -597,6 +598,50 @@ def study_misalignment(a):
         torch.cuda.empty_cache()
 
 
+# --------------------------------------------------------------- replication
+def study_replication(a):
+    """Further independent null sets per subject at tau 0. Proposition 1
+    bounds the false-cluster rate averaged over null sets; one set per
+    subject leaves its conditional rate, Beta(2, 38) for N = 39, as the
+    dominant source of variance in the calibration estimate."""
+    out = os.path.join(HERE, "results", "native", f"replication_{a.organ}.jsonl")
+    seen = done_sids(out)
+    for sid in subjects(a.organ, a.subjects):
+        if sid in seen:
+            continue
+        t0 = time.time()
+        ref, mask_np, sp = load(a.organ, sid)
+        mask = torch.from_numpy(mask_np).to(DEV)
+        cl = Clusters(mask_np)
+        win = Window(ref, mask, sp, a.sigma)
+        rec = {"sid": sid, "organ": a.organ, "sets": []}
+        for j in range(a.null_sets):
+            gen = torch.Generator(device=DEV).manual_seed(seed_for(sid, "replication", j))
+            S, S4 = [], []
+            for _ in range(N_NULL + a.tests):
+                q = win.q_tau(draw(ref, sp, gen), 0.0)[0]
+                S.append(-q)
+                S4.append(-win.upper(q))
+            null, null4 = LooNull(S[:N_NULL], mask), LooNull(S4[:N_NULL], mask)
+            ru, ru4 = Rules(null, cl, need=("clu", "max")), Rules(null4, cl, need=("pub",))
+            hits = {"cluster": [], "maxstat": [], "published": []}
+            for k in range(N_NULL, N_NULL + a.tests):
+                z = null.z(S[k])
+                hits["cluster"].append(bool(ru.cluster(z).any()))
+                hits["maxstat"].append(bool(ru.maxstat(z).any()))
+                hits["published"].append(bool(ru4.published(null4.z(S4[k])).any()))
+            rec["sets"].append({"c_cluster": ru.c_clu, "c_published": ru4.c_pub,
+                                "t_maxstat": ru.t_max, "fwer": hits})
+            del S, S4, null, null4
+            torch.cuda.empty_cache()
+        rec["seconds"] = round(time.time() - t0, 1)
+        append(out, rec)
+        print(f"[replication {a.organ}] {sid} cluster hits per set "
+              f"{[sum(s['fwer']['cluster']) for s in rec['sets']]}  published "
+              f"{[sum(s['fwer']['published']) for s in rec['sets']]}  [{rec['seconds']:.0f}s]",
+              flush=True)
+
+
 # ------------------------------------------------------------------ geometry
 def study_geometry(a):
     out = os.path.join(HERE, "results", "native", f"geometry_{a.organ}.jsonl")
@@ -621,7 +666,8 @@ def study_geometry(a):
 
 
 STUDIES = {"calibration": study_calibration, "detection": study_detection,
-           "misalignment": study_misalignment, "geometry": study_geometry}
+           "misalignment": study_misalignment, "replication": study_replication,
+           "geometry": study_geometry}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
@@ -631,6 +677,7 @@ if __name__ == "__main__":
     p.add_argument("--tau_subjects", type=int, default=15,
                    help="calibration: subjects that also get the tau = 3 mm, 2 mm-warp condition")
     p.add_argument("--tests", type=int, default=10, help="calibration: fresh null volumes per subject")
+    p.add_argument("--null_sets", type=int, default=4, help="replication: independent null sets per subject")
     p.add_argument("--sigma", type=float, default=4.0)
     p.add_argument("--tau", type=float, default=3.0)
     p.add_argument("--warp", type=float, default=2.0)
