@@ -16,12 +16,13 @@ rem --- edit these if you want a different run ---------------------------
 set ORGAN=spine
 set DATA=..\data\spine\train
 set LIMIT=600
-set EPOCHS=400
+set EPOCHS=250
 set BATCH=4
 set ALPHA=3
 set THREADS=8
 set VAL_EVERY=500
-rem  LIMIT=600 of the 1019 training volumes, as for the liver; the other 419
+rem  EPOCHS=250 (about 37k steps): liver peaked near 33k steps.
+rem  LIMIT=600 of the 1019 training volumes; the other 419
 rem  and the 117 in ..\data\spine\val are never trained on.
 set EXTRA=
 rem ---------------------------------------------------------------------
