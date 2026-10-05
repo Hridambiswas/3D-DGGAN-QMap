@@ -1,0 +1,107 @@
+\section{Experimental Setup}\label{sec:setup}
+
+\subsection{Data}
+All data are from the TotalSegmentator v2.0.1
+release~\cite{wasserthal2023totalsegmentator}: 1228 CT scans at 1.5\,mm
+isotropic spacing with expert-corrected organ masks (CC BY 4.0). We use the
+liver, the spine (the union of the vertebra masks) and the brain.
+
+\emph{Native-resolution crops for \Qs.} \Qs{} is defined in physical units,
+so its experiments run at the scans' own spacing on the organ's bounding box
+plus a 12\,mm margin. For each organ we take 30 subjects: first the subject
+of an earlier single-subject analysis (s0011 for liver and spine, s1206 for
+brain), then subjects in a fixed pseudo-random order, keeping only complete
+organs (livers and brains not truncated by the field of view, brains of at
+least 800\,mL, spines with at least ten vertebrae). Intensities are mapped to
+$[0,1]$ with one fixed window per organ, chosen from pooled in-mask
+percentiles: liver $-100$ to $220$\,HU, spine $-160$ to $1240$\,HU, brain
+$-50$ to $150$\,HU. Table~\ref{tab:geometry} characterizes the 90 organs.
+
+\emph{Training volumes for the generators.} For generator training each organ
+is cropped to its bounding box, padded to a cube in millimetres so that
+proportions are preserved, windowed as above (brain voxels outside the brain
+mask set to background), and resampled to $128^3$. A deterministic hash of
+the subject identifier assigns 10\% of subjects to a held-out set that is
+never trained on: 783/83 livers, 1019/117 spines and 105/11 whole brains.
+
+\subsection{Controlled Protocol}
+The corruption model $\mathcal C$ applies a Gaussian blur of 1.2\,mm
+(0.8\,voxel), additive texture noise (Gaussian, smoothed at 0.75\,mm,
+standard deviation 0.02) and, where stated, a smooth random elastic warp
+with maximum displacement 2\,mm (displacements smoothed at 10\,mm). A
+synthetic lesion is a sphere of radius $r\in\{4,6,10\}$\,mm whose intensity
+is offset by $\Delta\in\{0.05,0.10,0.20\}$ with a 1\,mm tanh taper, inserted
+before corruption at a random interior location at least
+$\min(13\,\text{mm},\,0.8\,d_{\max})$ from the organ surface, where $d_{\max}$
+is the organ's largest depth. Its support within the organ is the ground
+truth $\mathcal T$. In HU, the contrasts are 16, 32 and 64\,HU in liver, 70,
+140 and 280\,HU in spine, and 10, 20 and 40\,HU in brain.
+
+Every subject receives $N=39$ null realizations. Calibration is measured on
+10 further anomaly-free realizations per subject (300 per organ) without
+misalignment and with $\tau=0$, and on 10 per subject for the first 15
+subjects (150 per organ) with a 2\,mm warp applied to null and assessed
+volumes alike and $\tau=3$\,mm. Detection uses one corrupted volume per
+lesion configuration per subject (270 per organ), and misalignment one
+warped volume per contrast per subject for 15 subjects.
+
+\subsection{Rules, Detectors and Baselines}
+We compare, on the same null realizations, the parametric rule of earlier
+voxel-wise quality maps (``published'': $p=1-\Phi(z)$ with $z$ computed from
+the finite-sample bound $Q^+$, BH at $q=0.05$ as the cluster-forming step,
+and an extent threshold equal to the 95th percentile of the largest
+BH-formed cluster in six leave-one-out null maps, clusters of at least that
+size kept) with \Qs's rule \eqref{eq:p}--\eqref{eq:extent}. As alternatives
+we evaluate BH-formed clusters with the corrected p-values and extent
+threshold, BH alone (false-discovery-rate control, no cluster step),
+voxel-level family-wise error control by the maximum
+statistic~\cite{nichols2002permutation}, and uncorrected $p<10^{-3}$. For
+detection we report \Qs{} at $\sigma\in\{2.5,4,6\}$\,mm, the per-voxel
+scale-space maximum (calibrated in the same way on the maximum of the
+leave-one-out maps), the two-stage detector, and a local-difference
+statistic $|\mu_g-\mu_r|$ in the same window with the same calibration, which
+asks whether structural similarity adds anything over intensity difference.
+
+\subsection{Generators}
+The generator is our reimplementation of 3D-DGGAN~\cite{kim2024dggan}: an
+encoder $E$ (five strided 3D convolutions and a linear layer) maps a volume
+to a 200-dimensional code; the generator $G$ (a linear layer and five 3D
+transposed convolutions, $\tanh$ output) receives
+$Z=\lambda_n Z_\mathrm{noise}+\lambda_c E(V)$ with $\lambda_n=\lambda_c=0.5$
+for the critics and $E(V)$ alone for reconstruction. Three
+critics~\cite{gulrajani2017wgangp} see the whole volume (five 3D
+convolutions), slabs of $s$ adjacent axial slices as channels ($s=28$ for
+liver and spine, 18 for brain; four 2D convolutions and global pooling) and
+single axial slices with their two neighbours (four 2D convolutions). The
+gradient penalty ($\lambda=10$) is applied to all three critics on every
+critic step, with two critic steps per generator step. The generator loss is
+$w_\mathrm{adv}\,\mathcal L_\mathrm{adv}/\overline{|\mathcal L_\mathrm{adv}|}+\alpha\mathcal L_\mathrm{rec}$
+with $\alpha=3$, where the adversarial term is divided by a running mean of
+its own magnitude so that $\alpha$ keeps a fixed meaning as the critics
+sharpen; $\mathcal L_\mathrm{rec}$ is the unweighted sum of the $\ell_1$
+reconstruction error, one minus the 2D SSIM on every eighth axial slice, and
+the absolute difference of the mean inter-slice gradient magnitude of real
+and reconstructed volumes. Training uses batch 4, an exponential moving
+average of the weights (decay 0.999) and model selection by held-out 3D SSIM
+on 24 validation volumes every 500 steps. We compared Adam
+($\beta=(0,0.9)$, learning rates $10^{-4}$, $4\times10^{-4}$ and $10^{-5}$
+for $G$, critics and $E$) with RMSprop ($2\times10^{-5}$, $2\times10^{-5}$,
+$2\times10^{-6}$) for 400 epochs on liver (all 783 training volumes) and
+brain (all 105). The spine generator was trained with Adam for 250 epochs on
+600 of 1019 volumes, and a second brain generator on 52 of 105 brains, so
+that enough patients remain unseen for \QG.
+
+\subsection{Metrics and Statistics}
+A lesion is detected if $\mathcal A\cap\mathcal T\neq\emptyset$; we also
+report Dice$(\mathcal A,\mathcal T)$, $|\mathcal A|/|\mathcal T|$, the voxel
+AUC of $z$ (lesion voxels against organ voxels more than two voxels from the
+lesion), and false clusters, i.e., clusters of $\mathcal A$ more than
+15\,mm from $\mathcal T$, beyond the reach of the widest window. False-cluster
+rates and detection rates carry exact Clopper--Pearson and Wilson 95\%
+intervals; means and exceedance ratios carry 95\% intervals from 2000
+bootstrap resamples of subjects, the unit of independence; detectors are
+compared by Wilcoxon signed-rank tests on per-subject mean Dice. Held-out
+reconstruction is scored by 3D SSIM over the body, in-body mean absolute
+error and PSNR, against two baselines that need no training: the mean
+training volume and the nearest training volume. Experiments ran on one
+NVIDIA RTX A2000 (12\,GB).
