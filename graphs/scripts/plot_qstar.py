@@ -85,7 +85,7 @@ def fig_calibration(S):
         axes[0][0].set_ylabel("volumes with a false cluster\n(target 5%)")
         axes[0][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
         fig.tight_layout()
-        save(fig, f"calibration_fwer{tag}", OUT, paper=(cond == "tau0"))
+        save(fig, f"calibration_fwer{tag}", OUT)
 
 
 def subject_sets(o):
@@ -150,38 +150,42 @@ DET = [("q*_4mm", "Q* (SSIM), 4 mm", BLUE), ("difference_4mm", "local difference
        ("combined_4mm", "both, calibrated maximum", AQUA), ("published_4mm", "published, 4 mm", DEEMPH)]
 
 
-def fig_detection(S):
+def fig_detection(S, metrics=("detection", "dice"), name="detection_by_contrast", paper=False):
+    """One row per metric, one panel per organ; the manuscript uses the
+    detection row alone (its Dice is in the detection table)."""
     organs = [o for o in ORGANS if S.get(o, {}).get("detection")]
     if not organs:
         return
     deltas = ("0.05", "0.1", "0.2")
-    fig, axes = plt.subplots(2, len(organs), figsize=(2.4 * len(organs) + 0.6, 4.0), sharex=True,
-                             sharey="row", squeeze=False)
+    rows = len(metrics)
+    fig, axes = plt.subplots(rows, len(organs), figsize=(2.4 * len(organs) + 0.6, 1.9 * rows + 0.5),
+                             sharex=True, sharey="row", squeeze=False)
     for j, o in enumerate(organs):
         # the combined study repeats the detection draws and adds the combination
         pc = {**S[o].get("combined", {}).get("per_config", {}), **S[o]["detection"]["per_config"]}
-        for key, name, color in DET:
+        for key, label, color in DET:
             if key not in pc:
                 continue
-            det = [np.mean([pc[key][f"r{r}_d{d}"]["detection"]["rate"] for r in ("4", "6", "10")])
-                   for d in deltas]
-            dice = [np.mean([pc[key][f"r{r}_d{d}"]["dice"]["mean"] for r in ("4", "6", "10")])
-                    for d in deltas]
-            x = [float(d) for d in deltas]
-            axes[0][j].plot(x, det, color=color, label=name, **marker_kw(color))
-            axes[1][j].plot(x, dice, color=color, label=name, **marker_kw(color))
+            for i, m in enumerate(metrics):
+                y = [np.mean([pc[key][f"r{r}_d{d}"]["detection"]["rate"] if m == "detection"
+                              else pc[key][f"r{r}_d{d}"]["dice"]["mean"] for r in ("4", "6", "10")])
+                     for d in deltas]
+                axes[i][j].plot([float(d) for d in deltas], y, color=color, label=label, **marker_kw(color))
         axes[0][j].set_title(ORGAN_TITLE[o], loc="left")
-        axes[1][j].set_xlabel("lesion contrast Δ (window units)")
-        axes[1][j].set_xticks([0.05, 0.1, 0.2])
-    axes[0][0].set_ylim(-0.03, 1.03)
-    axes[1][0].set_ylim(-0.02, max(0.6, max(a.get_ylim()[1] for a in axes[1])))
-    axes[0][0].set_ylabel("detection rate")
-    axes[0][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
-    axes[1][0].set_ylabel("Dice")
+        axes[-1][j].set_xlabel("lesion contrast Δ (window units)")
+        axes[-1][j].set_xticks([0.05, 0.1, 0.2])
+    for i, m in enumerate(metrics):
+        if m == "detection":
+            axes[i][0].set_ylim(-0.03, 1.03)
+            axes[i][0].set_ylabel("detection rate")
+            axes[i][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+        else:
+            axes[i][0].set_ylim(-0.02, max(0.6, max(a.get_ylim()[1] for a in axes[i])))
+            axes[i][0].set_ylabel("Dice")
     h, l = axes[0][0].get_legend_handles_labels()
-    fig.legend(h, l, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.05))
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
-    save(fig, "detection_by_contrast", OUT, paper=True)
+    fig.legend(h, l, loc="lower center", ncol=4, bbox_to_anchor=(0.5, 0.0))
+    fig.tight_layout(rect=(0, 0.14 if rows == 1 else 0.06, 1, 1))
+    save(fig, name, OUT, paper=paper)
 
 
 STRUCT = [("flatten_r6", "texture\n6 mm"), ("flatten_r10", "texture\n10 mm"),
@@ -214,7 +218,7 @@ def fig_structure(S):
     h, l = axes[0][0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.04))
     fig.tight_layout(rect=(0, 0.07, 1, 1))
-    save(fig, "structure", OUT, paper=True)
+    save(fig, "structure", OUT)
 
 
 MIS = [("published_warpfree_tau0", "published,\nwarp-free null"), ("warpfree_tau0", "Q* rule,\nwarp-free null"),
@@ -247,7 +251,7 @@ def fig_misalignment(S):
         ax.grid(axis="x", visible=False)
     axes[0][0].set_ylabel("detected / true volume")
     fig.tight_layout()
-    save(fig, "misalignment", OUT, paper=True)
+    save(fig, "misalignment", OUT)
 
 
 def main():
@@ -256,6 +260,7 @@ def main():
     fig_calibration(S)
     fig_subjects()
     fig_detection(S)
+    fig_detection(S, ("detection",), "detection_rate", paper=True)
     fig_structure(S)
     fig_misalignment(S)
     print("figures written to", OUT)
