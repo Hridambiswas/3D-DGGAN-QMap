@@ -285,6 +285,32 @@ watch d in the first hours of the Adam runs.
 
 ---
 
+## 2026-10-05 — round r2 evaluated; half-data brain trained; spine r2 running
+
+Held-out in-body SSIM on all held-out patients (`evaluation/evaluate.py`),
+best checkpoint by validation:
+
+| run | best SSIM (epoch) | note |
+|---|---|---|
+| liver Adam, 783 vol. | **0.225** (172) | beats nearest-volume retrieval on every held-out liver |
+| liver RMSprop, 783 vol. | 0.207 (262) | |
+| brain RMSprop, 105 vol. | **0.407** (400) | |
+| brain Adam, 105 vol. | 0.401 (327) | |
+| brain RMSprop, 52 vol. | 0.379 (231) | for Q\*-G; 64 brains left unseen |
+
+- Adam wins on liver by a clear margin; on brain the two optimisers are
+  within 0.006, inside the spread of 11 held-out brains.
+- The half-data brain run took 5.2 h. Its train–validation PSNR gap grows
+  from 2.4 dB at the best checkpoint to 4.0 dB at epoch 400: it overfits
+  after epoch ~230, and validation-based selection catches that.
+- Spine r2 (Adam, 600 of 1019 volumes, 250 epochs) was launched at 15:28.
+  Sharing the GPU with the Q\* studies it reached epoch 34 in 5 h; alone it
+  runs about twice as fast, so it ends on 2026-10-06 or early 2026-10-07.
+  Its 419 unused training volumes plus 117 held-out spines are Q\*-G's
+  unseen patients.
+
+---
+
 ## How to change something mid-run without losing progress
 
 `train_local.py` checkpoints model **and** optimiser state to
