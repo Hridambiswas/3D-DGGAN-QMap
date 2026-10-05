@@ -457,8 +457,18 @@ def more_numbers(N, S, G):
         disp = [m["matched_tau3"]["displacement"] for m in mis.values()]
         N["DispWithin"] = f"{pct(np.median([d['within_45deg']['median'] for d in disp]))}\\%"
         N["DispBinds"] = f"{pct(np.median([d['binds']['median'] for d in disp]), 1)}\\%"
+        det = lambda key: [m[key]["detection"]["rate"] for m in mis.values()]
+        N["MisTauZeroDetRange"] = rng(det("matched_tau0"), lambda v: f"{pct(v)}\\%")
+        N["MisTauDetRange"] = rng(det("matched_tau3"), lambda v: f"{pct(v)}\\%")
+        N["MisWarpfreeFc"] = rng([m["warpfree_tau0"]["false_cluster"]["rate"] for m in mis.values()],
+                                 lambda v: f"{pct(v)}\\%")
+        sp_ = mis.get("spine", {}).get("matched_tau3", {}).get("displacement")
+        N["DispAngleSpine"] = f"{sp_['median_angle_deg']['median']:.0f}" if sp_ else q
+        N["DispWithinSpine"] = f"{pct(sp_['within_45deg']['median'])}\\%" if sp_ else q
     else:
-        N["MisWarpfreeRatio"] = N["MisTauDice"] = N["DispWithin"] = N["DispBinds"] = q
+        for k in ("MisWarpfreeRatio", "MisTauDice", "DispWithin", "DispBinds", "MisTauZeroDetRange",
+                  "MisTauDetRange", "MisWarpfreeFc", "DispAngleSpine", "DispWithinSpine"):
+            N[k] = q
     for name, folder in (("GenLiverVone", "v1/liver"), ("GenLiverAdam", "r2/liver_adam")):
         e = load(os.path.join(ROOT, "results", *folder.split("/"), "eval", "eval.json"))
         N[name] = f"{e['ckpt'][e['selected']]['val']['ssim_fg']:.3f}" if e else q
