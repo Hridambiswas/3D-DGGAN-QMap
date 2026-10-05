@@ -37,30 +37,46 @@ scan, raw and after 2\,mm smoothing (medians over subjects).}
 
 \subsection{Calibration}\label{sec:res-calibration}
 Table~\ref{tab:calibration} reports the share of anomaly-free volumes in
-which each rule reported at least one cluster. The rule of earlier
-voxel-wise maps exceeded the nominal 5\% on every organ without
-misalignment (liver \PubLiver, spine \PubSpine, brain \PubBrain), and its
-per-subject rate reached \PubSubjMax{} (Fig.~\ref{fig:subjects}). \Qs{} held
-\CluLiver, \CluSpine{} and \CluBrain. Voxel-level maximum-statistic control
-was also valid; BH alone reported a cluster in few null volumes, as expected
-under the complete null, and uncorrected thresholding in all of them. With
-a 2\,mm warp and $\tau=3$\,mm, \Qs{} reported a false cluster in
+which each rule reported at least one cluster. With one null set per
+subject, the rule of earlier voxel-wise maps exceeded the nominal 5\% on
+every organ (liver \PubLiver, spine \PubSpine, brain \PubBrain), and \Qs{}
+reported a false cluster in \CluLiver, \CluSpine{} and \CluBrain{} of
+volumes. The test volumes of a subject share its threshold, so these
+estimates carry the spread of the conditional rate
+(Section~\ref{sec:null}). Because the brain estimate exceeded 5\%, we
+repeated the study on every organ with four further independent null sets
+per subject (\RepVols{} volumes per organ in all). Over the five null sets,
+\Qs{} reported a false cluster in \CluRepLiver, \CluRepSpine{} and
+\CluRepBrain{} of volumes and the published rule in \PubRepLiver,
+\PubRepSpine{} and \PubRepBrain. The number of false clusters per null set
+followed the beta-binomial law that exchangeability implies (goodness of
+fit $p\geq\RepGofMin$), and subjects differed no more than reshuffling null
+sets among them produces (permutation $p\geq\RepSubjPMin$): no anatomy was
+systematically miscalibrated (Fig.~\ref{fig:subjects}). The published
+rule's rate reached \PubSubjMax{} in individual subjects. Voxel-level
+maximum-statistic control was also valid; BH alone, which under the
+complete null controls the same error at $q$, reported clusters at about
+that level, and uncorrected thresholding in nearly every volume. With a
+2\,mm warp and $\tau=3$\,mm, \Qs{} reported a false cluster in
 \CluWarpRange{} of volumes.
 
 \begin{table}[t]
 \caption{Share of anomaly-free volumes with at least one reported cluster
-(\%, exact 95\% interval); 300 volumes per organ without misalignment and
-150 with a 2\,mm warp. Nominal level 5\%.}
+(\%, 95\% interval from resampling subjects, whose test volumes share a
+threshold); 30 subjects with 10 test volumes per null set, 15 subjects
+under the warp. Nominal level 5\%.}
 \label{tab:calibration}
-\centering\footnotesize
+\centering\scriptsize
 \input{tables/calibration}
 \end{table}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{calibration_subjects}
-\caption{False-cluster rate of each subject (10 anomaly-free volumes each),
-for the published rule and for \Qs.}
+\caption{False-cluster rate of each subject over its five null sets
+(50 anomaly-free volumes), for the published rule and for \Qs. Grey: the
+range of 90\% of subjects for a rule exactly at 5\% whose threshold is the
+order statistic of 39 null maps.}
 \label{fig:subjects}
 \end{figure}
 
@@ -91,19 +107,25 @@ without the finite-sample bound.}
 \subsection{Detection and Extent}
 Table~\ref{tab:detection} averages detection, Dice and the share of volumes
 with a false cluster over the nine lesion configurations;
-Fig.~\ref{fig:detection} shows the dependence on contrast. The two-stage
-detector found \TsDetAll{} of the lesions with mean Dice \TsDiceAll. With a
-lesion present, BH-formed clusters (published rule \FcPubAll, corrected
-p-values \FcBhAll) reported false clusters away from it far more often than
-\Qs's cluster rule (\FcCluAll). The intensity-difference statistic, with the
-same calibration, reached mean Dice \DiffDiceAll: structural similarity and
-intensity difference are complementary rather than ranked.
+Fig.~\ref{fig:detection} shows the dependence on contrast. With a lesion
+present, \Qs{} at 4\,mm reported a false cluster away from it in
+\FcCluAll{} of volumes, whereas BH-formed clusters did so in \FcPubAll{}
+(published rule) and \FcBhAll{} (corrected p-values): a strong lesion lowers
+the BH cut-off for every voxel. The coarse-to-fine variant inherits that
+defect in its second stage (false clusters in \TsFcRange{} of volumes) and
+did not improve Dice over \Qs{} at 2.5\,mm. For these lesions, which only
+offset intensity, local SSIM was the weaker statistic: \Qs{} at 4\,mm
+detected \QDetAll{} of them with mean Dice \QDiceAll, the local difference
+$S_\Delta$ \DiffDetAll{} with \DiffDiceAll, and their calibrated combination
+\CombDetAll{} with \CombDiceAll. On anomaly-free volumes, $S_\Delta$ and
+the combination reported a false cluster in \DiffFwerRange{} and
+\CombFwerRange{} of volumes.
 
 \begin{table*}[t]
 \caption{Detection over nine lesion configurations ($r\in\{4,6,10\}$\,mm,
 three contrasts), 30 subjects per organ: share detected (\%), mean Dice,
 and share of volumes with a false cluster more than 15\,mm from the lesion
-(\%).}
+(\%). All rows use the same test volumes.}
 \label{tab:detection}
 \centering\footnotesize
 \input{tables/detection}
@@ -113,9 +135,28 @@ and share of volumes with a false cluster more than 15\,mm from the lesion
 \centering
 \includegraphics[width=0.85\textwidth]{detection_by_contrast}
 \caption{Detection rate and Dice against lesion contrast, averaged over the
-three radii, 30 subjects per organ.}
+three radii, 30 subjects per organ: local SSIM (\Qs), the local intensity
+difference, both combined by a calibrated maximum, and the published rule.}
 \label{fig:detection}
 \end{figure*}
+
+\subsection{Failures of Structure}
+Table~\ref{tab:structure} shows the converse. Lost texture and
+checkerboard artefacts moved the local mean by at most \StructShift{}
+(median over subjects), and the local difference detected at most
+\StructDiffMax{} of them in any configuration. \Qs{} detected
+\StructQFlat{} of 10\,mm regions of lost texture and \StructQChk{} of 10\,mm
+checkerboards of amplitude 0.05, and the combination \StructCombFlat{} and
+\StructCombChk.
+
+\begin{table*}[t]
+\caption{Failures that keep the local mean, 30 subjects per organ: share
+detected (\%) by local SSIM (\Qs), the local intensity difference
+($S_\Delta$) and both combined, all at 4\,mm with the same calibration.}
+\label{tab:structure}
+\centering\footnotesize
+\input{tables/structure}
+\end{table*}
 
 \subsection{Misalignment and the Displacement Field}
 Under a 2\,mm elastic warp (Table~\ref{tab:misalignment}), a warp-free null
@@ -129,7 +170,7 @@ organ.
 
 \begin{table*}[t]
 \caption{A 10\,mm lesion of contrast 0.20 under a 2\,mm elastic warp,
-15 subjects per organ: median detected-to-true volume ratio, mean Dice and
+30 subjects per organ: median detected-to-true volume ratio, mean Dice and
 share detected, by null and matching.}
 \label{tab:misalignment}
 \centering\footnotesize
@@ -147,7 +188,8 @@ liver and RMSprop marginally better on brain (Fig.~\ref{fig:generators}).
 \begin{table}[t]
 \caption{Held-out reconstruction $G(E(x))$ on all held-out patients: 3D
 SSIM over the body, in-body MAE, PSNR, share of patients on which the model
-beats the nearest training volume, and the train--validation PSNR gap.}
+beats the nearest training volume, and the train--validation PSNR gap.
+First runs used sagittal slices for the slice critics; all others axial.}
 \label{tab:generators}
 \centering\scriptsize
 \input{tables/generators}
