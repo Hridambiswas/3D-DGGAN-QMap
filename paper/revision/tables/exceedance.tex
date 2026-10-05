@@ -1,0 +1,14 @@
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Liver} & \multicolumn{3}{c}{Spine} & \multicolumn{3}{c}{Brain} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+$p$-values, window & all & int. & bord. & all & int. & bord. & all & int. & bord. \\
+\midrule
+parametric, masked & 1.82 & 1.92 & 1.60 & 2.40 & 1.68 & 2.48 & 2.00 & 1.90 & 2.29 \\
+parametric, unmasked & 1.50 & 1.98 & 0.38 & 1.91 & 2.59 & 1.83 & 1.63 & 2.05 & 0.48 \\
+empirical, masked & 0.98 & 1.01 & 0.92 & 1.05 & 0.69 & 1.09 & 1.01 & 0.94 & 1.22 \\
+empirical, unmasked & 0.98 & 1.30 & 0.24 & 1.00 & 1.44 & 0.95 & 1.02 & 1.29 & 0.28 \\
+\midrule
+corr$(z, z^{+})$, bound on/off & \multicolumn{3}{c}{0.99998} & \multicolumn{3}{c}{0.99998} & \multicolumn{3}{c}{0.99999} \\
+\bottomrule
+\end{tabular}
