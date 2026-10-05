@@ -42,7 +42,7 @@ def setup():
         "xtick.color": MUTED, "ytick.color": MUTED,
         "axes.edgecolor": AXIS, "axes.linewidth": 0.6,
         "axes.spines.top": False, "axes.spines.right": False,
-        "axes.grid": True, "axes.grid.axis": "y", "grid.color": GRID,
+        "axes.grid": True, "axes.grid.axis": "y", "axes.axisbelow": True, "grid.color": GRID,
         "grid.linewidth": 0.5, "grid.linestyle": "-",
         "lines.linewidth": 1.5, "lines.solid_capstyle": "round", "lines.solid_joinstyle": "round",
         "lines.markersize": 5.5, "pdf.fonttype": 42})
@@ -59,10 +59,13 @@ def bar(ax, x, h, width, color, base=0.0, radius=None):
     if h <= base:
         return
     r = radius if radius is not None else min(width * 0.18, (h - base) * 0.45)
+    # square lower part first, without antialiasing, so no seam shows where
+    # it meets the rounded top drawn over it
+    ax.add_patch(Rectangle((x - width / 2, base), width, (h - base) / 2, linewidth=0,
+                           facecolor=color, antialiased=False, zorder=2))
     ax.add_patch(FancyBboxPatch((x - width / 2, base), width, h - base, linewidth=0,
                                 boxstyle=f"round,pad=0,rounding_size={r}", facecolor=color,
-                                mutation_aspect=_aspect(ax)))
-    ax.add_patch(Rectangle((x - width / 2, base), width, (h - base) / 2, linewidth=0, facecolor=color))
+                                mutation_aspect=_aspect(ax), zorder=2))
 
 
 def _aspect(ax):
