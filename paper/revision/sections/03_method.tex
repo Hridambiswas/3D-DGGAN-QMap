@@ -119,7 +119,13 @@ Exchangeability is exact if every map, the assessed one included, is
 standardized against the other $N$ realizations. Our leave-one-out maps use
 $N-1$ of them, which makes them slightly more dispersed than the assessed
 map and the rule slightly conservative; Section~\ref{sec:res-calibration}
-measures the resulting rate directly. Two properties distinguish
+measures the resulting rate directly. The bound is marginal over the null
+realizations. Given one set of them, the probability of a false cluster is
+itself random, distributed as $\mathrm{Beta}(N+1-k,\,k)$ under
+exchangeability: for $N=39$ its mean is 0.05 and its 5th to 95th percentiles
+are 0.009 and 0.116, so individual subjects can show rates well above or
+below 5\% while the average holds. $N=99$ narrows the range to 0.020--0.090
+at 2.5 times the cost. Two properties distinguish
 \eqref{eq:extent} from forming clusters with the Benjamini--Hochberg (BH)
 procedure~\cite{benjamini1995fdr}. Because $p_\mathrm{cf}$ and $c$ do not
 depend on the assessed map, a lesion cannot loosen the threshold elsewhere,
