@@ -1,0 +1,52 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{iftex}
+\ifXeTeX
+  % Tectonic/XeTeX builds: Times clone; pdfLaTeX (Overleaf, IEEE) uses Times
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular,
+    BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\Qs}{Q$^{*}$}
+\newcommand{\QG}{Q$^{*}$-G}
+\graphicspath{{figures/}}
+
+% Every number quoted in the text is generated from the result files by
+% make_numbers.py; nothing below is typed in by hand.
+\input{numbers}
+
+\begin{document}
+
+\title{3D-DGGAN-QMap: Calibrated, Alignment-Tolerant Voxel-Wise Quality Maps for Localizing Failures in 3D Medical Image Synthesis}
+
+\author{Author One, Author Two, and Author Three%
+\thanks{The authors are with the Department of Computer Science and Engineering, KIIT University, Bhubaneswar, India.}}
+
+\markboth{IEEE Journal of Biomedical and Health Informatics}%
+{Calibrated Voxel-Wise Quality Maps for 3D Medical Image Synthesis}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_setup}
+\input{sections/05_results}
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
