@@ -1,0 +1,10 @@
+network,parameters,input,output
+Generator3D (dggan),6079969,200,1x128x128x128
+Encoder3D (dggan),6064296,1x128x128x128,200
+AdaptiveGenerator3D,3385698,200,1x128x128x128
+AdaptiveEncoder3D,2152392,1x128x128x128,200
+VolumeDiscriminator,2803665,1x128x128x128,1
+"SlabDiscriminator (liver, 28 slices)",703649,28x128x128,1
+"SlabDiscriminator (spine, 28 slices)",703649,28x128x128,1
+"SlabDiscriminator (brain, 18 slices)",698529,18x128x128,1
+SliceDiscriminator,690849,3x128x128,1
