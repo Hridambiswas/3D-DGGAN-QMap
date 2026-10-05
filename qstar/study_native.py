@@ -603,6 +603,88 @@ def study_misalignment(a):
         torch.cuda.empty_cache()
 
 
+# ------------------------------------------------------------------ combined
+class MaxRule:
+    """Several statistics' z maps combined by their per-voxel maximum and
+    calibrated as one statistic: p is the rank among the pooled maxima of the
+    leave-one-out maps, and the extent threshold their order statistic. Each
+    leave-one-out maximum is the same function of its draw as the assessed
+    maximum, so Proposition 1 applies unchanged."""
+
+    def __init__(self, nulls, cl):
+        zl = torch.stack([n.z_loo for n in nulls]).amax(0)
+        self.cl, self.sorted = cl, zl.flatten().sort().values
+        self.c = order_threshold([cl.max_size(LooNull._rank_p(zl[k], self.sorted) < P_CF)
+                                  for k in range(zl.shape[0])])
+
+    def cluster(self, zs):
+        zm = torch.stack(zs).amax(0)
+        return self.cl.keep(LooNull._rank_p(zm, self.sorted) < P_CF, self.c, "gt"), zm
+
+
+def study_combined(a):
+    """Local SSIM and local intensity difference at 4 mm, alone and combined
+    (MaxRule), on the draws of study_detection: same seeds and order, so the
+    lesion volumes are identical and q*_4mm reproduces its detection record.
+    Ten anomaly-free volumes per subject follow, for the false-cluster rate
+    of each rule."""
+    out = os.path.join(HERE, "results", "native", f"combined_{a.organ}.jsonl")
+    seen = done_sids(out)
+    for sid in subjects(a.organ, a.subjects):
+        if sid in seen:
+            continue
+        t0 = time.time()
+        ref, mask_np, sp = load(a.organ, sid)
+        mask = torch.from_numpy(mask_np).to(DEV)
+        cl = Clusters(mask_np)
+        gen = torch.Generator(device=DEV).manual_seed(seed_for(sid, "detection"))
+        rng = np.random.default_rng(seed_for(sid, "centre"))
+        win = Window(ref, mask, sp, 4.0)
+        S, Sd = [], []
+        for _ in range(N_NULL):
+            v = draw(ref, sp, gen)
+            S.append(-win.q(v))
+            Sd.append((win.avg(v) - win.mr).abs())
+        null, nulld = LooNull(S, mask), LooNull(Sd, mask)
+        rq, rd = Rules(null, cl, need=("clu",)), Rules(nulld, cl, need=("clu",))
+        mx = MaxRule((null, nulld), cl)
+        del S, Sd
+        centre, depth = lesion_centre(mask_np, sp, max(RADII), rng)
+
+        def detect(v):
+            z, zd = null.z(-win.q(v)), nulld.z((win.avg(v) - win.mr).abs())
+            Am, zm = mx.cluster([z, zd])
+            return {"q*_4mm": (rq.cluster(z), z), "difference_4mm": (rd.cluster(zd), zd),
+                    "combined_4mm": (Am, zm)}
+
+        rec = {"sid": sid, "organ": a.organ, "c": {"q*_4mm": rq.c_clu, "difference_4mm": rd.c_clu,
+                                                   "combined_4mm": mx.c},
+               "results": {}, "fwer": {}}
+        for r_mm in RADII:
+            for delta in DELTAS:
+                off, T = lesion(ref.shape, centre, r_mm, delta, sp, DEV)
+                T_np = T.cpu().numpy() & mask_np
+                T_vec = torch.from_numpy(T_np[mask_np]).to(DEV)
+                away = ~torch.from_numpy(ndimage.binary_dilation(T_np, SIX, iterations=2)[mask_np]).to(DEV)
+                near = near_lesion(T_np, sp)
+                res = {k: {**detection_metrics(A, T_np, near, sp), "auc": auc(z, T_vec, away)}
+                       for k, (A, z) in detect(draw(ref + off, sp, gen)).items()}
+                rec["results"][f"r{r_mm:g}_d{delta:g}"] = {"T": int(T_np.sum()), **res}
+        for _ in range(a.tests):
+            for k, (A, _) in detect(draw(ref, sp, gen)).items():
+                rec["fwer"].setdefault(k, []).append(bool(A.any()))
+        rec["seconds"] = round(time.time() - t0, 1)
+        append(out, rec)
+        print(f"[combined {a.organ}] {sid} detected of 9 (q*/diff/comb): " + "/".join(
+            str(sum(r[k]["det"] for r in rec["results"].values()))
+            for k in ("q*_4mm", "difference_4mm", "combined_4mm"))
+              + "  false clusters of 10: " + "/".join(str(sum(rec["fwer"][k])) for k in
+                                                       ("q*_4mm", "difference_4mm", "combined_4mm"))
+              + f"  [{rec['seconds']:.0f}s]", flush=True)
+        del null, nulld, mx
+        torch.cuda.empty_cache()
+
+
 # ----------------------------------------------------------------- structure
 STRUCT = (("flatten", 6.0, None), ("flatten", 10.0, None),
           ("checker", 6.0, 0.02), ("checker", 10.0, 0.02),
@@ -650,6 +732,7 @@ def study_structure(a):
         rules = {s: Rules(nulls[s], cl, need=("clu",)) for s in SIGMAS}
         nulld = LooNull(Sd, mask)
         rd = Rules(nulld, cl, need=("clu",))
+        mx = MaxRule((nulls[4.0], nulld), cl)
         del S, Sd
         centre, depth = lesion_centre(mask_np, sp, 10.0, rng)
         cb = checkerboard(ref.shape)
@@ -671,15 +754,17 @@ def study_structure(a):
             zd = nulld.z(md.abs())
             res["difference_4mm"] = {**detection_metrics(rd.cluster(zd), T_np, near, sp),
                                      "auc": auc(zd, T_vec, away)}
+            Am, zm = mx.cluster([z[4.0], zd])
+            res["combined_4mm"] = {**detection_metrics(Am, T_np, near, sp), "auc": auc(zm, T_vec, away)}
             key = f"{kind}_r{r_mm:g}" + (f"_a{amp:g}" if amp else "")
             rec["results"][key] = {"T": int(T_np.sum()),
                                    "mean_shift": float(md[mask][T_vec].abs().mean()), **res}
         rec["seconds"] = round(time.time() - t0, 1)
         append(out, rec)
-        print(f"[structure {a.organ}] {sid} detected (Q* 4 mm / difference): " + "  ".join(
-            f"{k} {int(r['q*_4mm']['det'])}/{int(r['difference_4mm']['det'])}"
+        print(f"[structure {a.organ}] {sid} detected (Q* 4 mm / difference / combined): " + "  ".join(
+            f"{k} {int(r['q*_4mm']['det'])}/{int(r['difference_4mm']['det'])}/{int(r['combined_4mm']['det'])}"
             for k, r in rec["results"].items()) + f"  [{rec['seconds']:.0f}s]", flush=True)
-        del nulls, rules, nulld
+        del nulls, rules, nulld, mx
         torch.cuda.empty_cache()
 
 
@@ -752,7 +837,7 @@ def study_geometry(a):
 
 STUDIES = {"calibration": study_calibration, "detection": study_detection,
            "misalignment": study_misalignment, "replication": study_replication,
-           "structure": study_structure, "geometry": study_geometry}
+           "structure": study_structure, "combined": study_combined, "geometry": study_geometry}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
