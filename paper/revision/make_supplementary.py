@@ -102,23 +102,20 @@ def supp_training():
 
 
 def supp_detection(S):
-    """Per organ: share detected and mean Dice for every detector and lesion."""
+    """Per organ: share detected / mean Dice for every detector and lesion."""
     head = " & ".join(rf"\makecell{{{c.split('_d')[0][1:]}\,mm\\{c.split('_d')[1]}}}" for c in CFGS)
     for o in ORGANS:
-        for metric, tag in (("detection", "det"), ("dice", "dice")):
-            rows = []
-            for key, name in mt.DETECTORS:
-                pc = mt.detector(S, o, key, "per_config")
-                if not pc:
-                    continue
-                cells = []
-                for c in CFGS:
-                    v = pc[c][metric]["rate"] if metric == "detection" else pc[c]["dice"]["mean"]
-                    cells.append(pct(v) if metric == "detection" else f"{v:.2f}")
-                rows.append(f"{name} & " + " & ".join(cells) + r" \\")
-            write(f"supp_detection_{o}_{tag}", "\n".join([
-                r"\begin{tabular}{@{}l" + "c" * len(CFGS) + "@{}}", r"\toprule",
-                f"detector & {head} \\\\", r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
+        rows = []
+        for key, name in mt.DETECTORS:
+            pc = mt.detector(S, o, key, "per_config")
+            if not pc:
+                continue
+            cells = [f"{pct(pc[c]['detection']['rate'])}/{pc[c]['dice']['mean']:.2f}".replace("/0.", "/.")
+                     for c in CFGS]
+            rows.append(f"{name} & " + " & ".join(cells) + r" \\")
+        write(f"supp_detection_{o}", "\n".join([
+            r"\begin{tabular}{@{}l" + "c" * len(CFGS) + "@{}}", r"\toprule",
+            f"detector & {head} \\\\", r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
 def supp_structure(S):
@@ -171,6 +168,11 @@ def supp_qstarg():
     if not G:
         return
     kinds = list(next(iter(G.values()))[1]["patients"][0]["failures"])
+    # failures no generator localized in any patient carry no information
+    def localized(kind):
+        return any(p["failures"][kind][m]["det"] for _, res in G.values() for p in res["patients"]
+                   if kind in p["failures"] for m in (mt.QG_METHOD, mt.QG_COMMISSION, "Q-dn"))
+    kinds = [k for k in kinds if localized(k)]
     rows = []
     for kind in kinds:
         k, r, *d = kind.split("_")
