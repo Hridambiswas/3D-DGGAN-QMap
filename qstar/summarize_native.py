@@ -11,6 +11,10 @@ revised manuscript reports, with confidence intervals:
                                                     unit of resampling
   paired detector comparisons                       Wilcoxon signed-rank on
                                                     per-subject mean Dice
+  replication (several null sets per subject)       beta-binomial goodness of
+                                                    fit of false clusters per
+                                                    null set; permutation test
+                                                    of the subjects' spread
 
     python summarize_native.py          # -> results/native/summary.json
 """
@@ -119,6 +123,60 @@ def summarize_calibration(recs):
     return out
 
 
+def merged_chisquare(obs, exp, min_exp=5.0):
+    """Chi-square goodness of fit after merging the upper tail until every
+    expected count is at least min_exp."""
+    obs, exp = list(map(float, obs)), list(map(float, exp))
+    while len(exp) > 2 and exp[-1] < min_exp:
+        o, e = obs.pop(), exp.pop()
+        obs[-1] += o
+        exp[-1] += e
+    return float(stats.chisquare(obs, np.asarray(exp) * sum(obs) / sum(exp)).pvalue), len(obs)
+
+
+def subject_heterogeneity(set_hits, owner, n_perm=10000):
+    """p-value for the spread of subjects' totals against shuffling null sets
+    among subjects: small if some anatomies are systematically miscalibrated
+    rather than unlucky in their null draws."""
+    h, owner = np.asarray(set_hits, float), np.asarray(owner)
+    stat = lambda x: np.bincount(owner, weights=x).var()
+    obs = stat(h)
+    perm = np.array([stat(RNG.permutation(h)) for _ in range(n_perm)])
+    return float((1 + (perm >= obs - 1e-9).sum()) / (1 + n_perm))
+
+
+def summarize_replication(cal, rep, n_null=39, alpha=0.05):
+    """The calibration's own null set and the replication's null sets per
+    subject, pooled (tau 0). Exchangeability implies that the false clusters
+    of one null set's test volumes are beta-binomial, Beta(N+1-k, k) with k
+    the order statistic's rank; the fit and the subjects' spread test that."""
+    if not rep:
+        return {}
+    first = {r["sid"]: r["conditions"]["tau0"]["fwer"] for r in cal if "tau0" in r["conditions"]}
+    k = int(np.ceil((n_null + 1) * (1 - alpha)))
+    a_, b_ = n_null + 1 - k, k
+    out = {"subjects": len(rep), "beta": [a_, b_]}
+    for rule in ("cluster", "maxstat", "published"):
+        per_subject, set_hits, owner = [], [], []
+        for i, r in enumerate(rep):
+            sets = ([first[r["sid"]][rule]] if r["sid"] in first else []) + [s["fwer"][rule] for s in r["sets"]]
+            per_subject.append([f for s in sets for f in s])
+            set_hits += [sum(s) for s in sets]
+            owner += [i] * len(sets)
+        s = subject_cluster_rate(per_subject)
+        tests = len(rep[0]["sets"][0]["fwer"][rule])
+        s["null_sets"] = len(set_hits)
+        s["hits_per_set"] = np.bincount(set_hits, minlength=tests + 1).tolist()
+        s["subject_rate_max"] = float(max(np.mean(v) for v in per_subject))
+        s["subject_perm_p"] = subject_heterogeneity(set_hits, owner)
+        if rule != "published":
+            exp = stats.betabinom.pmf(np.arange(tests + 1), tests, a_, b_) * len(set_hits)
+            s["hits_expected"] = exp.tolist()
+            s["gof_p"], s["gof_bins"] = merged_chisquare(s["hits_per_set"], exp)
+        out[rule] = s
+    return out
+
+
 def summarize_detection(recs):
     if not recs:
         return {}
@@ -202,6 +260,8 @@ def main():
         summary[organ] = {"geometry": summarize_geometry(read("geometry", organ)),
                           "calibration": summarize_calibration(read("calibration", organ))
                           if read("calibration", organ) else {},
+                          "replication": summarize_replication(read("calibration", organ),
+                                                               read("replication", organ)),
                           "detection": summarize_detection(read("detection", organ)),
                           "misalignment": summarize_misalignment(read("misalignment", organ))}
     path = os.path.join(RES, "summary.json")
@@ -215,6 +275,12 @@ def main():
             print(f"{organ}: false-cluster rate (tau 0, {f['cluster']['n']} null volumes) "
                   + ", ".join(f"{r} {f[r]['rate']:.3f}" for r in ("published", "cluster", "corrected", "maxstat")
                               if r in f))
+        rp = s["replication"]
+        if rp:
+            print(f"  {rp['cluster']['null_sets']} null sets, {rp['cluster']['n']} volumes: " + ", ".join(
+                f"{r} {rp[r]['rate']:.3f} {np.round(rp[r]['subject_boot'], 3).tolist()}"
+                + (f" (beta-binomial fit p {rp[r]['gof_p']:.2f})" if "gof_p" in rp[r] else "")
+                + f" subjects p {rp[r]['subject_perm_p']:.2f}" for r in ("published", "cluster", "maxstat")))
         d = s["detection"].get("overall", {})
         if d:
             print(f"  detection (mean over configs): " + ", ".join(
