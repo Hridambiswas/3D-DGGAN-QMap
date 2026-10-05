@@ -9,6 +9,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{makecell}
+\usepackage{float}
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
@@ -20,19 +21,18 @@
 % Every table below is generated from the result files by
 % make_supplementary.py; nothing is typed in by hand.
 
-\title{Supplementary Material\\[2pt]
-\large 3D-DGGAN-QMap: Calibrated, Alignment-Tolerant Voxel-Wise Quality Maps
-for Localizing Failures in 3D Medical Image Synthesis}
-\date{}
-
 \begin{document}
-\maketitle
+\begin{center}
+{\Large Supplementary Material}\\[2pt]
+3D-DGGAN-QMap: Calibrated, Alignment-Tolerant Voxel-Wise Quality Maps for
+Localizing Failures in 3D Medical Image Synthesis
+\end{center}
 
 \section{Constants}
 Table~\ref{tab:s-constants} lists every constant of \Qs, of the controlled
 protocol and of \QG, read from the code that produced the results.
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Constants of \Qs, the controlled protocol and \QG.}
 \label{tab:s-constants}
 \centering\small
@@ -46,11 +46,26 @@ reported in the paper, as recorded by the training script at launch
 slab and slice critics; the reconstruction weight $\alpha_\mathrm{rec}$
 with the adversarial term normalized by its running mean).
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Training configurations.}
 \label{tab:s-training}
 \centering\small
 \input{tables/supp_training}
+\end{table}
+
+\section{Voxel-Level Calibration}
+Table~\ref{tab:s-exceedance} gives the voxel-level calibration summarized in
+Section~V-B of the paper. (The paper cites the tables of this supplement by
+number: S3 here, S4--S6 detection, S8 misalignment, S9 \QG.)
+
+\begin{table}[H]
+\caption{Voxel-level calibration: empirical over nominal exceedance at
+$p<10^{-3}$, overall, in the interior and in the four-voxel border shell
+(300 anomaly-free volumes per organ), and the correlation of $z$ with and
+without the finite-sample bound.}
+\label{tab:s-exceedance}
+\centering\small
+\input{tables/exceedance}
 \end{table}
 
 \section{Detection per Lesion Configuration}
@@ -60,7 +75,7 @@ lesions detected and the mean Dice for every detector and every lesion
 all detectors on the same test volumes.
 
 \newcommand{\organtable}[2]{%
-\begin{table}[h]
+\begin{table}[H]
 \caption{#2: share of lesions detected (\%) / mean Dice.}
 \label{tab:s-det-#1}
 \centering\footnotesize
@@ -74,12 +89,12 @@ all detectors on the same test volumes.
 Table~\ref{tab:s-structure} complements the detection rates of the main
 paper with mean Dice and voxel AUC.
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{Failures that keep the local mean: mean Dice / voxel AUC of local
 SSIM (\Qs), the local intensity difference ($S_\Delta$) and both combined, at
 4\,mm; 30 subjects per organ.}
 \label{tab:s-structure}
-\centering\small
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
 \input{tables/supp_structure}
 \end{table}
 
@@ -87,7 +102,7 @@ SSIM (\Qs), the local intensity difference ($S_\Delta$) and both combined, at
 Table~\ref{tab:s-misalignment} gives both lesion contrasts and the
 recovered displacement field.
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{A 10\,mm lesion under a 2\,mm elastic warp, 30 subjects per organ:
 median detected-to-true volume ratio, mean Dice and share detected; and, for
 $\tau=3$\,mm, the median angle between the recovered and the applied
@@ -105,26 +120,19 @@ paper reports (omission test for omissions and flattening, commission test
 for commissions), by local SSIM after the same smoothing ($Q$), and the
 change in PSNR the failure caused.
 
-\begin{table}[h]
+\begin{table}[H]
 \caption{\QG{} on unseen patients, by failure (radius in mm, contrast in
-window units); failures that no test localized in any patient are omitted.}
+window units); failures that no test localized in at least 5\% of a
+generator's patients are omitted.}
 \label{tab:s-qstarg}
 \centering\small
 \input{tables/supp_qstarg}
 \end{table}
 
 \section{Reproduction}
-The repository contains the code, data splits, trained weights, every
-result file, and the scripts that turn the result files into the tables of
-the paper and of this supplement:
-\begin{itemize}
-\item \texttt{qstar/summarize\_native.py}: per-subject records to summary
-statistics with intervals;
-\item \texttt{paper/revision/make\_tables.py}: the paper's tables and every
-number quoted in its text;
-\item \texttt{paper/revision/make\_supplementary.py}: the tables above.
-\end{itemize}
-The studies resume from their result files, so an interrupted run continues
-where it stopped.
+The repository contains the code, data splits, trained weights and every
+result file; \texttt{summarize\_native.py}, \texttt{make\_tables.py} and
+\texttt{make\_supplementary.py} turn the result files into every table and
+number of the paper and of this supplement.
 
 \end{document}
