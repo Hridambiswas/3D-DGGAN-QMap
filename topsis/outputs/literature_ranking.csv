@@ -1,0 +1,16 @@
+organ,method,closeness_equal,rank_equal,closeness_entropy,rank_entropy,rank_range_drop_one
+liver,3D-GAN,0.5058,4,0.5429,4,3-4
+liver,HA-GAN,0.129,5,0.0124,5,5-5
+liver,3D-alpha-WGAN,0.7374,2,0.899,2,2-2
+liver,CT-SGAN,0.5218,3,0.5666,3,3-4
+liver,3D-DGGAN,1.0,1,1.0,1,1-1
+spine,3D-GAN,0.428,4,0.3026,4,2-4
+spine,HA-GAN,0.6201,2,0.7248,2,2-4
+spine,3D-alpha-WGAN,0.6028,3,0.6475,3,2-3
+spine,CT-SGAN,0.3171,5,0.2143,5,5-5
+spine,3D-DGGAN,0.9908,1,0.9983,1,1-1
+brain,3D-GAN,0.358,5,0.1291,5,2-5
+brain,HA-GAN,0.6444,2,0.8803,2,2-3
+brain,3D-alpha-WGAN,0.5563,3,0.7599,3,2-5
+brain,CT-SGAN,0.3931,4,0.2667,4,4-5
+brain,3D-DGGAN,0.9796,1,0.9952,1,1-1
