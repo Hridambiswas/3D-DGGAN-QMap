@@ -15,8 +15,9 @@ patients it never saw.
 brains), the calibration used by earlier voxel-wise maps reported a false
 cluster in \PubFwerRange{} of anomaly-free volumes at a nominal 5\%, whereas
 \Qs{} reported one in \CluFwerRange. The combined map detected \CombDetAll{}
-of synthetic lesions and \StructCombFlat{} of regions of lost texture, which
-an intensity difference alone missed, and tolerated elastic misalignment. On
+of synthetic lesions and \StructCombChk{} of strong checkerboard artefacts,
+which an intensity difference alone never detected, and tolerated elastic
+misalignment. On
 reconstructions by a retrained generative adversarial network, a simulated
 reference flagged \PubFlagged{} of tissue, while \QG{} kept a patient-level
 false-cluster rate of \QgFwer{} and localized erased lesions of 15\,mm.
