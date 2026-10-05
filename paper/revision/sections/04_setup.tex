@@ -82,7 +82,9 @@ combination with $Q$ at 4\,mm (Section~\ref{sec:combine}), all calibrated on
 the same null realizations.
 
 \subsection{Generators}
-The generator is our reimplementation of 3D-DGGAN~\cite{kim2024dggan}: an
+The generator is our reimplementation of 3D-DGGAN~\cite{kim2024dggan},
+whose public code~\cite{kim2024dggancode} comes without trained weights or a
+license; we rebuilt it from the paper and trained it on the data above. An
 encoder $E$ (five strided 3D convolutions and a linear layer) maps a volume
 to a 200-dimensional code; the generator $G$ (a linear layer and five 3D
 transposed convolutions, $\tanh$ output) receives
