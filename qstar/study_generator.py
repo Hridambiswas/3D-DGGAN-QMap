@@ -9,8 +9,11 @@ voxel of the analysis region R is either
   D-dn  the log absolute difference of their local means (in the organ's
         HU window), which SSIM's relative luminance term understates.
 A context null (mean and SD of the score within bins of window truncation
-n_eff and of the generator's local SD and mean), fitted on one set of unseen
-patients, turns scores into z. Clusters are formed at p < 0.001 and kept if
+n_eff and of local SD and mean), fitted on one set of unseen patients, turns
+scores into z, which is then re-standardized by the patient's own median and
+MAD (some patients are reconstructed uniformly worse). The context comes
+from the generator's output for the omission test and from the reference
+for the commission test (see METHODS). Clusters are formed at p < 0.001 and kept if
 larger than c, the ceil((n+1)(1-alpha))-th smallest largest-cluster size over
 a second, calibration set of unseen patients: split conformal, so for a new
 exchangeable patient P(any false cluster) <= alpha whatever the generator's
@@ -82,13 +85,34 @@ def reconstruct(G, E, x):
 
 
 def scores(x, r, mask, sp):
-    """Q-dn and D-dn scores (larger = worse) and context features in R."""
+    """Q-dn and D-dn scores (larger = worse) in R, and two context feature
+    sets: the generator's local SD and mean ("gen") and the reference's ("ref"),
+    each with n_eff."""
     xs, rs = smooth(x, DENOISE_MM, sp), smooth(r, DENOISE_MM, sp)
     win = Window(xs, mask, sp, SIGMA)
     q, mg, vg = win.q_moments(rs)
-    f = torch.stack([win.neff[mask], vg[mask].sqrt(), mg[mask]], 1)
+    ne = win.neff[mask]
+    f = {"gen": torch.stack([ne, vg[mask].sqrt(), mg[mask]], 1),
+         "ref": torch.stack([ne, win.vr[mask].sqrt(), win.mr[mask]], 1)}
     return {"Q-dn": -torch.atanh(q[mask].clamp(-0.999, 0.999)),
             "D-dn": torch.log((win.mr - mg)[mask].abs() + 1e-3)}, f, float(q[mask].mean())
+
+
+# method -> (score, contexts whose z is maximized, two-sided). Two directional
+# tests, each calibrated on its own:
+#   D-gen  conditioned on the generator's appearance: targets OMISSION (the
+#          scan has something the generator did not draw; the generator's
+#          own context describes the tissue that should be there)
+#   D-ref  conditioned on the reference's appearance: targets COMMISSION (the
+#          generator drew something the scan does not have, which cannot
+#          change the reference's context)
+#   Q-dn   structural similarity after 2 mm smoothing, generator context
+# Tried and dropped (null clusters of thousands of voxels, i.e. no power):
+# the maximum over both contexts, a signed difference, and a 4-minus-25 mm
+# band-pass of it; this generator's errors are regional biases and errors
+# along edges, which those statistics pick up in every lesion-free patient.
+METHODS = {"D-gen": ("D-dn", ("gen",), False), "D-ref": ("D-dn", ("ref",), False),
+           "Q-dn": ("Q-dn", ("gen",), False)}
 
 
 def psnr(a, b):
@@ -158,32 +182,53 @@ def main(a):
            "n_unseen": len(unseen), "folds": [], "patients": []}
     sign = OMISSION_SIGN[a.organ]
     for fi, (test, fit, cal) in enumerate(roles):
-        # 1. context null on the fit set
-        fs, ss = [], {k: [] for k in ("Q-dn", "D-dn")}
+        # 1. context nulls on the fit set, one per (score, context)
+        fs = {ctx: [] for ctx in ("gen", "ref")}
+        ss = {k: [] for k in ("Q-dn", "D-dn")}
         for i in fit:
             p = patient(i)
-            k = torch.randperm(len(p.f), device=DEV)[:PER_SUBJECT]
-            fs.append(p.f[k])
+            k = torch.randperm(len(p.s["Q-dn"]), device=DEV)[:PER_SUBJECT]
+            for ctx in fs:
+                fs[ctx].append(p.f[ctx][k])
             for key in ss:
                 ss[key].append(p.s[key][k])
-        fs = torch.cat(fs)
-        nulls = {key: ContextNull(fs, torch.cat(v), NBINS) for key, v in ss.items()}
+        fs = {ctx: torch.cat(v) for ctx, v in fs.items()}
+        ss = {key: torch.cat(v) for key, v in ss.items()}
+        nulls = {(key, ctx): ContextNull(fs[ctx], ss[key], NBINS) for key in ss for ctx in fs}
         del fs, ss
+
+        def pval(m, s, f):
+            """Each context's z map is re-standardized by the patient's own
+            median and MAD: generators reconstruct some patients uniformly
+            worse than others, and a failure is a LOCAL deviation from the
+            patient's own quality. Contexts combine by maximum, p-values by
+            Bonferroni; the conformal threshold keeps the result valid."""
+            key, ctxs, two = METHODS[m]
+            zs = []
+            for ctx in ctxs:
+                z = nulls[(key, ctx)].z(f[ctx], s[key]).float()
+                med = z.median()
+                mad = (z - med).abs().median().clamp_min(1e-6) * 1.4826
+                z = (z - med) / mad
+                zs.append(z.abs() if two else z)
+            z = torch.stack(zs).amax(0)
+            return (torch.special.ndtr(-z) * len(zs) * (2 if two else 1)).clamp(max=1.0)
+
         # 2. split-conformal extent threshold on the calibration set
-        cmax = {key: [] for key in nulls}
+        cmax = {m: [] for m in METHODS}
         for i in cal:
             p = patient(i)
             cl = Clusters(p.mask_np)
-            for key, n_ in nulls.items():
-                cmax[key].append(cl.max_size(n_.p(p.f, p.s[key]) < P_CF))
-        c = {key: order_threshold(v) for key, v in cmax.items()}
+            for m in METHODS:
+                cmax[m].append(cl.max_size(pval(m, p.s, p.f) < P_CF))
+        c = {m: order_threshold(v) for m, v in cmax.items()}
         out["folds"].append({"fit": len(fit), "cal": len(cal), "test": len(test), "c": c})
         print(f"[fold {fi}] fit {len(fit)} cal {len(cal)} test {len(test)}  c = {c}  "
               f"[{time.time() - t0:.0f}s]", flush=True)
         torch.cuda.empty_cache()
 
-        def anomaly(p, s, f, key, cl):
-            return cl.keep(nulls[key].p(f, s[key]) < P_CF, c[key], "gt")
+        def anomaly(p, s, f, m, cl):
+            return cl.keep(pval(m, s, f) < P_CF, c[m], "gt")
 
         # 3. test set
         for ti, i in enumerate(test[:a.max_test] if a.max_test else test):
@@ -192,9 +237,9 @@ def main(a):
             rr = np.random.default_rng(seed_for(a.tag, p.sid, "site"))
             row = {"sid": p.sid, "fold": fi, "qmean": p.qmean,
                    "psnr": psnr(p.x, p.r), "null": {}}
-            for key in nulls:
-                A = anomaly(p, p.s, p.f, key, cl)
-                row["null"][key] = {"any": bool(A.any()), "size": int(A.sum())}
+            for m in METHODS:
+                A = anomaly(p, p.s, p.f, m, cl)
+                row["null"][m] = {"any": bool(A.any()), "size": int(A.sum())}
             if ti < a.n_published:
                 # the draft's corruption null on this patient's reconstruction
                 gen = torch.Generator(device=DEV).manual_seed(seed_for(p.sid, "corruption"))
@@ -217,8 +262,8 @@ def main(a):
                     kept = float((r2 - p.r)[T].mean() / (x2 - p.x)[T].mean())
                     fails[f"omission_r{r_mm:g}_d{d:g}"] = {
                         "kept": kept, "dpsnr": psnr(x2, r2) - row["psnr"], "dq": q2 - p.qmean,
-                        **{key: detection_metrics(anomaly(p, s2, f2, key, cl), T_np, near, p.sp)
-                           for key in nulls}}
+                        **{m: detection_metrics(anomaly(p, s2, f2, m, cl), T_np, near, p.sp)
+                           for m in METHODS}}
                 for d in COMMISSION_DELTAS:
                     # commission: a blob in r that the reference does not have
                     off, T = lesion(p.x.shape, c0, r_mm, d, p.sp, DEV)
@@ -228,8 +273,8 @@ def main(a):
                     s3, f3, q3 = scores(p.x, r3, p.mask, p.sp)
                     fails[f"commission_r{r_mm:g}_d{d:g}"] = {
                         "dpsnr": psnr(p.x, r3) - row["psnr"], "dq": q3 - p.qmean,
-                        **{key: detection_metrics(anomaly(p, s3, f3, key, cl), T_np, near, p.sp)
-                           for key in nulls}}
+                        **{m: detection_metrics(anomaly(p, s3, f3, m, cl), T_np, near, p.sp)
+                           for m in METHODS}}
             for r_mm in FLAT_RADII:
                 w, T = lesion(p.x.shape, c0, r_mm, 1.0, p.sp, DEV)
                 T_np = T.cpu().numpy() & p.mask_np
@@ -238,8 +283,8 @@ def main(a):
                 s4, f4, q4 = scores(p.x, r4, p.mask, p.sp)
                 fails[f"flattening_r{r_mm:g}"] = {
                     "dpsnr": psnr(p.x, r4) - row["psnr"], "dq": q4 - p.qmean,
-                    **{key: detection_metrics(anomaly(p, s4, f4, key, cl), T_np, near, p.sp)
-                       for key in nulls}}
+                    **{m: detection_metrics(anomaly(p, s4, f4, m, cl), T_np, near, p.sp)
+                       for m in METHODS}}
             row["failures"] = fails
             out["patients"].append(row)
             if ti % 10 == 0:
@@ -248,7 +293,7 @@ def main(a):
         torch.cuda.empty_cache()
 
     pts = out["patients"]
-    out["fwer"] = {key: float(np.mean([r["null"][key]["any"] for r in pts])) for key in ("Q-dn", "D-dn")}
+    out["fwer"] = {m: float(np.mean([r["null"][m]["any"] for r in pts])) for m in METHODS}
     pub = [r["null"]["published"] for r in pts if "published" in r["null"]]
     if pub:
         out["fwer"]["published"] = float(np.mean([x["any"] for x in pub]))
@@ -261,7 +306,7 @@ def main(a):
     for kind in ("omission_r15_d0.5", "commission_r10_d0.5", "commission_r15_d0.8", "flattening_r20"):
         rows = [r["failures"][kind] for r in pts]
         print(f"  {kind:22s} " + "  ".join(
-            f"{key} det {np.mean([x[key]['det'] for x in rows]):.2f}" for key in ("Q-dn", "D-dn"))
+            f"{m} det {np.mean([x[m]['det'] for x in rows]):.2f}" for m in METHODS)
             + f"  dPSNR {np.mean([x['dpsnr'] for x in rows]):+.3f} dB")
     print(f"wrote {path}  [{time.time() - t0:.0f}s]")
 
