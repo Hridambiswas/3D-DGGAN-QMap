@@ -86,9 +86,16 @@ RULES = [("published", r"published (param.\ $p$)"),
 REP_RULES = ("published", "maxstat", "cluster")   # the rules the replication repeats
 
 
+def replication(S, o):
+    """The organ's replication summary, once it covers every calibration subject."""
+    r = S.get(o, {}).get("replication", {})
+    full = r and r.get("subjects") == S.get(o, {}).get("calibration", {}).get("subjects")
+    return r if full else {}
+
+
 def fwer(S, o, block, key):
     if block == "rep":
-        return S.get(o, {}).get("replication", {}).get(key)
+        return replication(S, o).get(key)
     return S.get(o, {}).get("calibration", {}).get(block, {}).get("fwer", {}).get(key)
 
 
@@ -322,7 +329,7 @@ def numbers(S, noise, G):
            if S.get(o, {}).get("calibration", {}).get("tau0")]
     rng = lambda v: (f"{pct(min(v))}--{pct(max(v))}\\%" if len(v) > 1 else f"{pct(v[0])}\\%") if v else r"\textbf{??}"
     # the headline rates come from all null sets once every organ has them
-    rep = {o: S[o]["replication"] for o in ORGANS if S.get(o, {}).get("replication")}
+    rep = {o: replication(S, o) for o in ORGANS if replication(S, o)}
     if len(rep) == len(ORGANS):
         pub = [r["published"]["rate"] for r in rep.values()]
         clu = [r["cluster"]["rate"] for r in rep.values()]
@@ -385,7 +392,7 @@ def more_numbers(N, S, G):
     cal = {o: S[o]["calibration"] for o in ORGANS if S.get(o, {}).get("calibration", {}).get("tau0")}
     # per-subject spread of the published rule, over all null sets once the
     # replication covers every organ (as Fig. subjects shows it)
-    rep = [S[o]["replication"] for o in ORGANS if S.get(o, {}).get("replication")]
+    rep = [replication(S, o) for o in ORGANS if replication(S, o)]
     if len(rep) == len(ORGANS):
         subj = [r["published"]["subject_rate_max"] for r in rep]
     else:
