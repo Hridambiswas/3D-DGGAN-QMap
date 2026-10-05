@@ -1,0 +1,266 @@
+{
+ "organ": "brain",
+ "run_dir": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half",
+ "n_train": 52,
+ "n_val": 11,
+ "ckpt": {
+  "ep50": {
+   "epoch": 50,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_epoch50.pt",
+   "val": {
+    "mae": 0.16373589634895325,
+    "mae_fg": 0.09531817585229874,
+    "psnr": 14.776748657226562,
+    "ssim_fg": 0.2123749703168869
+   },
+   "val_sd": {
+    "mae": 0.007173438090831041,
+    "mae_fg": 0.018284818157553673,
+    "psnr": 0.4628101587295532,
+    "ssim_fg": 0.06539539992809296
+   },
+   "train": {
+    "mae": 0.16553521156311035,
+    "mae_fg": 0.10621687769889832,
+    "psnr": 14.672904968261719,
+    "ssim_fg": 0.18648295104503632
+   }
+  },
+  "ep100": {
+   "epoch": 100,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_epoch100.pt",
+   "val": {
+    "mae": 0.07311245799064636,
+    "mae_fg": 0.10336506366729736,
+    "psnr": 20.092073440551758,
+    "ssim_fg": 0.2870364189147949
+   },
+   "val_sd": {
+    "mae": 0.00721542676910758,
+    "mae_fg": 0.019439706578850746,
+    "psnr": 1.2398478984832764,
+    "ssim_fg": 0.0747026577591896
+   },
+   "train": {
+    "mae": 0.07231660932302475,
+    "mae_fg": 0.10457909107208252,
+    "psnr": 20.2758846282959,
+    "ssim_fg": 0.2878006398677826
+   }
+  },
+  "ep150": {
+   "epoch": 150,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_epoch150.pt",
+   "val": {
+    "mae": 0.03842397779226303,
+    "mae_fg": 0.0949535071849823,
+    "psnr": 22.10883331298828,
+    "ssim_fg": 0.34461748600006104
+   },
+   "val_sd": {
+    "mae": 0.004637592006474733,
+    "mae_fg": 0.018140897154808044,
+    "psnr": 1.1022690534591675,
+    "ssim_fg": 0.08795758336782455
+   },
+   "train": {
+    "mae": 0.036283355206251144,
+    "mae_fg": 0.09251519292593002,
+    "psnr": 23.21063804626465,
+    "ssim_fg": 0.3682897090911865
+   }
+  },
+  "ep200": {
+   "epoch": 200,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_epoch200.pt",
+   "val": {
+    "mae": 0.028369713574647903,
+    "mae_fg": 0.08963131159543991,
+    "psnr": 22.661033630371094,
+    "ssim_fg": 0.3769771456718445
+   },
+   "val_sd": {
+    "mae": 0.005222591571509838,
+    "mae_fg": 0.018994228914380074,
+    "psnr": 1.36590576171875,
+    "ssim_fg": 0.10645534098148346
+   },
+   "train": {
+    "mae": 0.02505125291645527,
+    "mae_fg": 0.08521658182144165,
+    "psnr": 24.614547729492188,
+    "ssim_fg": 0.4179738461971283
+   }
+  },
+  "ep250": {
+   "epoch": 250,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_epoch250.pt",
+   "val": {
+    "mae": 0.025366520509123802,
+    "mae_fg": 0.0886441171169281,
+    "psnr": 22.653671264648438,
+    "ssim_fg": 0.3785889446735382
+   },
+   "val_sd": {
+    "mae": 0.00577987777069211,
+    "mae_fg": 0.0195798147469759,
+    "psnr": 1.4687236547470093,
+    "ssim_fg": 0.1081228256225586
+   },
+   "train": {
+    "mae": 0.020907066762447357,
+    "mae_fg": 0.08178532123565674,
+    "psnr": 25.350082397460938,
+    "ssim_fg": 0.44051578640937805
+   }
+  },
+  "ep300": {
+   "epoch": 300,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_epoch300.pt",
+   "val": {
+    "mae": 0.024322034791111946,
+    "mae_fg": 0.08838166296482086,
+    "psnr": 22.57525062561035,
+    "ssim_fg": 0.37706735730171204
+   },
+   "val_sd": {
+    "mae": 0.006067054346203804,
+    "mae_fg": 0.019846990704536438,
+    "psnr": 1.4824469089508057,
+    "ssim_fg": 0.10689879208803177
+   },
+   "train": {
+    "mae": 0.01897967793047428,
+    "mae_fg": 0.0793081521987915,
+    "psnr": 25.8115177154541,
+    "ssim_fg": 0.45703205466270447
+   }
+  },
+  "ep350": {
+   "epoch": 350,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_epoch350.pt",
+   "val": {
+    "mae": 0.02388644963502884,
+    "mae_fg": 0.0882708877325058,
+    "psnr": 22.514442443847656,
+    "ssim_fg": 0.37631723284721375
+   },
+   "val_sd": {
+    "mae": 0.0061974115669727325,
+    "mae_fg": 0.019992854446172714,
+    "psnr": 1.4837960004806519,
+    "ssim_fg": 0.106025829911232
+   },
+   "train": {
+    "mae": 0.017824092879891396,
+    "mae_fg": 0.07696067541837692,
+    "psnr": 26.183929443359375,
+    "ssim_fg": 0.4722926914691925
+   }
+  },
+  "ep400": {
+   "epoch": 400,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_epoch400.pt",
+   "val": {
+    "mae": 0.023673420771956444,
+    "mae_fg": 0.08842853456735611,
+    "psnr": 22.468017578125,
+    "ssim_fg": 0.3768821954727173
+   },
+   "val_sd": {
+    "mae": 0.006287779659032822,
+    "mae_fg": 0.020271925255656242,
+    "psnr": 1.4906933307647705,
+    "ssim_fg": 0.10573891550302505
+   },
+   "train": {
+    "mae": 0.01697591505944729,
+    "mae_fg": 0.07472493499517441,
+    "psnr": 26.502756118774414,
+    "ssim_fg": 0.48695334792137146
+   }
+  },
+  "best": {
+   "epoch": 231,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_best.pt",
+   "val": {
+    "mae": 0.026151161640882492,
+    "mae_fg": 0.0888640359044075,
+    "psnr": 22.679096221923828,
+    "ssim_fg": 0.3792358636856079
+   },
+   "val_sd": {
+    "mae": 0.005614836700260639,
+    "mae_fg": 0.019440261647105217,
+    "psnr": 1.445644497871399,
+    "ssim_fg": 0.10842861235141754
+   },
+   "train": {
+    "mae": 0.022102734073996544,
+    "mae_fg": 0.08293003588914871,
+    "psnr": 25.114686965942383,
+    "ssim_fg": 0.4330332279205322
+   }
+  },
+  "latest": {
+   "epoch": 400,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\brain_rmsprop_half\\brain_latest.pt",
+   "val": {
+    "mae": 0.023673420771956444,
+    "mae_fg": 0.08842853456735611,
+    "psnr": 22.468017578125,
+    "ssim_fg": 0.37688225507736206
+   },
+   "val_sd": {
+    "mae": 0.006287779659032822,
+    "mae_fg": 0.02027192711830139,
+    "psnr": 1.4906933307647705,
+    "ssim_fg": 0.10573892295360565
+   },
+   "train": {
+    "mae": 0.01697591319680214,
+    "mae_fg": 0.07472493499517441,
+    "psnr": 26.502756118774414,
+    "ssim_fg": 0.48695334792137146
+   }
+  }
+ },
+ "baseline_mean": {
+  "mae": 0.03909522667527199,
+  "mae_fg": 0.10522174835205078,
+  "psnr": 20.714580535888672,
+  "ssim_fg": 0.30570167303085327
+ },
+ "baseline_nn": {
+  "mae": 0.026205891743302345,
+  "mae_fg": 0.10183922946453094,
+  "psnr": 21.33995246887207,
+  "ssim_fg": 0.3176593780517578
+ },
+ "selected": "best",
+ "frac_beats_nn": {
+  "mae_fg": 0.8181818181818182,
+  "ssim_fg": 1.0
+ },
+ "frac_beats_mean": {
+  "mae_fg": 0.9090909090909091,
+  "ssim_fg": 1.0
+ },
+ "samples": {
+  "generated": {
+   "hist_w1": 0.004158886149525642,
+   "mmd2_vs_val": -0.03763556480407715,
+   "diversity": 0.040000048669224436,
+   "nn_train_mean": 0.027268566529859196
+  },
+  "real_train_reference": {
+   "hist_w1": 0.006030162796378136,
+   "mmd2_vs_val": 0.00011205673217773438,
+   "diversity": 0.05238245542753826
+  },
+  "real_val": {
+   "diversity": 0.04659925888885151,
+   "nn_train_mean": 0.026205889880657196
+  }
+ }
+}
