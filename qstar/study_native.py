@@ -7,6 +7,7 @@ misalignment and geometry tables comes from this file.
     python study_native.py detection    --organ liver
     python study_native.py misalignment --organ liver
     python study_native.py replication  --organ liver
+    python study_native.py structure    --organ liver
     python study_native.py geometry     --organ liver
 
 Each study appends one JSON line per subject to
@@ -395,6 +396,20 @@ def study_calibration(a):
 
 
 # ----------------------------------------------------------------- detection
+def two_stage(z, rules, nulls, cl, mask_np):
+    """Locate at 6 mm with the cluster rule, resolve the extent at 2.5 mm by
+    BH inside a 2-voxel dilation of those clusters (Eq. 12)."""
+    A6 = rules[6.0].cluster(z[6.0])
+    reg = ndimage.binary_dilation(A6, SIX, iterations=2) & mask_np
+    if not reg.any():
+        return np.zeros_like(mask_np)
+    rv = torch.from_numpy(reg[mask_np]).to(DEV)
+    p_f = nulls[2.5].p(z[2.5], "loo")
+    sel = torch.zeros_like(rv)
+    sel[rv] = bh(p_f[rv], QFDR)
+    return cl.volume(sel)
+
+
 def study_detection(a):
     out = os.path.join(HERE, "results", "native", f"detection_{a.organ}.jsonl")
     seen = done_sids(out)
@@ -453,18 +468,8 @@ def study_detection(a):
                 Ams = cl.keep(LooNull._rank_p(zms, ms_sorted) < P_CF, c_ms, "gt")
                 res["scale_space_max"] = {**detection_metrics(Ams, T_np, near, sp),
                                           "auc": auc(zms, T_vec, away)}
-                # two-stage: locate at 6 mm with the cluster rule, resolve the
-                # extent at 2.5 mm by BH inside a 2-voxel dilation of those clusters
-                A6 = rules[6.0].cluster(z[6.0])
-                reg = ndimage.binary_dilation(A6, SIX, iterations=2) & mask_np
-                A2 = np.zeros_like(mask_np)
-                if reg.any():
-                    rv = torch.from_numpy(reg[mask_np]).to(DEV)
-                    p_f = nulls[2.5].p(z[2.5], "loo")
-                    sel = torch.zeros_like(rv)
-                    sel[rv] = bh(p_f[rv], QFDR)
-                    A2 = cl.volume(sel)
-                res["two_stage"] = {**detection_metrics(A2, T_np, near, sp),
+                res["two_stage"] = {**detection_metrics(two_stage(z, rules, nulls, cl, mask_np),
+                                                        T_np, near, sp),
                                     "auc": res["q*_2.5mm"]["auc"]}
                 # baselines, all at 4 mm on the same test volume
                 res["bh_extent_4mm"] = detection_metrics(rules[4.0].corrected(z[4.0]), T_np, near, sp)
@@ -598,6 +603,86 @@ def study_misalignment(a):
         torch.cuda.empty_cache()
 
 
+# ----------------------------------------------------------------- structure
+STRUCT = (("flatten", 6.0, None), ("flatten", 10.0, None),
+          ("checker", 6.0, 0.02), ("checker", 10.0, 0.02),
+          ("checker", 6.0, 0.05), ("checker", 10.0, 0.05))
+FLAT_MM = 2.0         # smoothing that removes texture and keeps the local mean
+
+
+def smooth(v, sp, mm):
+    return blur(v, mm, sp) / blur(torch.ones_like(v), mm, sp)
+
+
+def checkerboard(shape):
+    zz, yy, xx = torch.meshgrid(*(torch.arange(n, device=DEV) for n in shape), indexing="ij")
+    return 1.0 - 2.0 * ((zz + yy + xx) % 2).float()
+
+
+def study_structure(a):
+    """Failures that leave the local mean intact, applied to the corrupted
+    volume as a generator would produce them: texture removed inside a sphere
+    (the volume replaced by its own 2 mm smoothing, as an over-smoothing
+    generator does) and a voxel-period checkerboard of amplitude 0.02 or 0.05,
+    the artefact of strided transposed convolutions. A local intensity
+    difference cannot see either; Q* is compared with it under the same
+    calibration and the same null draws."""
+    out = os.path.join(HERE, "results", "native", f"structure_{a.organ}.jsonl")
+    seen = done_sids(out)
+    for sid in subjects(a.organ, a.subjects):
+        if sid in seen:
+            continue
+        t0 = time.time()
+        ref, mask_np, sp = load(a.organ, sid)
+        mask = torch.from_numpy(mask_np).to(DEV)
+        cl = Clusters(mask_np)
+        gen = torch.Generator(device=DEV).manual_seed(seed_for(sid, "structure"))
+        rng = np.random.default_rng(seed_for(sid, "structure", "centre"))
+        wins = {s: Window(ref, mask, sp, s) for s in SIGMAS}
+        S = {s: [] for s in SIGMAS}
+        Sd = []
+        for _ in range(N_NULL):
+            v = draw(ref, sp, gen)
+            for s in SIGMAS:
+                S[s].append(-wins[s].q(v))
+            Sd.append((wins[4.0].avg(v) - wins[4.0].mr).abs())
+        nulls = {s: LooNull(S[s], mask) for s in SIGMAS}
+        rules = {s: Rules(nulls[s], cl, need=("clu",)) for s in SIGMAS}
+        nulld = LooNull(Sd, mask)
+        rd = Rules(nulld, cl, need=("clu",))
+        del S, Sd
+        centre, depth = lesion_centre(mask_np, sp, 10.0, rng)
+        cb = checkerboard(ref.shape)
+        rec = {"sid": sid, "organ": a.organ, "centre": centre, "depth_mm": depth, "results": {}}
+        for kind, r_mm, amp in STRUCT:
+            w, T = lesion(ref.shape, centre, r_mm, 1.0, sp, DEV)
+            T_np = T.cpu().numpy() & mask_np
+            T_vec = torch.from_numpy(T_np[mask_np]).to(DEV)
+            away = ~torch.from_numpy(ndimage.binary_dilation(T_np, SIX, iterations=2)[mask_np]).to(DEV)
+            near = near_lesion(T_np, sp)
+            v = draw(ref, sp, gen)
+            v = v + w * (smooth(v, sp, FLAT_MM) - v) if kind == "flatten" else v + w * amp * cb
+            z = {s: nulls[s].z(-wins[s].q(v)) for s in SIGMAS}
+            res = {f"q*_{s:g}mm": {**detection_metrics(rules[s].cluster(z[s]), T_np, near, sp),
+                                   "auc": auc(z[s], T_vec, away)} for s in (2.5, 4.0)}
+            res["two_stage"] = {**detection_metrics(two_stage(z, rules, nulls, cl, mask_np), T_np, near, sp),
+                                "auc": res["q*_2.5mm"]["auc"]}
+            md = wins[4.0].avg(v) - wins[4.0].mr
+            zd = nulld.z(md.abs())
+            res["difference_4mm"] = {**detection_metrics(rd.cluster(zd), T_np, near, sp),
+                                     "auc": auc(zd, T_vec, away)}
+            key = f"{kind}_r{r_mm:g}" + (f"_a{amp:g}" if amp else "")
+            rec["results"][key] = {"T": int(T_np.sum()),
+                                   "mean_shift": float(md[mask][T_vec].abs().mean()), **res}
+        rec["seconds"] = round(time.time() - t0, 1)
+        append(out, rec)
+        print(f"[structure {a.organ}] {sid} detected (Q* 4 mm / difference): " + "  ".join(
+            f"{k} {int(r['q*_4mm']['det'])}/{int(r['difference_4mm']['det'])}"
+            for k, r in rec["results"].items()) + f"  [{rec['seconds']:.0f}s]", flush=True)
+        del nulls, rules, nulld
+        torch.cuda.empty_cache()
+
+
 # --------------------------------------------------------------- replication
 def study_replication(a):
     """Further independent null sets per subject at tau 0. Proposition 1
@@ -667,7 +752,7 @@ def study_geometry(a):
 
 STUDIES = {"calibration": study_calibration, "detection": study_detection,
            "misalignment": study_misalignment, "replication": study_replication,
-           "geometry": study_geometry}
+           "structure": study_structure, "geometry": study_geometry}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
