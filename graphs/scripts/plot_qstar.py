@@ -7,7 +7,9 @@ Figures of the Q* studies on native-resolution crops (qstar/study_native.py):
   calibration_subjects    each subject's false-cluster rate over all its null
                           sets, published rule against Q*, with the range a
                           rule exactly at 5% would show
-  detection_by_contrast   detection rate and Dice against lesion contrast
+  detection_by_contrast   detection rate and Dice against lesion contrast:
+                          SSIM, local difference, both combined, published
+  structure               detection of failures that keep the local mean
   misalignment            detected-to-true volume ratio under a 2 mm warp
 
 Each is written per organ to graphs/<organ>/ where it makes sense, and as
@@ -138,8 +140,8 @@ def fig_subjects():
     save(fig, "calibration_subjects", OUT, paper=True)
 
 
-DET = [("two_stage", "two-stage", BLUE), ("q*_2.5mm", "Q*, 2.5 mm", ORANGE),
-       ("q*_6mm", "Q*, 6 mm", AQUA), ("published_4mm", "published, 4 mm", DEEMPH)]
+DET = [("q*_4mm", "Q* (SSIM), 4 mm", BLUE), ("difference_4mm", "local difference, 4 mm", ORANGE),
+       ("combined_4mm", "both, calibrated maximum", AQUA), ("published_4mm", "published, 4 mm", DEEMPH)]
 
 
 def fig_detection(S):
@@ -150,7 +152,8 @@ def fig_detection(S):
     fig, axes = plt.subplots(2, len(organs), figsize=(2.4 * len(organs) + 0.6, 4.0), sharex=True,
                              sharey="row", squeeze=False)
     for j, o in enumerate(organs):
-        pc = S[o]["detection"]["per_config"]
+        # the combined study repeats the detection draws and adds the combination
+        pc = {**S[o].get("combined", {}).get("per_config", {}), **S[o]["detection"]["per_config"]}
         for key, name, color in DET:
             if key not in pc:
                 continue
@@ -173,6 +176,39 @@ def fig_detection(S):
     fig.legend(h, l, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.05))
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     save(fig, "detection_by_contrast", OUT, paper=True)
+
+
+STRUCT = [("flatten_r6", "texture\n6 mm"), ("flatten_r10", "texture\n10 mm"),
+          ("checker_r6_a0.02", "checker .02\n6 mm"), ("checker_r10_a0.02", "checker .02\n10 mm"),
+          ("checker_r6_a0.05", "checker .05\n6 mm"), ("checker_r10_a0.05", "checker .05\n10 mm")]
+
+
+def fig_structure(S):
+    organs = [o for o in ORGANS if S.get(o, {}).get("structure")]
+    if not organs:
+        return
+    fig, axes = plt.subplots(1, len(organs), figsize=(2.6 * len(organs) + 0.6, 2.5), sharey=True,
+                             squeeze=False)
+    dets = DET[:3]
+    w = 0.26
+    for ax, o in zip(axes[0], organs):
+        pc = S[o]["structure"]["per_config"]
+        for i, (cfg, _) in enumerate(STRUCT):
+            for k, (key, name, color) in enumerate(dets):
+                if key in pc and cfg in pc[key]:
+                    ax.bar(i + (k - 1) * w, pc[key][cfg]["detection"]["rate"], w * 0.92, color=color,
+                           linewidth=0, label=name if i == 0 else None)
+        ax.set_xticks(range(len(STRUCT)))
+        ax.set_xticklabels([n for _, n in STRUCT], fontsize=6)
+        ax.set_ylim(0, 1.04)
+        ax.set_title(ORGAN_TITLE[o], loc="left")
+        ax.grid(axis="x", visible=False)
+    axes[0][0].set_ylabel("share detected")
+    axes[0][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    h, l = axes[0][0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=3, bbox_to_anchor=(0.5, -0.04))
+    fig.tight_layout(rect=(0, 0.07, 1, 1))
+    save(fig, "structure", OUT, paper=True)
 
 
 MIS = [("published_warpfree_tau0", "published,\nwarp-free null"), ("warpfree_tau0", "Q* rule,\nwarp-free null"),
@@ -214,6 +250,7 @@ def main():
     fig_calibration(S)
     fig_subjects()
     fig_detection(S)
+    fig_structure(S)
     fig_misalignment(S)
     print("figures written to", OUT)
 
