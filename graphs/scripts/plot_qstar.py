@@ -1,0 +1,181 @@
+"""
+Figures of the Q* studies on native-resolution crops (qstar/study_native.py):
+
+  calibration_fwer        false-cluster rate on lesion-free volumes per rule
+                          and organ, exact 95% intervals, 5% target
+  calibration_subjects    each subject's false-cluster rate, published rule
+                          against Q*: the spread a 6-map threshold leaves
+  detection_by_contrast   detection rate and Dice against lesion contrast
+  misalignment            detected-to-true volume ratio under a 2 mm warp
+
+Each is written per organ to graphs/<organ>/ where it makes sense, and as
+one multi-organ figure to graphs/qstar/ and the manuscript.
+
+    python plot_qstar.py
+"""
+import json
+import os
+
+import numpy as np
+import matplotlib.pyplot as plt
+
+from style import (setup, save, ref_line, marker_kw, whisker, bar, ROOT, BLUE, ORANGE, AQUA,
+                   YELLOW, DEEMPH, INK2, MUTED, ORGAN_TITLE)
+
+ORGANS = ("liver", "spine", "brain")
+NATIVE = os.path.join(ROOT, "qstar", "results", "native")
+OUT = os.path.join(ROOT, "graphs", "qstar")
+RULES = [("cluster", "Q* (cluster rule)"), ("maxstat", "voxel max-statistic"),
+         ("corrected", "BH-formed, corrected"), ("bh_only", "BH only"),
+         ("published", "published (6 maps)")]
+
+
+def summary():
+    p = os.path.join(NATIVE, "summary.json")
+    return json.load(open(p)) if os.path.exists(p) else {}
+
+
+def records(study, organ):
+    p = os.path.join(NATIVE, f"{study}_{organ}.jsonl")
+    return [json.loads(l) for l in open(p) if l.strip()] if os.path.exists(p) else []
+
+
+def fig_calibration(S):
+    organs = [o for o in ORGANS if S.get(o, {}).get("calibration", {}).get("tau0")]
+    if not organs:
+        return
+    for cond, tag in (("tau0", ""), ("tau3_warp2", "_warp")):
+        fig, axes = plt.subplots(1, len(organs), figsize=(2.4 * len(organs) + 0.9, 2.3), sharey=True,
+                                 squeeze=False)
+        for ax, o in zip(axes[0], organs):
+            f = S[o]["calibration"].get(cond, {}).get("fwer", {})
+            ax.set_xlim(-0.6, len(RULES) - 0.4)
+            ax.set_ylim(0, 0.32)
+            for i, (key, _) in enumerate(RULES):
+                if key not in f:
+                    continue
+                r = f[key]
+                bar(ax, i, r["rate"], 0.56, BLUE if key == "cluster" else DEEMPH)
+                whisker(ax, i, r["cp"][0], min(r["cp"][1], 0.32))
+            ax.axhline(0.05, color=MUTED, lw=0.8, zorder=1)
+            ax.set_yticks([0, 0.05, 0.1, 0.2, 0.3])
+            ax.set_xticks(range(len(RULES)))
+            ax.set_xticklabels([n for _, n in RULES], rotation=35, ha="right")
+            n = f.get("cluster", {}).get("n", 0)
+            ax.set_title(f"{ORGAN_TITLE[o]}  ({n} lesion-free volumes)", loc="left")
+            ax.grid(axis="x", visible=False)
+        axes[0][0].set_ylabel("volumes with a false cluster\n(target 5%)")
+        axes[0][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+        fig.tight_layout()
+        save(fig, f"calibration_fwer{tag}", OUT, paper=(cond == "tau0"))
+
+
+def fig_subjects():
+    data = {o: records("calibration", o) for o in ORGANS}
+    data = {o: r for o, r in data.items() if r}
+    if not data:
+        return
+    fig, ax = plt.subplots(figsize=(3.5, 2.4))
+    rng = np.random.default_rng(0)
+    xt, xl = [], []
+    for j, (o, recs) in enumerate(data.items()):
+        for k, (key, color, name) in enumerate((("published", DEEMPH, "published"),
+                                                ("cluster", BLUE, "Q*"))):
+            v = np.array([np.mean(r["conditions"]["tau0"]["fwer"][key]) for r in recs])
+            x = j * 2.6 + k
+            ax.scatter(x + rng.uniform(-0.18, 0.18, len(v)), v, s=14, color=color,
+                       edgecolor="#fcfcfb", linewidth=0.6, zorder=3,
+                       label=name if j == 0 else None)
+            xt.append(x)
+            xl.append(f"{ORGAN_TITLE[o]}\n{name}")
+    ref_line(ax, 0.05, "5% target", where="right-above")
+    ax.set_xticks(xt)
+    ax.set_xticklabels(xl, fontsize=6.5)
+    ax.set_ylabel("false-cluster rate per subject")
+    ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    ax.legend(loc="upper left")
+    ax.grid(axis="x", visible=False)
+    fig.tight_layout()
+    save(fig, "calibration_subjects", OUT, paper=True)
+
+
+DET = [("two_stage", "two-stage", BLUE), ("q*_2.5mm", "Q*, 2.5 mm", ORANGE),
+       ("q*_6mm", "Q*, 6 mm", AQUA), ("published_4mm", "published, 4 mm", DEEMPH)]
+
+
+def fig_detection(S):
+    organs = [o for o in ORGANS if S.get(o, {}).get("detection")]
+    if not organs:
+        return
+    deltas = ("0.05", "0.1", "0.2")
+    fig, axes = plt.subplots(2, len(organs), figsize=(2.4 * len(organs) + 0.6, 4.0), sharex=True,
+                             squeeze=False)
+    for j, o in enumerate(organs):
+        pc = S[o]["detection"]["per_config"]
+        for key, name, color in DET:
+            if key not in pc:
+                continue
+            det = [np.mean([pc[key][f"r{r}_d{d}"]["detection"]["rate"] for r in ("4", "6", "10")])
+                   for d in deltas]
+            dice = [np.mean([pc[key][f"r{r}_d{d}"]["dice"]["mean"] for r in ("4", "6", "10")])
+                    for d in deltas]
+            x = [float(d) for d in deltas]
+            axes[0][j].plot(x, det, color=color, label=name, **marker_kw(color))
+            axes[1][j].plot(x, dice, color=color, label=name, **marker_kw(color))
+        axes[0][j].set_title(ORGAN_TITLE[o], loc="left")
+        axes[0][j].set_ylim(-0.03, 1.03)
+        axes[1][j].set_ylim(-0.02, max(0.8, axes[1][j].get_ylim()[1]))
+        axes[1][j].set_xlabel("lesion contrast Δ (window units)")
+        axes[1][j].set_xticks([0.05, 0.1, 0.2])
+    axes[0][0].set_ylabel("detection rate")
+    axes[0][0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
+    axes[1][0].set_ylabel("Dice")
+    h, l = axes[0][0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=4, bbox_to_anchor=(0.5, -0.05))
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    save(fig, "detection_by_contrast", OUT, paper=True)
+
+
+MIS = [("published_warpfree_tau0", "published,\nwarp-free null"), ("warpfree_tau0", "Q* rule,\nwarp-free null"),
+       ("matched_tau0", "matched null,\nτ = 0"), ("matched_tau3", "matched null,\nτ = 3 mm")]
+
+
+def fig_misalignment(S):
+    organs = [o for o in ORGANS if S.get(o, {}).get("misalignment")]
+    if not organs:
+        return
+    fig, axes = plt.subplots(1, len(organs), figsize=(2.4 * len(organs) + 0.6, 2.4), sharey=True,
+                             squeeze=False)
+    for ax, o in zip(axes[0], organs):
+        m = S[o]["misalignment"]["r10_d0.2"]
+        vals = [m[k]["ratio"]["median"] if k in m else np.nan for k, _ in MIS]
+        ax.set_xlim(-0.6, len(MIS) - 0.4)
+        ax.set_yscale("log")
+        ax.set_ylim(0.3, 300)
+        for i, v in enumerate(vals):
+            if np.isfinite(v):
+                ax.bar(i, v, 0.56, color=BLUE if i == 3 else DEEMPH, linewidth=0)
+                ax.annotate(f"{v:.1f}", xy=(i, v), xytext=(0, 2), textcoords="offset points",
+                            ha="center", va="bottom", fontsize=6.5, color=INK2)
+        ax.axhline(1, color=MUTED, lw=0.8)
+        ax.set_xticks(range(len(MIS)))
+        ax.set_xticklabels([n for _, n in MIS], fontsize=6.5, rotation=30, ha="right")
+        ax.set_title(ORGAN_TITLE[o], loc="left")
+        ax.grid(axis="x", visible=False)
+    axes[0][0].set_ylabel("detected / true volume")
+    fig.tight_layout()
+    save(fig, "misalignment", OUT, paper=True)
+
+
+def main():
+    setup()
+    S = summary()
+    fig_calibration(S)
+    fig_subjects()
+    fig_detection(S)
+    fig_misalignment(S)
+    print("figures written to", OUT)
+
+
+if __name__ == "__main__":
+    main()
