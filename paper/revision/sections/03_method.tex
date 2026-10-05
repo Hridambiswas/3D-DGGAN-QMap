@@ -175,22 +175,31 @@ from them.
 A corruption model is a stand-in for imperfect synthesis; a trained
 generator's normal errors are neither smoothing, noise nor warping. For a
 reference $x$ and its reconstruction $r=G(E(x))$, \QG{} therefore learns the
-null from the generator itself, on patients it never saw. Two scores are
-computed in the analysis region: $-\operatorname{atanh}Q$ after smoothing
-both volumes at 2\,mm (no generator reproduces a scan's noise realization),
-and $\log|\mu_r(x)-\mu_g(x)|$, the absolute difference of local means, which
-SSIM's relative luminance term understates. A context model fitted on one
-set of unseen patients gives each score's mean and spread within bins of
-$n_\mathrm{eff}$ and of the \emph{generator's} local standard deviation and
-mean; conditioning on the generator rather than the reference avoids
-explaining an anomaly away by its own appearance. Clusters are formed at
-$p<10^{-3}$, and the extent threshold is the order statistic
+null from the generator itself, on patients it never saw. Both volumes are
+first smoothed at 2\,mm, because no generator reproduces a scan's noise
+realization (Section~\ref{sec:res-generators}). The score is the log
+absolute difference of local means, $D(x)=\log|\mu_r(x)-\mu_g(x)|$, which
+measures what SSIM's relative luminance term understates; local SSIM itself
+is reported for comparison. A context model fitted on one set of unseen
+patients gives the score's mean and spread within bins of $n_\mathrm{eff}$
+and of the local standard deviation and mean, and each patient's
+standardized map is re-centred and re-scaled by its own median and median
+absolute deviation, so that a patient reconstructed uniformly worse is not
+flagged everywhere. Which volume supplies the context determines which
+failure the test can see. Conditioned on the \emph{generator's} appearance,
+the test targets \emph{omission}: the scan contains something the generator
+did not draw, and the generator's own context describes the tissue that
+should be there. Conditioned on the \emph{reference}, it targets
+\emph{commission}: the generator drew something the scan does not have,
+which cannot change the reference's context. Each test forms clusters at
+$p<10^{-3}$, and its extent threshold is the order statistic
 \eqref{eq:extent} of the per-patient largest-cluster sizes over a second,
 calibration set of unseen patients. Proposition~\ref{prop:fwer} then holds
-with patients as the exchangeable units: for a new patient from the same
-population, the probability that any false cluster is reported is at most
-$\alpha$, whatever the generator's error distribution and however rough the
-context model, which affects only power~\cite{lei2018conformal,bates2023outliers}.
+for each test with patients as the exchangeable units: for a new patient
+from the same population, the probability that it reports any false cluster
+is at most $\alpha$, whatever the generator's error distribution and however
+rough the context model, which affects only
+power~\cite{lei2018conformal,bates2023outliers}.
 
 \subsection{Anomaly-Restricted Rendering}
 Colour is applied only to $\mathcal A$: the anatomy is shown in grayscale
