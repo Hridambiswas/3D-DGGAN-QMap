@@ -1,0 +1,20 @@
+r2_brain_rmsprop_half: 64 unseen brain patients, 3 fold(s); weights epoch 231
+[fold 0] fit 21 cal 21 test 22  c = {'D-gen': 6930.0, 'D-ref': 6058.0, 'Q-dn': 487.0}  [15s]
+  [fold 0] 1/22 s0922  [30s]
+  [fold 0] 11/22 s1419  [158s]
+  [fold 0] 21/22 s1082  [283s]
+[fold 1] fit 21 cal 22 test 21  c = {'D-gen': 38.0, 'D-ref': 1939.0, 'Q-dn': 950.0}  [301s]
+  [fold 1] 1/21 s1113  [314s]
+  [fold 1] 11/21 s0960  [450s]
+  [fold 1] 21/21 s1034  [577s]
+[fold 2] fit 22 cal 21 test 21  c = {'D-gen': 2666.0, 'D-ref': 14409.0, 'Q-dn': 473.0}  [585s]
+  [fold 2] 1/21 s1138  [598s]
+  [fold 2] 11/21 s0159  [727s]
+  [fold 2] 21/21 s0974  [855s]
+false-cluster rate on 64 lesion-free unseen patients: {'D-gen': 0.046875, 'D-ref': 0.0625, 'Q-dn': 0.09375, 'published': 1.0}; the published rule flags 99% of R
+  omission_r15_d0.5      D-gen det 0.55  D-ref det 0.02  Q-dn det 0.27  dPSNR -0.366 dB
+  commission_r10_d0.5    D-gen det 0.06  D-ref det 0.05  Q-dn det 0.06  dPSNR -0.098 dB
+  commission_r15_d0.8    D-gen det 0.30  D-ref det 0.34  Q-dn det 0.02  dPSNR -0.488 dB
+  flattening_r20         D-gen det 0.00  D-ref det 0.02  Q-dn det 0.02  dPSNR +0.000 dB
+wrote C:\Users\KIIT\Desktop\3D-DGGAN-QMap\qstar\results\generator\r2_brain_rmsprop_half.json  [855s]
+[brain half] evaluation and Q*-G done 
