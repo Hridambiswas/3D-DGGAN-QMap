@@ -181,8 +181,10 @@ def summarize_detection(recs):
     if not recs:
         return {}
     cfgs = list(recs[0]["results"])
-    dets = [k for k in recs[0]["results"][cfgs[0]] if k != "T"]
+    dets = [k for k, v in recs[0]["results"][cfgs[0]].items() if isinstance(v, dict)]
     out = {"subjects": len(recs), "configs": cfgs, "detectors": dets, "per_config": {}, "overall": {}}
+    if "mean_shift" in recs[0]["results"][cfgs[0]]:
+        out["mean_shift"] = {cfg: iqr([r["results"][cfg]["mean_shift"] for r in recs]) for cfg in cfgs}
     for d in dets:
         out["per_config"][d] = {}
         per_subj_dice, per_subj_det, per_subj_fc = [], [], []
@@ -220,6 +222,16 @@ def summarize_detection(recs):
                                                "p": float(w.pvalue)}
     for d in dets:
         out["overall"][d].pop("_per_subject_dice")
+    return out
+
+
+def summarize_combined(recs):
+    """Detection on the intensity lesions plus the false-cluster rate of each
+    rule on the anomaly-free volumes that follow them."""
+    if not recs:
+        return {}
+    out = summarize_detection(recs)
+    out["fwer"] = {k: subject_cluster_rate([r["fwer"][k] for r in recs]) for k in recs[0]["fwer"]}
     return out
 
 
@@ -264,6 +276,7 @@ def main():
                                                                read("replication", organ)),
                           "detection": summarize_detection(read("detection", organ)),
                           "structure": summarize_detection(read("structure", organ)),
+                          "combined": summarize_combined(read("combined", organ)),
                           "misalignment": summarize_misalignment(read("misalignment", organ))}
     path = os.path.join(RES, "summary.json")
     with open(path + ".tmp", "w") as f:
