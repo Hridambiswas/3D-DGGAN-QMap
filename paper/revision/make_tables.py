@@ -83,16 +83,32 @@ RULES = [("published", r"published (parametric $p$, 6 maps)"),
          ("cluster", r"\textbf{\Qs{} (cluster rule)}")]
 
 
+REP_RULES = ("published", "maxstat", "cluster")   # the rules the replication repeats
+
+
+def fwer(S, o, block, key):
+    if block == "rep":
+        return S.get(o, {}).get("replication", {}).get(key)
+    return S.get(o, {}).get("calibration", {}).get(block, {}).get("fwer", {}).get(key)
+
+
 def table_calibration(S):
+    """Intervals resample subjects: the test volumes of one null set share
+    its threshold, so they are not independent trials."""
     out = []
-    for cond, label in (("tau0", r"no misalignment, $\tau=0$"),
-                        ("tau3_warp2", r"2\,mm warp, $\tau=3$\,mm")):
+    for block, label in (("tau0", r"no misalignment, $\tau=0$, one null set"),
+                         ("rep", r"no misalignment, five null sets"),
+                         ("tau3_warp2", r"2\,mm warp, $\tau=3$\,mm, one null set")):
+        if not any(fwer(S, o, block, "cluster") for o in ORGANS):
+            continue
         out.append(rf"\multicolumn{{4}}{{@{{}}l}}{{\emph{{{label}}}}} \\")
         for key, name in RULES:
+            if block == "rep" and key not in REP_RULES:
+                continue
             cells = []
             for o in ORGANS:
-                f = S.get(o, {}).get("calibration", {}).get(cond, {}).get("fwer", {}).get(key)
-                cells.append("--" if not f else f"{pct(f['rate'])} {ci(f['cp'])}")
+                f = fwer(S, o, block, key)
+                cells.append("--" if not f else f"{pct(f['rate'], 1)} {ci(f['subject_boot'])}")
             out.append(f"{name} & " + " & ".join(cells) + r" \\")
         out.append(r"\addlinespace")
     nvol = {o: S.get(o, {}).get("calibration", {}).get("tau0", {}).get("fwer", {}).get("cluster", {}).get("n", 0)
@@ -265,8 +281,22 @@ def numbers(S, noise, G):
     clu = [S[o]["calibration"]["tau0"]["fwer"]["cluster"]["rate"] for o in ORGANS
            if S.get(o, {}).get("calibration", {}).get("tau0")]
     rng = lambda v: (f"{pct(min(v))}--{pct(max(v))}\\%" if len(v) > 1 else f"{pct(v[0])}\\%") if v else r"\textbf{??}"
+    # the headline rates come from all null sets once every organ has them
+    rep = {o: S[o]["replication"] for o in ORGANS if S.get(o, {}).get("replication")}
+    if len(rep) == len(ORGANS):
+        pub = [r["published"]["rate"] for r in rep.values()]
+        clu = [r["cluster"]["rate"] for r in rep.values()]
     N["PubFwerRange"] = rng(pub)
     N["CluFwerRange"] = rng(clu)
+    for o, r in rep.items():
+        for key, name in (("cluster", "CluRep"), ("published", "PubRep"), ("maxstat", "MaxRep")):
+            N[f"{name}{TITLE[o]}"] = f"{pct(r[key]['rate'], 1)}\\%"
+    if rep:
+        N["RepVols"] = f"{max(r['cluster']['n'] for r in rep.values()):,}"
+        N["RepSets"] = str(max(r["cluster"]["null_sets"] for r in rep.values()))
+        N["RepGofMin"] = f"{min(r[k]['gof_p'] for r in rep.values() for k in ('cluster', 'maxstat')):.2f}"
+        N["RepSubjPMin"] = f"{min(r[k]['subject_perm_p'] for r in rep.values() for k in ('cluster', 'maxstat')):.2f}"
+        N["RepSubjMax"] = f"{pct(max(r['cluster']['subject_rate_max'] for r in rep.values()))}\\%"
     ts = [S[o]["detection"]["overall"]["two_stage"] for o in ORGANS if S.get(o, {}).get("detection")]
     N["TsDetAll"] = f"{pct(np.mean([t['detection']['mean'] for t in ts]))}\\%" if ts else r"\textbf{??}"
     N["TsDiceAll"] = f"{np.mean([t['dice']['mean'] for t in ts]):.2f}" if ts else r"\textbf{??}"
@@ -368,8 +398,11 @@ def more_numbers(N, S, G):
         for k in ("QgFwerRef", "QgOmit", "QgOmitThree", "QgCommit", "QgDpsnr", "QgKept"):
             N[k] = q
     for o in ORGANS:
-        for k in (f"Pub{TITLE[o]}", f"Clu{TITLE[o]}", f"Surf{TITLE[o]}", f"Neff{TITLE[o]}"):
+        for k in (f"Pub{TITLE[o]}", f"Clu{TITLE[o]}", f"Surf{TITLE[o]}", f"Neff{TITLE[o]}",
+                  f"CluRep{TITLE[o]}", f"PubRep{TITLE[o]}", f"MaxRep{TITLE[o]}"):
             N.setdefault(k, q)
+    for k in ("RepVols", "RepSets", "RepGofMin", "RepSubjPMin", "RepSubjMax"):
+        N.setdefault(k, q)
 
 
 def main():
