@@ -1,0 +1,34 @@
+# Training volumes (16.6 GB of .npy) are not versioned: rebuild them with
+# data/scripts (see data/README.md) or copy them into data/<organ>/{train,val}.
+data/liver/
+data/spine/
+data/brain/
+data/brain_mri_hcp/
+data/raw/
+data/native/
+*.npy
+*.npz
+
+# Training output: full checkpoints are up to 233 MB each. Only the best
+# weights of each finished run are published, in weights/.
+runs/
+runs_r2/
+*.pt
+!weights/*.pt
+
+# Environment and caches
+.venv/
+__pycache__/
+*.pyc
+*.tmp
+
+# LaTeX build products
+*.aux
+*.bbl
+*.blg
+*.log
+!results/**/*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
