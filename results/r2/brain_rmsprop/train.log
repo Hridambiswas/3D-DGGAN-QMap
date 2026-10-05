@@ -1,0 +1,649 @@
+
+======================================================================
+[2026-10-02 15:08:35] start organ=brain device=cuda (NVIDIA RTX A2000 12GB) threads=8 awake=True
+data: ..\02_datasets\brain\train  105 volumes  26 steps/epoch
+split: training on 105 of 105 volumes; the other 0 and the val folder are never trained on (brain_split.json)
+fresh start
+arch=dggan (G 6.08M, E 6.06M) slice_axis=2 optim=rmsprop ema=0.999
+alpha=3.0 adv_norm=1 gp_every=1 gp_all=1 n_critic=2 batch=4 lr_g=2e-05 lr_d=2e-05 lr_e=2e-06 lr_decay_from=0.0 lr_final=0.1
+validation: 11 held-out volumes every 500 steps, selecting on ssim_fg.
+  baseline 'predict the mean training volume': ssim_fg 0.3274  mae_fg 0.0995  psnr 20.90
+======================================================================
+[15:10:09] ep 0/400 step 0 | d   +3.864 adv  +0.691 dist 0.9830 sim 0.9946 cont 0.4350 sd 0.403 | gpu 1.1GB 0.02h elapsed, ~248.6h left
+[15:11:40] ep 0/400 step 25 | d  -20.627 adv +11.303 dist 0.9588 sim 0.9991 cont 0.4004 sd 0.383 | gpu 1.2GB 0.05h elapsed, ~20.4h left
+[15:13:11] ep 1/400 step 50 | d  -33.218 adv +16.968 dist 0.9151 sim 0.9963 cont 0.3949 sd 0.373 | gpu 1.2GB 0.07h elapsed, ~15.4h left
+[ckpt] epoch 2 saved
+[15:14:43] ep 2/400 step 75 | d  -39.952 adv +21.036 dist 0.9128 sim 0.9913 cont 0.3685 sd 0.362 | gpu 1.2GB 0.10h elapsed, ~13.8h left
+[15:16:15] ep 3/400 step 100 | d  -49.296 adv +24.782 dist 0.8754 sim 0.9864 cont 0.3479 sd 0.349 | gpu 1.2GB 0.13h elapsed, ~12.9h left
+[ckpt] epoch 4 saved
+[15:17:47] ep 4/400 step 125 | d  -54.762 adv +28.402 dist 0.8389 sim 0.9839 cont 0.3247 sd 0.334 | gpu 1.2GB 0.15h elapsed, ~12.4h left
+[15:19:19] ep 5/400 step 150 | d  -62.455 adv +31.950 dist 0.8232 sim 0.9814 cont 0.2909 sd 0.319 | gpu 1.2GB 0.18h elapsed, ~12.1h left
+[ckpt] epoch 6 saved
+[15:20:51] ep 6/400 step 175 | d  -66.563 adv +35.443 dist 0.8283 sim 0.9815 cont 0.2729 sd 0.303 | gpu 1.2GB 0.20h elapsed, ~11.8h left
+[15:22:22] ep 7/400 step 200 | d  -75.914 adv +38.762 dist 0.7890 sim 0.9820 cont 0.2308 sd 0.286 | gpu 1.2GB 0.23h elapsed, ~11.6h left
+[ckpt] epoch 8 saved
+[15:23:54] ep 8/400 step 225 | d  -80.466 adv +41.987 dist 0.7605 sim 0.9851 cont 0.2048 sd 0.269 | gpu 1.2GB 0.25h elapsed, ~11.5h left
+[15:25:25] ep 9/400 step 250 | d  -88.126 adv +45.515 dist 0.7227 sim 0.9893 cont 0.1787 sd 0.252 | gpu 1.2GB 0.28h elapsed, ~11.3h left
+[ckpt] epoch 10 saved
+[15:26:57] ep 10/400 step 275 | d  -95.350 adv +48.696 dist 0.6889 sim 0.9941 cont 0.1439 sd 0.234 | gpu 1.2GB 0.30h elapsed, ~11.2h left
+[15:28:28] ep 11/400 step 300 | d  -96.015 adv +51.205 dist 0.6586 sim 0.9854 cont 0.1371 sd 0.215 | gpu 1.2GB 0.33h elapsed, ~11.1h left
+[ckpt] epoch 12 saved
+[15:30:00] ep 12/400 step 325 | d  -93.408 adv +52.994 dist 0.6183 sim 0.9459 cont 0.1254 sd 0.210 | gpu 1.2GB 0.35h elapsed, ~11.0h left
+[15:31:31] ep 13/400 step 350 | d  -93.987 adv +54.250 dist 0.6064 sim 0.8977 cont 0.1137 sd 0.213 | gpu 1.2GB 0.38h elapsed, ~10.9h left
+[ckpt] epoch 14 saved
+[15:33:03] ep 14/400 step 375 | d  -98.049 adv +56.092 dist 0.5509 sim 0.8217 cont 0.1020 sd 0.209 | gpu 1.2GB 0.41h elapsed, ~10.8h left
+[15:34:35] ep 15/400 step 400 | d -113.650 adv +61.080 dist 0.5397 sim 0.7400 cont 0.0999 sd 0.209 | gpu 1.2GB 0.43h elapsed, ~10.8h left
+[ckpt] epoch 16 saved
+[15:36:07] ep 16/400 step 425 | d -111.588 adv +61.164 dist 0.5295 sim 0.6725 cont 0.0759 sd 0.209 | gpu 1.2GB 0.46h elapsed, ~10.7h left
+[15:37:39] ep 17/400 step 450 | d -128.504 adv +66.976 dist 0.4926 sim 0.6007 cont 0.0917 sd 0.209 | gpu 1.2GB 0.48h elapsed, ~10.7h left
+[ckpt] epoch 18 saved
+[15:39:11] ep 18/400 step 475 | d -135.901 adv +71.320 dist 0.4976 sim 0.5794 cont 0.0939 sd 0.210 | gpu 1.2GB 0.51h elapsed, ~10.6h left
+[15:40:43] ep 19/400 step 500 | d -136.671 adv +74.179 dist 0.4784 sim 0.5542 cont 0.0881 sd 0.211 | gpu 1.2GB 0.53h elapsed, ~10.6h left
+[val] step 500 ep 19 | ema: ssim_fg 0.1535 mae_fg 0.0988 psnr 11.18 mmd2 1.1398 | raw ssim_fg 0.1609  ** new best (raw) **
+[ckpt] epoch 20 saved
+[15:42:44] ep 20/400 step 525 | d -139.684 adv +77.122 dist 0.4650 sim 0.5352 cont 0.0810 sd 0.214 | gpu 1.2GB 0.57h elapsed, ~10.7h left
+[15:44:15] ep 21/400 step 550 | d -144.657 adv +77.569 dist 0.4592 sim 0.5250 cont 0.0526 sd 0.217 | gpu 1.2GB 0.59h elapsed, ~10.6h left
+[ckpt] epoch 22 saved
+[15:45:47] ep 22/400 step 575 | d -146.608 adv +82.698 dist 0.4305 sim 0.5076 cont 0.0628 sd 0.220 | gpu 1.2GB 0.62h elapsed, ~10.6h left
+[15:47:19] ep 23/400 step 600 | d -151.309 adv +84.738 dist 0.4107 sim 0.5099 cont 0.0740 sd 0.225 | gpu 1.2GB 0.64h elapsed, ~10.5h left
+[ckpt] epoch 24 saved
+[15:48:51] ep 24/400 step 625 | d -141.025 adv +86.233 dist 0.3985 sim 0.4951 cont 0.0633 sd 0.228 | gpu 1.2GB 0.67h elapsed, ~10.5h left
+[15:50:22] ep 25/400 step 650 | d -159.130 adv +92.200 dist 0.4017 sim 0.4878 cont 0.0557 sd 0.232 | gpu 1.2GB 0.69h elapsed, ~10.4h left
+[15:51:54] ep 25/400 step 675 | d -154.993 adv +81.605 dist 0.3745 sim 0.4667 cont 0.0608 sd 0.236 | gpu 1.2GB 0.72h elapsed, ~10.4h left
+[ckpt] epoch 26 saved
+[15:53:26] ep 26/400 step 700 | d -176.627 adv +99.652 dist 0.3636 sim 0.4593 cont 0.0498 sd 0.240 | gpu 1.2GB 0.75h elapsed, ~10.4h left
+[15:54:58] ep 27/400 step 725 | d -165.394 adv +99.733 dist 0.3763 sim 0.4683 cont 0.0502 sd 0.244 | gpu 1.2GB 0.77h elapsed, ~10.3h left
+[ckpt] epoch 28 saved
+[15:56:30] ep 28/400 step 750 | d -161.691 adv +73.868 dist 0.3416 sim 0.4462 cont 0.0567 sd 0.247 | gpu 1.2GB 0.80h elapsed, ~10.3h left
+[15:58:02] ep 29/400 step 775 | d -173.073 adv +101.638 dist 0.3344 sim 0.4559 cont 0.0545 sd 0.252 | gpu 1.2GB 0.82h elapsed, ~10.2h left
+[ckpt] epoch 30 saved
+[15:59:34] ep 30/400 step 800 | d -167.706 adv +104.252 dist 0.3314 sim 0.4737 cont 0.0511 sd 0.256 | gpu 1.2GB 0.85h elapsed, ~10.2h left
+[16:01:06] ep 31/400 step 825 | d -184.888 adv +110.806 dist 0.3188 sim 0.4388 cont 0.0402 sd 0.259 | gpu 1.2GB 0.87h elapsed, ~10.2h left
+[ckpt] epoch 32 saved
+[16:02:38] ep 32/400 step 850 | d -183.341 adv +112.461 dist 0.3057 sim 0.4538 cont 0.0467 sd 0.263 | gpu 1.2GB 0.90h elapsed, ~10.1h left
+[16:04:10] ep 33/400 step 875 | d -191.016 adv +105.144 dist 0.3108 sim 0.4353 cont 0.0196 sd 0.264 | gpu 1.2GB 0.92h elapsed, ~10.1h left
+[ckpt] epoch 34 saved
+[16:05:42] ep 34/400 step 900 | d -193.177 adv +117.764 dist 0.2905 sim 0.4202 cont 0.0346 sd 0.271 | gpu 1.2GB 0.95h elapsed, ~10.0h left
+[16:07:14] ep 35/400 step 925 | d -181.501 adv +113.272 dist 0.2888 sim 0.4367 cont 0.0173 sd 0.276 | gpu 1.2GB 0.98h elapsed, ~10.0h left
+[ckpt] epoch 36 saved
+[16:08:47] ep 36/400 step 950 | d -165.604 adv +111.428 dist 0.2773 sim 0.4286 cont 0.0254 sd 0.281 | gpu 1.2GB 1.00h elapsed, ~10.0h left
+[16:10:18] ep 37/400 step 975 | d -161.864 adv +107.887 dist 0.2667 sim 0.4323 cont 0.0351 sd 0.287 | gpu 1.2GB 1.03h elapsed, ~9.9h left
+[ckpt] epoch 38 saved
+[16:11:50] ep 38/400 step 1000 | d -156.289 adv +106.277 dist 0.2576 sim 0.4190 cont 0.0204 sd 0.289 | gpu 1.2GB 1.05h elapsed, ~9.9h left
+[val] step 1000 ep 38 | ema: ssim_fg 0.2559 mae_fg 0.1010 psnr 15.74 mmd2 0.8861 | raw ssim_fg 0.2735  ** new best (raw) **
+[16:13:24] ep 39/400 step 1025 | d -158.080 adv +93.650 dist 0.2428 sim 0.4046 cont 0.0341 sd 0.293 | gpu 1.2GB 1.08h elapsed, ~9.9h left
+[ckpt] epoch 40 saved
+[16:14:56] ep 40/400 step 1050 | d -147.212 adv +104.693 dist 0.2319 sim 0.4065 cont 0.0299 sd 0.297 | gpu 1.2GB 1.10h elapsed, ~9.8h left
+[16:16:28] ep 41/400 step 1075 | d -144.492 adv +102.702 dist 0.2221 sim 0.4047 cont 0.0248 sd 0.298 | gpu 1.2GB 1.13h elapsed, ~9.8h left
+[ckpt] epoch 42 saved
+[16:18:00] ep 42/400 step 1100 | d -130.718 adv +91.786 dist 0.2060 sim 0.3911 cont 0.0328 sd 0.307 | gpu 1.2GB 1.15h elapsed, ~9.8h left
+[16:19:32] ep 43/400 step 1125 | d -117.091 adv +97.970 dist 0.2130 sim 0.3910 cont 0.0211 sd 0.308 | gpu 1.2GB 1.18h elapsed, ~9.7h left
+[ckpt] epoch 44 saved
+[16:21:04] ep 44/400 step 1150 | d -118.882 adv +109.026 dist 0.1909 sim 0.3616 cont 0.0251 sd 0.308 | gpu 1.2GB 1.21h elapsed, ~9.7h left
+[16:22:35] ep 45/400 step 1175 | d -145.258 adv +116.783 dist 0.1945 sim 0.3832 cont 0.0225 sd 0.312 | gpu 1.2GB 1.23h elapsed, ~9.7h left
+[ckpt] epoch 46 saved
+[16:24:07] ep 46/400 step 1200 | d -123.637 adv +85.473 dist 0.1907 sim 0.3706 cont 0.0238 sd 0.306 | gpu 1.2GB 1.26h elapsed, ~9.6h left
+[16:25:38] ep 47/400 step 1225 | d -114.662 adv +110.817 dist 0.1782 sim 0.3735 cont 0.0272 sd 0.313 | gpu 1.2GB 1.28h elapsed, ~9.6h left
+[ckpt] epoch 48 saved
+[16:27:10] ep 48/400 step 1250 | d -101.444 adv +102.443 dist 0.1642 sim 0.3352 cont 0.0335 sd 0.310 | gpu 1.2GB 1.31h elapsed, ~9.6h left
+[16:28:42] ep 49/400 step 1275 | d -105.635 adv +74.108 dist 0.1636 sim 0.3464 cont 0.0132 sd 0.321 | gpu 1.2GB 1.33h elapsed, ~9.5h left
+[ckpt] epoch 50 saved
+[16:30:14] ep 50/400 step 1300 | d -129.777 adv +116.580 dist 0.1559 sim 0.3296 cont 0.0165 sd 0.328 | gpu 1.2GB 1.36h elapsed, ~9.5h left
+[16:31:46] ep 50/400 step 1325 | d  -96.461 adv +93.726 dist 0.1475 sim 0.3055 cont 0.0273 sd 0.314 | gpu 1.2GB 1.38h elapsed, ~9.5h left
+[16:33:17] ep 51/400 step 1350 | d -101.149 adv +92.506 dist 0.1413 sim 0.3063 cont 0.0186 sd 0.328 | gpu 1.2GB 1.41h elapsed, ~9.5h left
+[ckpt] epoch 52 saved
+[16:34:49] ep 52/400 step 1375 | d -100.203 adv +113.597 dist 0.1503 sim 0.2854 cont 0.0011 sd 0.315 | gpu 1.2GB 1.43h elapsed, ~9.4h left
+[16:36:21] ep 53/400 step 1400 | d  -90.068 adv +93.582 dist 0.1358 sim 0.2858 cont 0.0114 sd 0.327 | gpu 1.2GB 1.46h elapsed, ~9.4h left
+[ckpt] epoch 54 saved
+[16:37:53] ep 54/400 step 1425 | d  -83.821 adv +97.397 dist 0.1229 sim 0.2655 cont 0.0236 sd 0.328 | gpu 1.2GB 1.49h elapsed, ~9.4h left
+[16:39:24] ep 55/400 step 1450 | d  -86.444 adv +93.746 dist 0.1205 sim 0.2737 cont 0.0066 sd 0.334 | gpu 1.2GB 1.51h elapsed, ~9.3h left
+[ckpt] epoch 56 saved
+[16:40:56] ep 56/400 step 1475 | d  -79.527 adv +82.493 dist 0.1104 sim 0.2562 cont 0.0176 sd 0.331 | gpu 1.2GB 1.54h elapsed, ~9.3h left
+[16:42:28] ep 57/400 step 1500 | d  -89.599 adv +88.332 dist 0.1212 sim 0.2941 cont 0.0113 sd 0.334 | gpu 1.2GB 1.56h elapsed, ~9.3h left
+[val] step 1500 ep 57 | ema: ssim_fg 0.3309 mae_fg 0.0993 psnr 20.31 mmd2 0.3235 | raw ssim_fg 0.3180  ** new best (ema) **
+[ckpt] epoch 58 saved
+[16:44:02] ep 58/400 step 1525 | d  -80.512 adv +104.274 dist 0.1086 sim 0.2651 cont 0.0120 sd 0.349 | gpu 1.2GB 1.59h elapsed, ~9.3h left
+[16:45:34] ep 59/400 step 1550 | d  -88.934 adv +85.976 dist 0.1066 sim 0.2655 cont 0.0133 sd 0.338 | gpu 1.2GB 1.61h elapsed, ~9.2h left
+[ckpt] epoch 60 saved
+[16:47:06] ep 60/400 step 1575 | d  -75.687 adv +93.593 dist 0.0964 sim 0.2403 cont 0.0165 sd 0.324 | gpu 1.2GB 1.64h elapsed, ~9.2h left
+[16:48:37] ep 61/400 step 1600 | d  -70.250 adv +78.238 dist 0.0996 sim 0.2737 cont 0.0082 sd 0.357 | gpu 1.2GB 1.66h elapsed, ~9.2h left
+[ckpt] epoch 62 saved
+[16:50:09] ep 62/400 step 1625 | d  -76.462 adv +104.524 dist 0.0957 sim 0.2375 cont 0.0155 sd 0.333 | gpu 1.2GB 1.69h elapsed, ~9.1h left
+[16:51:41] ep 63/400 step 1650 | d  -97.611 adv +80.633 dist 0.1025 sim 0.2746 cont 0.0012 sd 0.352 | gpu 1.2GB 1.72h elapsed, ~9.1h left
+[ckpt] epoch 64 saved
+[16:53:12] ep 64/400 step 1675 | d -112.704 adv +123.512 dist 0.0936 sim 0.2614 cont 0.0004 sd 0.364 | gpu 1.2GB 1.74h elapsed, ~9.1h left
+[16:54:44] ep 65/400 step 1700 | d -143.395 adv +22.124 dist 0.0977 sim 0.2627 cont 0.0058 sd 0.353 | gpu 1.2GB 1.77h elapsed, ~9.1h left
+[ckpt] epoch 66 saved
+[16:56:15] ep 66/400 step 1725 | d  -77.895 adv +116.895 dist 0.0843 sim 0.2298 cont 0.0026 sd 0.353 | gpu 1.2GB 1.79h elapsed, ~9.0h left
+[16:57:47] ep 67/400 step 1750 | d  -57.109 adv +98.795 dist 0.0790 sim 0.2260 cont 0.0093 sd 0.348 | gpu 1.2GB 1.82h elapsed, ~9.0h left
+[ckpt] epoch 68 saved
+[16:59:19] ep 68/400 step 1775 | d -112.510 adv +142.813 dist 0.0889 sim 0.2316 cont 0.0053 sd 0.348 | gpu 1.2GB 1.84h elapsed, ~9.0h left
+[17:00:51] ep 69/400 step 1800 | d  -94.733 adv +86.940 dist 0.0982 sim 0.2575 cont 0.0088 sd 0.339 | gpu 1.2GB 1.87h elapsed, ~8.9h left
+[ckpt] epoch 70 saved
+[17:02:23] ep 70/400 step 1825 | d  -73.785 adv +100.824 dist 0.0766 sim 0.2040 cont 0.0020 sd 0.335 | gpu 1.2GB 1.89h elapsed, ~8.9h left
+[17:03:55] ep 71/400 step 1850 | d -145.464 adv +87.336 dist 0.0860 sim 0.2338 cont 0.0111 sd 0.348 | gpu 1.2GB 1.92h elapsed, ~8.9h left
+[ckpt] epoch 72 saved
+[17:05:27] ep 72/400 step 1875 | d  -61.143 adv +90.813 dist 0.0811 sim 0.2485 cont 0.0119 sd 0.357 | gpu 1.2GB 1.95h elapsed, ~8.8h left
+[17:06:59] ep 73/400 step 1900 | d  -85.046 adv +109.002 dist 0.0686 sim 0.2167 cont 0.0090 sd 0.363 | gpu 1.2GB 1.97h elapsed, ~8.8h left
+[ckpt] epoch 74 saved
+[17:08:31] ep 74/400 step 1925 | d  -86.553 adv +102.264 dist 0.0769 sim 0.2247 cont 0.0030 sd 0.350 | gpu 1.2GB 2.00h elapsed, ~8.8h left
+[17:10:03] ep 75/400 step 1950 | d -152.558 adv +145.403 dist 0.0761 sim 0.2520 cont 0.0011 sd 0.374 | gpu 1.2GB 2.02h elapsed, ~8.8h left
+[17:11:35] ep 75/400 step 1975 | d  -81.490 adv +109.362 dist 0.0723 sim 0.2307 cont 0.0064 sd 0.367 | gpu 1.2GB 2.05h elapsed, ~8.8h left
+[ckpt] epoch 76 saved
+[17:13:07] ep 76/400 step 2000 | d  -72.373 adv +114.686 dist 0.0709 sim 0.2204 cont 0.0032 sd 0.363 | gpu 1.2GB 2.07h elapsed, ~8.7h left
+[val] step 2000 ep 76 | ema: ssim_fg 0.3542 mae_fg 0.0945 psnr 22.24 mmd2 0.0268 | raw ssim_fg 0.3203  ** new best (ema) **
+[17:14:41] ep 77/400 step 2025 | d  -86.995 adv +112.415 dist 0.0712 sim 0.2236 cont 0.0019 sd 0.355 | gpu 1.2GB 2.10h elapsed, ~8.7h left
+[ckpt] epoch 78 saved
+[17:16:14] ep 78/400 step 2050 | d  -91.699 adv +124.880 dist 0.0693 sim 0.2087 cont 0.0009 sd 0.345 | gpu 1.2GB 2.13h elapsed, ~8.7h left
+[17:17:45] ep 79/400 step 2075 | d  -90.280 adv +121.716 dist 0.0789 sim 0.2104 cont 0.0112 sd 0.343 | gpu 1.2GB 2.15h elapsed, ~8.6h left
+[ckpt] epoch 80 saved
+[17:19:17] ep 80/400 step 2100 | d  -64.698 adv +125.720 dist 0.0606 sim 0.1923 cont 0.0087 sd 0.360 | gpu 1.2GB 2.18h elapsed, ~8.6h left
+[17:20:48] ep 81/400 step 2125 | d  -99.937 adv +115.152 dist 0.0705 sim 0.2313 cont 0.0077 sd 0.370 | gpu 1.2GB 2.20h elapsed, ~8.6h left
+[ckpt] epoch 82 saved
+[17:22:20] ep 82/400 step 2150 | d  -52.349 adv +112.042 dist 0.0581 sim 0.1974 cont 0.0081 sd 0.353 | gpu 1.2GB 2.23h elapsed, ~8.6h left
+[17:23:51] ep 83/400 step 2175 | d -113.458 adv +124.440 dist 0.0660 sim 0.2257 cont 0.0099 sd 0.355 | gpu 1.2GB 2.25h elapsed, ~8.5h left
+[ckpt] epoch 84 saved
+[17:25:23] ep 84/400 step 2200 | d  -90.666 adv +117.421 dist 0.0612 sim 0.2160 cont 0.0033 sd 0.369 | gpu 1.2GB 2.28h elapsed, ~8.5h left
+[17:26:55] ep 85/400 step 2225 | d  -71.538 adv +113.901 dist 0.0558 sim 0.2003 cont 0.0037 sd 0.369 | gpu 1.2GB 2.30h elapsed, ~8.5h left
+[ckpt] epoch 86 saved
+[17:28:27] ep 86/400 step 2250 | d  -68.886 adv +105.790 dist 0.0626 sim 0.2223 cont 0.0046 sd 0.381 | gpu 1.2GB 2.33h elapsed, ~8.4h left
+[17:29:59] ep 87/400 step 2275 | d  -79.722 adv +132.431 dist 0.0604 sim 0.2211 cont 0.0025 sd 0.372 | gpu 1.2GB 2.35h elapsed, ~8.4h left
+[ckpt] epoch 88 saved
+[17:31:32] ep 88/400 step 2300 | d -101.407 adv +120.773 dist 0.0708 sim 0.2067 cont 0.0085 sd 0.345 | gpu 1.2GB 2.38h elapsed, ~8.4h left
+[17:33:04] ep 89/400 step 2325 | d  -87.880 adv +139.293 dist 0.0646 sim 0.2263 cont 0.0029 sd 0.379 | gpu 1.2GB 2.41h elapsed, ~8.4h left
+[ckpt] epoch 90 saved
+[17:34:37] ep 90/400 step 2350 | d -105.502 adv +134.881 dist 0.0612 sim 0.1999 cont 0.0036 sd 0.364 | gpu 1.2GB 2.43h elapsed, ~8.3h left
+[17:36:09] ep 91/400 step 2375 | d  -28.605 adv +117.451 dist 0.0496 sim 0.1846 cont 0.0065 sd 0.378 | gpu 1.2GB 2.46h elapsed, ~8.3h left
+[ckpt] epoch 92 saved
+[17:37:41] ep 92/400 step 2400 | d  -72.968 adv +106.767 dist 0.0651 sim 0.2137 cont 0.0106 sd 0.380 | gpu 1.2GB 2.48h elapsed, ~8.3h left
+[17:39:12] ep 93/400 step 2425 | d  -85.399 adv +114.275 dist 0.0574 sim 0.1884 cont 0.0064 sd 0.356 | gpu 1.2GB 2.51h elapsed, ~8.3h left
+[ckpt] epoch 94 saved
+[17:40:45] ep 94/400 step 2450 | d  -67.202 adv +111.751 dist 0.0588 sim 0.1965 cont 0.0022 sd 0.364 | gpu 1.2GB 2.53h elapsed, ~8.2h left
+[17:42:16] ep 95/400 step 2475 | d  -64.518 adv +124.359 dist 0.0542 sim 0.1834 cont 0.0047 sd 0.352 | gpu 1.2GB 2.56h elapsed, ~8.2h left
+[ckpt] epoch 96 saved
+[17:43:48] ep 96/400 step 2500 | d -107.628 adv +147.922 dist 0.0560 sim 0.1918 cont 0.0048 sd 0.366 | gpu 1.2GB 2.58h elapsed, ~8.2h left
+[val] step 2500 ep 96 | ema: ssim_fg 0.3432 mae_fg 0.0942 psnr 22.73 mmd2 -0.0198 | raw ssim_fg 0.3143  (best 0.3542 at step 2000)
+[17:45:23] ep 97/400 step 2525 | d  -82.223 adv +111.907 dist 0.0561 sim 0.1929 cont 0.0049 sd 0.366 | gpu 1.2GB 2.61h elapsed, ~8.1h left
+[ckpt] epoch 98 saved
+[17:46:54] ep 98/400 step 2550 | d  -63.308 adv +113.822 dist 0.0631 sim 0.1793 cont 0.0104 sd 0.351 | gpu 1.2GB 2.64h elapsed, ~8.1h left
+[17:48:26] ep 99/400 step 2575 | d  -79.041 adv +126.621 dist 0.0582 sim 0.2069 cont 0.0001 sd 0.374 | gpu 1.2GB 2.66h elapsed, ~8.1h left
+[ckpt] epoch 100 saved
+[17:49:58] ep 100/400 step 2600 | d  -55.923 adv +117.725 dist 0.0481 sim 0.1626 cont 0.0033 sd 0.355 | gpu 1.2GB 2.69h elapsed, ~8.1h left
+[17:51:29] ep 100/400 step 2625 | d  -68.949 adv +127.183 dist 0.0543 sim 0.1885 cont 0.0037 sd 0.361 | gpu 1.2GB 2.71h elapsed, ~8.1h left
+[17:53:01] ep 101/400 step 2650 | d  -84.509 adv +163.377 dist 0.0534 sim 0.1872 cont 0.0064 sd 0.358 | gpu 1.2GB 2.74h elapsed, ~8.0h left
+[ckpt] epoch 102 saved
+[17:54:33] ep 102/400 step 2675 | d  -77.574 adv +121.340 dist 0.0519 sim 0.1966 cont 0.0001 sd 0.376 | gpu 1.2GB 2.76h elapsed, ~8.0h left
+[17:56:04] ep 103/400 step 2700 | d -100.533 adv +164.778 dist 0.0571 sim 0.2021 cont 0.0071 sd 0.374 | gpu 1.2GB 2.79h elapsed, ~8.0h left
+[ckpt] epoch 104 saved
+[17:57:36] ep 104/400 step 2725 | d  -90.421 adv +141.320 dist 0.0595 sim 0.1919 cont 0.0068 sd 0.371 | gpu 1.2GB 2.81h elapsed, ~7.9h left
+[17:59:08] ep 105/400 step 2750 | d -145.097 adv +133.379 dist 0.0716 sim 0.2172 cont 0.0264 sd 0.374 | gpu 1.2GB 2.84h elapsed, ~7.9h left
+[ckpt] epoch 106 saved
+[18:00:40] ep 106/400 step 2775 | d -114.323 adv +113.434 dist 0.0606 sim 0.2091 cont 0.0065 sd 0.368 | gpu 1.2GB 2.87h elapsed, ~7.9h left
+[18:02:12] ep 107/400 step 2800 | d  -54.609 adv +116.831 dist 0.0496 sim 0.1774 cont 0.0029 sd 0.367 | gpu 1.2GB 2.89h elapsed, ~7.9h left
+[ckpt] epoch 108 saved
+[18:03:44] ep 108/400 step 2825 | d  -74.880 adv +138.745 dist 0.0561 sim 0.1893 cont 0.0053 sd 0.364 | gpu 1.2GB 2.92h elapsed, ~7.8h left
+[18:05:17] ep 109/400 step 2850 | d  -67.393 adv +140.233 dist 0.0496 sim 0.1767 cont 0.0014 sd 0.368 | gpu 1.2GB 2.94h elapsed, ~7.8h left
+[ckpt] epoch 110 saved
+[18:06:49] ep 110/400 step 2875 | d  -22.378 adv +142.474 dist 0.0438 sim 0.1696 cont 0.0104 sd 0.380 | gpu 1.2GB 2.97h elapsed, ~7.8h left
+[18:08:20] ep 111/400 step 2900 | d  -92.518 adv +121.698 dist 0.0491 sim 0.1832 cont 0.0026 sd 0.374 | gpu 1.2GB 2.99h elapsed, ~7.8h left
+[ckpt] epoch 112 saved
+[18:09:53] ep 112/400 step 2925 | d  -78.006 adv +129.880 dist 0.0545 sim 0.1915 cont 0.0099 sd 0.383 | gpu 1.2GB 3.02h elapsed, ~7.7h left
+[18:11:25] ep 113/400 step 2950 | d -138.672 adv +129.888 dist 0.0594 sim 0.2054 cont 0.0104 sd 0.376 | gpu 1.2GB 3.04h elapsed, ~7.7h left
+[ckpt] epoch 114 saved
+[18:12:57] ep 114/400 step 2975 | d  -34.017 adv +141.860 dist 0.0491 sim 0.1624 cont 0.0118 sd 0.357 | gpu 1.2GB 3.07h elapsed, ~7.7h left
+[18:14:29] ep 115/400 step 3000 | d -163.568 adv +144.136 dist 0.0637 sim 0.2291 cont 0.0027 sd 0.387 | gpu 1.2GB 3.10h elapsed, ~7.6h left
+[val] step 3000 ep 115 | ema: ssim_fg 0.3321 mae_fg 0.0950 psnr 22.77 mmd2 -0.0313 | raw ssim_fg 0.3081  (best 0.3542 at step 2000)
+[ckpt] epoch 116 saved
+[18:16:04] ep 116/400 step 3025 | d  -41.589 adv +136.082 dist 0.0465 sim 0.1741 cont 0.0028 sd 0.360 | gpu 1.2GB 3.12h elapsed, ~7.6h left
+[18:17:35] ep 117/400 step 3050 | d  -68.732 adv +143.781 dist 0.0476 sim 0.1587 cont 0.0005 sd 0.355 | gpu 1.2GB 3.15h elapsed, ~7.6h left
+[ckpt] epoch 118 saved
+[18:19:07] ep 118/400 step 3075 | d -104.594 adv +131.687 dist 0.0528 sim 0.1756 cont 0.0067 sd 0.363 | gpu 1.2GB 3.17h elapsed, ~7.6h left
+[18:20:38] ep 119/400 step 3100 | d  -54.098 adv +133.143 dist 0.0412 sim 0.1698 cont 0.0073 sd 0.389 | gpu 1.2GB 3.20h elapsed, ~7.5h left
+[ckpt] epoch 120 saved
+[18:22:10] ep 120/400 step 3125 | d  -39.856 adv +137.798 dist 0.0388 sim 0.1493 cont 0.0060 sd 0.359 | gpu 1.2GB 3.22h elapsed, ~7.5h left
+[18:23:41] ep 121/400 step 3150 | d  -43.713 adv +131.547 dist 0.0491 sim 0.1756 cont 0.0028 sd 0.370 | gpu 1.2GB 3.25h elapsed, ~7.5h left
+[ckpt] epoch 122 saved
+[18:25:13] ep 122/400 step 3175 | d  -95.548 adv +147.564 dist 0.0538 sim 0.1878 cont 0.0025 sd 0.376 | gpu 1.2GB 3.27h elapsed, ~7.5h left
+[18:26:44] ep 123/400 step 3200 | d  -98.697 adv +171.139 dist 0.0565 sim 0.1826 cont 0.0110 sd 0.371 | gpu 1.2GB 3.30h elapsed, ~7.4h left
+[ckpt] epoch 124 saved
+[18:28:16] ep 124/400 step 3225 | d  -32.399 adv +129.624 dist 0.0431 sim 0.1504 cont 0.0010 sd 0.352 | gpu 1.2GB 3.33h elapsed, ~7.4h left
+[18:29:48] ep 125/400 step 3250 | d  -41.159 adv +141.986 dist 0.0434 sim 0.1635 cont 0.0076 sd 0.373 | gpu 1.2GB 3.35h elapsed, ~7.4h left
+[18:31:20] ep 125/400 step 3275 | d  -41.873 adv +131.168 dist 0.0398 sim 0.1593 cont 0.0062 sd 0.373 | gpu 1.2GB 3.38h elapsed, ~7.4h left
+[ckpt] epoch 126 saved
+[18:32:52] ep 126/400 step 3300 | d  -64.009 adv +118.148 dist 0.0459 sim 0.1579 cont 0.0015 sd 0.360 | gpu 1.2GB 3.40h elapsed, ~7.3h left
+[18:34:23] ep 127/400 step 3325 | d  -47.321 adv +128.745 dist 0.0421 sim 0.1472 cont 0.0000 sd 0.362 | gpu 1.2GB 3.43h elapsed, ~7.3h left
+[ckpt] epoch 128 saved
+[18:35:55] ep 128/400 step 3350 | d  -30.888 adv +136.731 dist 0.0404 sim 0.1605 cont 0.0051 sd 0.373 | gpu 1.2GB 3.45h elapsed, ~7.3h left
+[18:37:27] ep 129/400 step 3375 | d -115.381 adv +139.655 dist 0.0493 sim 0.2044 cont 0.0067 sd 0.403 | gpu 1.2GB 3.48h elapsed, ~7.3h left
+[ckpt] epoch 130 saved
+[18:38:59] ep 130/400 step 3400 | d  -40.834 adv +136.873 dist 0.0427 sim 0.1683 cont 0.0010 sd 0.378 | gpu 1.2GB 3.50h elapsed, ~7.2h left
+[18:40:31] ep 131/400 step 3425 | d  -43.107 adv +126.030 dist 0.0375 sim 0.1476 cont 0.0052 sd 0.367 | gpu 1.2GB 3.53h elapsed, ~7.2h left
+[ckpt] epoch 132 saved
+[18:42:03] ep 132/400 step 3450 | d  -59.650 adv +131.565 dist 0.0451 sim 0.1762 cont 0.0103 sd 0.371 | gpu 1.2GB 3.56h elapsed, ~7.2h left
+[18:43:35] ep 133/400 step 3475 | d  -50.618 adv +131.044 dist 0.0428 sim 0.1869 cont 0.0015 sd 0.402 | gpu 1.2GB 3.58h elapsed, ~7.2h left
+[ckpt] epoch 134 saved
+[18:45:07] ep 134/400 step 3500 | d -176.771 adv +112.078 dist 0.0649 sim 0.2087 cont 0.0227 sd 0.373 | gpu 1.2GB 3.61h elapsed, ~7.1h left
+[val] step 3500 ep 134 | ema: ssim_fg 0.3289 mae_fg 0.0956 psnr 22.71 mmd2 -0.0344 | raw ssim_fg 0.3092  (best 0.3542 at step 2000)
+[18:46:41] ep 135/400 step 3525 | d  -34.626 adv +131.884 dist 0.0425 sim 0.1678 cont 0.0052 sd 0.375 | gpu 1.2GB 3.63h elapsed, ~7.1h left
+[ckpt] epoch 136 saved
+[18:48:14] ep 136/400 step 3550 | d  -23.742 adv +152.403 dist 0.0346 sim 0.1281 cont 0.0082 sd 0.338 | gpu 1.2GB 3.66h elapsed, ~7.1h left
+[18:49:46] ep 137/400 step 3575 | d -130.204 adv +126.157 dist 0.0605 sim 0.1856 cont 0.0183 sd 0.372 | gpu 1.2GB 3.68h elapsed, ~7.0h left
+[ckpt] epoch 138 saved
+[18:51:18] ep 138/400 step 3600 | d  -71.969 adv +137.091 dist 0.0496 sim 0.1585 cont 0.0092 sd 0.349 | gpu 1.2GB 3.71h elapsed, ~7.0h left
+[18:52:49] ep 139/400 step 3625 | d  -66.993 adv +142.194 dist 0.0495 sim 0.1800 cont 0.0049 sd 0.389 | gpu 1.2GB 3.73h elapsed, ~7.0h left
+[ckpt] epoch 140 saved
+[18:54:21] ep 140/400 step 3650 | d  -34.535 adv +145.969 dist 0.0384 sim 0.1603 cont 0.0061 sd 0.379 | gpu 1.2GB 3.76h elapsed, ~7.0h left
+[18:55:53] ep 141/400 step 3675 | d -111.551 adv +152.599 dist 0.0454 sim 0.1693 cont 0.0011 sd 0.366 | gpu 1.2GB 3.79h elapsed, ~6.9h left
+[ckpt] epoch 142 saved
+[18:57:25] ep 142/400 step 3700 | d  -81.326 adv +163.224 dist 0.0438 sim 0.1538 cont 0.0010 sd 0.367 | gpu 1.2GB 3.81h elapsed, ~6.9h left
+[18:58:57] ep 143/400 step 3725 | d -112.119 adv +147.898 dist 0.0526 sim 0.1854 cont 0.0008 sd 0.385 | gpu 1.2GB 3.84h elapsed, ~6.9h left
+[ckpt] epoch 144 saved
+[19:00:29] ep 144/400 step 3750 | d  -19.950 adv +153.123 dist 0.0373 sim 0.1441 cont 0.0120 sd 0.371 | gpu 1.2GB 3.86h elapsed, ~6.9h left
+[19:02:00] ep 145/400 step 3775 | d  -43.831 adv +147.113 dist 0.0392 sim 0.1516 cont 0.0086 sd 0.371 | gpu 1.2GB 3.89h elapsed, ~6.8h left
+[ckpt] epoch 146 saved
+[19:03:32] ep 146/400 step 3800 | d  -37.861 adv +146.984 dist 0.0467 sim 0.1722 cont 0.0036 sd 0.391 | gpu 1.2GB 3.91h elapsed, ~6.8h left
+[19:05:03] ep 147/400 step 3825 | d  -20.664 adv +145.208 dist 0.0396 sim 0.1441 cont 0.0140 sd 0.356 | gpu 1.2GB 3.94h elapsed, ~6.8h left
+[ckpt] epoch 148 saved
+[19:06:35] ep 148/400 step 3850 | d -115.597 adv +152.438 dist 0.0541 sim 0.1656 cont 0.0142 sd 0.355 | gpu 1.2GB 3.96h elapsed, ~6.7h left
+[19:08:07] ep 149/400 step 3875 | d  -29.918 adv +147.785 dist 0.0433 sim 0.1665 cont 0.0002 sd 0.385 | gpu 1.2GB 3.99h elapsed, ~6.7h left
+[ckpt] epoch 150 saved
+[19:09:38] ep 150/400 step 3900 | d  -57.429 adv +151.326 dist 0.0440 sim 0.1791 cont 0.0054 sd 0.406 | gpu 1.2GB 4.02h elapsed, ~6.7h left
+[19:11:10] ep 150/400 step 3925 | d  -37.471 adv +143.281 dist 0.0399 sim 0.1376 cont 0.0116 sd 0.347 | gpu 1.2GB 4.04h elapsed, ~6.7h left
+[19:12:41] ep 151/400 step 3950 | d  -44.119 adv +154.160 dist 0.0410 sim 0.1636 cont 0.0056 sd 0.386 | gpu 1.2GB 4.07h elapsed, ~6.7h left
+[ckpt] epoch 152 saved
+[19:14:13] ep 152/400 step 3975 | d  -29.559 adv +143.454 dist 0.0448 sim 0.1604 cont 0.0010 sd 0.385 | gpu 1.2GB 4.09h elapsed, ~6.6h left
+[19:15:44] ep 153/400 step 4000 | d  -20.432 adv +153.342 dist 0.0382 sim 0.1509 cont 0.0083 sd 0.362 | gpu 1.2GB 4.12h elapsed, ~6.6h left
+[val] step 4000 ep 153 | ema: ssim_fg 0.3297 mae_fg 0.0963 psnr 22.61 mmd2 -0.0359 | raw ssim_fg 0.3316  (best 0.3542 at step 2000)
+[ckpt] epoch 154 saved
+[19:17:19] ep 154/400 step 4025 | d  -34.139 adv +152.135 dist 0.0384 sim 0.1586 cont 0.0117 sd 0.392 | gpu 1.2GB 4.14h elapsed, ~6.6h left
+[19:18:51] ep 155/400 step 4050 | d  -36.957 adv +139.317 dist 0.0441 sim 0.1591 cont 0.0043 sd 0.387 | gpu 1.2GB 4.17h elapsed, ~6.6h left
+[ckpt] epoch 156 saved
+[19:20:23] ep 156/400 step 4075 | d  -35.532 adv +135.079 dist 0.0457 sim 0.1707 cont 0.0083 sd 0.395 | gpu 1.2GB 4.19h elapsed, ~6.5h left
+[19:21:54] ep 157/400 step 4100 | d  -91.154 adv +147.447 dist 0.0471 sim 0.1759 cont 0.0036 sd 0.404 | gpu 1.2GB 4.22h elapsed, ~6.5h left
+[ckpt] epoch 158 saved
+[19:23:26] ep 158/400 step 4125 | d  -73.471 adv +141.339 dist 0.0422 sim 0.1578 cont 0.0034 sd 0.384 | gpu 1.2GB 4.25h elapsed, ~6.5h left
+[19:24:57] ep 159/400 step 4150 | d  -23.964 adv +154.413 dist 0.0382 sim 0.1474 cont 0.0064 sd 0.348 | gpu 1.2GB 4.27h elapsed, ~6.4h left
+[ckpt] epoch 160 saved
+[19:26:29] ep 160/400 step 4175 | d  -21.036 adv +166.529 dist 0.0435 sim 0.1699 cont 0.0048 sd 0.393 | gpu 1.2GB 4.30h elapsed, ~6.4h left
+[19:28:01] ep 161/400 step 4200 | d  -49.443 adv +159.528 dist 0.0450 sim 0.1618 cont 0.0018 sd 0.393 | gpu 1.2GB 4.32h elapsed, ~6.4h left
+[ckpt] epoch 162 saved
+[19:29:33] ep 162/400 step 4225 | d  -71.709 adv +158.088 dist 0.0449 sim 0.1665 cont 0.0004 sd 0.375 | gpu 1.2GB 4.35h elapsed, ~6.4h left
+[19:31:04] ep 163/400 step 4250 | d  -66.919 adv +153.690 dist 0.0424 sim 0.1624 cont 0.0029 sd 0.385 | gpu 1.2GB 4.37h elapsed, ~6.3h left
+[ckpt] epoch 164 saved
+[19:32:37] ep 164/400 step 4275 | d  -53.612 adv +126.152 dist 0.0453 sim 0.1700 cont 0.0069 sd 0.378 | gpu 1.2GB 4.40h elapsed, ~6.3h left
+[19:34:08] ep 165/400 step 4300 | d  -38.991 adv +136.036 dist 0.0372 sim 0.1382 cont 0.0080 sd 0.368 | gpu 1.2GB 4.42h elapsed, ~6.3h left
+[ckpt] epoch 166 saved
+[19:35:40] ep 166/400 step 4325 | d  -53.068 adv +146.033 dist 0.0416 sim 0.1558 cont 0.0077 sd 0.384 | gpu 1.2GB 4.45h elapsed, ~6.3h left
+[19:37:12] ep 167/400 step 4350 | d  -25.655 adv +147.287 dist 0.0367 sim 0.1500 cont 0.0092 sd 0.392 | gpu 1.2GB 4.47h elapsed, ~6.2h left
+[ckpt] epoch 168 saved
+[19:38:44] ep 168/400 step 4375 | d  -10.629 adv +170.737 dist 0.0368 sim 0.1454 cont 0.0078 sd 0.377 | gpu 1.2GB 4.50h elapsed, ~6.2h left
+[19:40:16] ep 169/400 step 4400 | d  -21.230 adv +141.699 dist 0.0341 sim 0.1277 cont 0.0085 sd 0.355 | gpu 1.2GB 4.53h elapsed, ~6.2h left
+[ckpt] epoch 170 saved
+[19:41:47] ep 170/400 step 4425 | d  -22.520 adv +143.073 dist 0.0369 sim 0.1598 cont 0.0045 sd 0.398 | gpu 1.2GB 4.55h elapsed, ~6.2h left
+[19:43:19] ep 171/400 step 4450 | d  -26.254 adv +129.495 dist 0.0355 sim 0.1380 cont 0.0056 sd 0.379 | gpu 1.2GB 4.58h elapsed, ~6.1h left
+[ckpt] epoch 172 saved
+[19:44:51] ep 172/400 step 4475 | d  -25.644 adv +133.264 dist 0.0381 sim 0.1511 cont 0.0125 sd 0.399 | gpu 1.2GB 4.60h elapsed, ~6.1h left
+[19:46:23] ep 173/400 step 4500 | d  -22.989 adv +123.281 dist 0.0392 sim 0.1646 cont 0.0038 sd 0.414 | gpu 1.2GB 4.63h elapsed, ~6.1h left
+[val] step 4500 ep 173 | ema: ssim_fg 0.3348 mae_fg 0.0961 psnr 22.51 mmd2 -0.0370 | raw ssim_fg 0.3304  (best 0.3542 at step 2000)
+[ckpt] epoch 174 saved
+[19:47:58] ep 174/400 step 4525 | d  -58.746 adv +117.439 dist 0.0474 sim 0.1648 cont 0.0111 sd 0.434 | gpu 1.2GB 4.65h elapsed, ~6.0h left
+[19:49:29] ep 175/400 step 4550 | d  -37.749 adv +127.293 dist 0.0505 sim 0.1705 cont 0.0082 sd 0.420 | gpu 1.2GB 4.68h elapsed, ~6.0h left
+[19:51:01] ep 175/400 step 4575 | d  -16.041 adv +127.937 dist 0.0331 sim 0.1383 cont 0.0091 sd 0.366 | gpu 1.2GB 4.70h elapsed, ~6.0h left
+[ckpt] epoch 176 saved
+[19:52:33] ep 176/400 step 4600 | d  -25.215 adv +123.665 dist 0.0386 sim 0.1529 cont 0.0007 sd 0.393 | gpu 1.2GB 4.73h elapsed, ~6.0h left
+[19:54:05] ep 177/400 step 4625 | d  -22.381 adv +119.142 dist 0.0378 sim 0.1457 cont 0.0016 sd 0.390 | gpu 1.2GB 4.76h elapsed, ~6.0h left
+[ckpt] epoch 178 saved
+[19:55:37] ep 178/400 step 4650 | d  -50.057 adv +116.089 dist 0.0597 sim 0.1760 cont 0.0149 sd 0.419 | gpu 1.2GB 4.78h elapsed, ~5.9h left
+[19:57:08] ep 179/400 step 4675 | d  -18.324 adv +128.365 dist 0.0340 sim 0.1431 cont 0.0094 sd 0.373 | gpu 1.2GB 4.81h elapsed, ~5.9h left
+[ckpt] epoch 180 saved
+[19:58:41] ep 180/400 step 4700 | d  -26.160 adv +118.292 dist 0.0436 sim 0.1728 cont 0.0060 sd 0.437 | gpu 1.2GB 4.83h elapsed, ~5.9h left
+[20:00:12] ep 181/400 step 4725 | d  -15.839 adv +111.224 dist 0.0336 sim 0.1392 cont 0.0037 sd 0.372 | gpu 1.2GB 4.86h elapsed, ~5.9h left
+[ckpt] epoch 182 saved
+[20:01:44] ep 182/400 step 4750 | d  -19.518 adv +112.541 dist 0.0360 sim 0.1405 cont 0.0056 sd 0.376 | gpu 1.2GB 4.88h elapsed, ~5.8h left
+[20:03:16] ep 183/400 step 4775 | d  -57.122 adv +106.216 dist 0.0618 sim 0.1719 cont 0.0110 sd 0.417 | gpu 1.2GB 4.91h elapsed, ~5.8h left
+[ckpt] epoch 184 saved
+[20:04:48] ep 184/400 step 4800 | d  -17.771 adv +118.450 dist 0.0350 sim 0.1411 cont 0.0055 sd 0.383 | gpu 1.2GB 4.93h elapsed, ~5.8h left
+[20:06:19] ep 185/400 step 4825 | d  -49.819 adv +112.422 dist 0.0463 sim 0.1674 cont 0.0012 sd 0.415 | gpu 1.2GB 4.96h elapsed, ~5.7h left
+[ckpt] epoch 186 saved
+[20:07:51] ep 186/400 step 4850 | d  -15.653 adv +119.383 dist 0.0311 sim 0.1285 cont 0.0042 sd 0.353 | gpu 1.2GB 4.99h elapsed, ~5.7h left
+[20:09:22] ep 187/400 step 4875 | d  -17.002 adv +133.236 dist 0.0458 sim 0.1600 cont 0.0047 sd 0.425 | gpu 1.2GB 5.01h elapsed, ~5.7h left
+[ckpt] epoch 188 saved
+[20:10:53] ep 188/400 step 4900 | d  -49.911 adv +132.826 dist 0.0373 sim 0.1432 cont 0.0036 sd 0.392 | gpu 1.2GB 5.04h elapsed, ~5.7h left
+[20:12:25] ep 189/400 step 4925 | d  -19.488 adv +126.535 dist 0.0342 sim 0.1386 cont 0.0037 sd 0.381 | gpu 1.2GB 5.06h elapsed, ~5.6h left
+[ckpt] epoch 190 saved
+[20:13:56] ep 190/400 step 4950 | d  -25.377 adv +116.027 dist 0.0396 sim 0.1513 cont 0.0024 sd 0.409 | gpu 1.2GB 5.09h elapsed, ~5.6h left
+[20:15:28] ep 191/400 step 4975 | d  -18.426 adv +122.302 dist 0.0323 sim 0.1442 cont 0.0038 sd 0.406 | gpu 1.2GB 5.11h elapsed, ~5.6h left
+[ckpt] epoch 192 saved
+[20:17:00] ep 192/400 step 5000 | d  -21.704 adv +127.010 dist 0.0387 sim 0.1501 cont 0.0041 sd 0.402 | gpu 1.2GB 5.14h elapsed, ~5.6h left
+[val] step 5000 ep 192 | ema: ssim_fg 0.3454 mae_fg 0.0933 psnr 22.53 mmd2 -0.0373 | raw ssim_fg 0.3544  ** new best (raw) **
+[20:18:34] ep 193/400 step 5025 | d  -31.706 adv +127.618 dist 0.0401 sim 0.1456 cont 0.0027 sd 0.397 | gpu 1.2GB 5.16h elapsed, ~5.5h left
+[ckpt] epoch 194 saved
+[20:20:06] ep 194/400 step 5050 | d  -20.986 adv +116.530 dist 0.0410 sim 0.1497 cont 0.0001 sd 0.398 | gpu 1.2GB 5.19h elapsed, ~5.5h left
+[20:21:38] ep 195/400 step 5075 | d  -21.541 adv +123.295 dist 0.0395 sim 0.1448 cont 0.0009 sd 0.401 | gpu 1.2GB 5.22h elapsed, ~5.5h left
+[ckpt] epoch 196 saved
+[20:23:10] ep 196/400 step 5100 | d  -11.062 adv +139.295 dist 0.0341 sim 0.1380 cont 0.0017 sd 0.393 | gpu 1.2GB 5.24h elapsed, ~5.5h left
+[20:24:42] ep 197/400 step 5125 | d  -21.241 adv +125.992 dist 0.0368 sim 0.1447 cont 0.0053 sd 0.406 | gpu 1.2GB 5.27h elapsed, ~5.4h left
+[ckpt] epoch 198 saved
+[20:26:14] ep 198/400 step 5150 | d  -11.954 adv +125.506 dist 0.0304 sim 0.1254 cont 0.0013 sd 0.358 | gpu 1.2GB 5.29h elapsed, ~5.4h left
+[20:27:46] ep 199/400 step 5175 | d  -19.278 adv +130.812 dist 0.0356 sim 0.1452 cont 0.0017 sd 0.401 | gpu 1.2GB 5.32h elapsed, ~5.4h left
+[ckpt] epoch 200 saved
+[20:29:17] ep 200/400 step 5200 | d  -22.730 adv +108.772 dist 0.0388 sim 0.1459 cont 0.0029 sd 0.379 | gpu 1.2GB 5.34h elapsed, ~5.3h left
+[20:30:49] ep 200/400 step 5225 | d   -4.458 adv +133.964 dist 0.0423 sim 0.1507 cont 0.0013 sd 0.416 | gpu 1.2GB 5.37h elapsed, ~5.3h left
+[20:32:22] ep 201/400 step 5250 | d  -12.616 adv +128.641 dist 0.0310 sim 0.1309 cont 0.0052 sd 0.369 | gpu 1.2GB 5.39h elapsed, ~5.3h left
+[ckpt] epoch 202 saved
+[20:33:54] ep 202/400 step 5275 | d  -48.573 adv +113.738 dist 0.0457 sim 0.1616 cont 0.0003 sd 0.423 | gpu 1.2GB 5.42h elapsed, ~5.3h left
+[20:35:26] ep 203/400 step 5300 | d  -19.677 adv +125.421 dist 0.0398 sim 0.1423 cont 0.0075 sd 0.400 | gpu 1.2GB 5.45h elapsed, ~5.3h left
+[ckpt] epoch 204 saved
+[20:36:58] ep 204/400 step 5325 | d  -10.148 adv +130.446 dist 0.0271 sim 0.1032 cont 0.0055 sd 0.341 | gpu 1.2GB 5.47h elapsed, ~5.2h left
+[20:38:29] ep 205/400 step 5350 | d  -22.359 adv +131.074 dist 0.0510 sim 0.1719 cont 0.0084 sd 0.424 | gpu 1.2GB 5.50h elapsed, ~5.2h left
+[ckpt] epoch 206 saved
+[20:40:01] ep 206/400 step 5375 | d  -20.317 adv +119.382 dist 0.0364 sim 0.1391 cont 0.0006 sd 0.381 | gpu 1.2GB 5.52h elapsed, ~5.2h left
+[20:41:33] ep 207/400 step 5400 | d  -26.897 adv +139.508 dist 0.0496 sim 0.1534 cont 0.0022 sd 0.437 | gpu 1.2GB 5.55h elapsed, ~5.2h left
+[ckpt] epoch 208 saved
+[20:43:06] ep 208/400 step 5425 | d   -8.972 adv +136.147 dist 0.0276 sim 0.1118 cont 0.0070 sd 0.380 | gpu 1.2GB 5.57h elapsed, ~5.1h left
+[20:44:37] ep 209/400 step 5450 | d  -52.265 adv +137.333 dist 0.0552 sim 0.1586 cont 0.0102 sd 0.408 | gpu 1.2GB 5.60h elapsed, ~5.1h left
+[ckpt] epoch 210 saved
+[20:46:09] ep 210/400 step 5475 | d  -15.074 adv +114.738 dist 0.0353 sim 0.1373 cont 0.0033 sd 0.390 | gpu 1.2GB 5.62h elapsed, ~5.1h left
+[20:47:41] ep 211/400 step 5500 | d  -16.261 adv +123.764 dist 0.0318 sim 0.1414 cont 0.0034 sd 0.396 | gpu 1.2GB 5.65h elapsed, ~5.0h left
+[val] step 5500 ep 211 | ema: ssim_fg 0.3592 mae_fg 0.0902 psnr 22.69 mmd2 -0.0411 | raw ssim_fg 0.3599  ** new best (raw) **
+[ckpt] epoch 212 saved
+[20:49:16] ep 212/400 step 5525 | d  -47.291 adv +129.688 dist 0.0422 sim 0.1640 cont 0.0016 sd 0.421 | gpu 1.2GB 5.68h elapsed, ~5.0h left
+[20:50:47] ep 213/400 step 5550 | d  -32.077 adv +135.503 dist 0.0447 sim 0.1533 cont 0.0080 sd 0.407 | gpu 1.2GB 5.70h elapsed, ~5.0h left
+[ckpt] epoch 214 saved
+[20:52:19] ep 214/400 step 5575 | d  -40.163 adv +106.752 dist 0.0453 sim 0.1489 cont 0.0062 sd 0.394 | gpu 1.2GB 5.73h elapsed, ~5.0h left
+[20:53:51] ep 215/400 step 5600 | d  +28.902 adv +142.062 dist 0.0364 sim 0.1247 cont 0.0026 sd 0.396 | gpu 1.2GB 5.75h elapsed, ~4.9h left
+[ckpt] epoch 216 saved
+[20:55:23] ep 216/400 step 5625 | d  -25.445 adv +126.103 dist 0.0343 sim 0.1079 cont 0.0028 sd 0.357 | gpu 1.2GB 5.78h elapsed, ~4.9h left
+[20:56:55] ep 217/400 step 5650 | d  -26.192 adv +116.448 dist 0.0362 sim 0.1208 cont 0.0004 sd 0.366 | gpu 1.2GB 5.80h elapsed, ~4.9h left
+[ckpt] epoch 218 saved
+[20:58:26] ep 218/400 step 5675 | d  -86.534 adv +127.121 dist 0.0549 sim 0.1657 cont 0.0041 sd 0.435 | gpu 1.2GB 5.83h elapsed, ~4.9h left
+[20:59:58] ep 219/400 step 5700 | d  -17.032 adv +121.874 dist 0.0358 sim 0.1414 cont 0.0013 sd 0.418 | gpu 1.2GB 5.85h elapsed, ~4.8h left
+[ckpt] epoch 220 saved
+[21:01:29] ep 220/400 step 5725 | d  -13.235 adv +124.929 dist 0.0289 sim 0.1255 cont 0.0007 sd 0.387 | gpu 1.2GB 5.88h elapsed, ~4.8h left
+[21:03:01] ep 221/400 step 5750 | d  -14.687 adv +132.741 dist 0.0330 sim 0.1191 cont 0.0024 sd 0.360 | gpu 1.2GB 5.90h elapsed, ~4.8h left
+[ckpt] epoch 222 saved
+[21:04:33] ep 222/400 step 5775 | d  -16.532 adv +124.925 dist 0.0333 sim 0.1331 cont 0.0005 sd 0.383 | gpu 1.2GB 5.93h elapsed, ~4.8h left
+[21:06:05] ep 223/400 step 5800 | d  -11.746 adv +128.830 dist 0.0329 sim 0.1400 cont 0.0025 sd 0.419 | gpu 1.2GB 5.96h elapsed, ~4.7h left
+[ckpt] epoch 224 saved
+[21:07:37] ep 224/400 step 5825 | d   -9.603 adv +122.829 dist 0.0256 sim 0.1053 cont 0.0024 sd 0.362 | gpu 1.2GB 5.98h elapsed, ~4.7h left
+[21:09:09] ep 225/400 step 5850 | d  -14.265 adv +127.186 dist 0.0409 sim 0.1513 cont 0.0010 sd 0.431 | gpu 1.2GB 6.01h elapsed, ~4.7h left
+[21:10:40] ep 225/400 step 5875 | d  -17.494 adv +117.313 dist 0.0380 sim 0.1324 cont 0.0002 sd 0.368 | gpu 1.2GB 6.03h elapsed, ~4.7h left
+[ckpt] epoch 226 saved
+[21:12:12] ep 226/400 step 5900 | d  -17.227 adv +121.195 dist 0.0356 sim 0.1396 cont 0.0040 sd 0.392 | gpu 1.2GB 6.06h elapsed, ~4.6h left
+[21:13:44] ep 227/400 step 5925 | d  -29.133 adv +121.842 dist 0.0434 sim 0.1406 cont 0.0042 sd 0.395 | gpu 1.2GB 6.08h elapsed, ~4.6h left
+[ckpt] epoch 228 saved
+[21:15:16] ep 228/400 step 5950 | d  -12.964 adv +120.508 dist 0.0311 sim 0.1301 cont 0.0003 sd 0.387 | gpu 1.2GB 6.11h elapsed, ~4.6h left
+[21:16:48] ep 229/400 step 5975 | d  -14.513 adv +125.651 dist 0.0395 sim 0.1486 cont 0.0049 sd 0.430 | gpu 1.2GB 6.13h elapsed, ~4.6h left
+[ckpt] epoch 230 saved
+[21:18:20] ep 230/400 step 6000 | d  -12.965 adv +122.822 dist 0.0280 sim 0.1163 cont 0.0002 sd 0.365 | gpu 1.2GB 6.16h elapsed, ~4.5h left
+[val] step 6000 ep 230 | ema: ssim_fg 0.3690 mae_fg 0.0883 psnr 22.82 mmd2 -0.0435 | raw ssim_fg 0.3805  ** new best (raw) **
+[21:19:54] ep 231/400 step 6025 | d  -27.920 adv +117.956 dist 0.0432 sim 0.1473 cont 0.0019 sd 0.410 | gpu 1.2GB 6.19h elapsed, ~4.5h left
+[ckpt] epoch 232 saved
+[21:21:26] ep 232/400 step 6050 | d  -11.614 adv +129.464 dist 0.0312 sim 0.1257 cont 0.0084 sd 0.404 | gpu 1.2GB 6.21h elapsed, ~4.5h left
+[21:22:58] ep 233/400 step 6075 | d  -19.894 adv +100.843 dist 0.0403 sim 0.1180 cont 0.0002 sd 0.369 | gpu 1.2GB 6.24h elapsed, ~4.5h left
+[ckpt] epoch 234 saved
+[21:24:30] ep 234/400 step 6100 | d  -14.642 adv +120.724 dist 0.0292 sim 0.1298 cont 0.0012 sd 0.396 | gpu 1.2GB 6.26h elapsed, ~4.4h left
+[21:26:01] ep 235/400 step 6125 | d  -24.471 adv +105.142 dist 0.0422 sim 0.1511 cont 0.0066 sd 0.410 | gpu 1.2GB 6.29h elapsed, ~4.4h left
+[ckpt] epoch 236 saved
+[21:27:33] ep 236/400 step 6150 | d  -45.206 adv +91.453 dist 0.0438 sim 0.1491 cont 0.0056 sd 0.389 | gpu 1.2GB 6.31h elapsed, ~4.4h left
+[21:29:05] ep 237/400 step 6175 | d  -20.366 adv +124.252 dist 0.0372 sim 0.1346 cont 0.0002 sd 0.409 | gpu 1.2GB 6.34h elapsed, ~4.4h left
+[ckpt] epoch 238 saved
+[21:30:38] ep 238/400 step 6200 | d  -12.477 adv +120.291 dist 0.0385 sim 0.1433 cont 0.0044 sd 0.410 | gpu 1.2GB 6.37h elapsed, ~4.3h left
+[21:32:09] ep 239/400 step 6225 | d  -11.488 adv +120.673 dist 0.0265 sim 0.1076 cont 0.0027 sd 0.363 | gpu 1.2GB 6.39h elapsed, ~4.3h left
+[ckpt] epoch 240 saved
+[21:33:41] ep 240/400 step 6250 | d  -10.989 adv +132.155 dist 0.0275 sim 0.1130 cont 0.0020 sd 0.380 | gpu 1.2GB 6.42h elapsed, ~4.3h left
+[21:35:13] ep 241/400 step 6275 | d  -25.198 adv +113.760 dist 0.0379 sim 0.1315 cont 0.0032 sd 0.400 | gpu 1.2GB 6.44h elapsed, ~4.2h left
+[ckpt] epoch 242 saved
+[21:36:45] ep 242/400 step 6300 | d  -19.147 adv +118.590 dist 0.0350 sim 0.1403 cont 0.0006 sd 0.400 | gpu 1.2GB 6.47h elapsed, ~4.2h left
+[21:38:17] ep 243/400 step 6325 | d  -20.071 adv +126.362 dist 0.0353 sim 0.1272 cont 0.0034 sd 0.402 | gpu 1.2GB 6.49h elapsed, ~4.2h left
+[ckpt] epoch 244 saved
+[21:39:49] ep 244/400 step 6350 | d  -15.263 adv +136.851 dist 0.0259 sim 0.1028 cont 0.0056 sd 0.377 | gpu 1.2GB 6.52h elapsed, ~4.2h left
+[21:41:20] ep 245/400 step 6375 | d  -41.420 adv +143.992 dist 0.0443 sim 0.1366 cont 0.0021 sd 0.402 | gpu 1.2GB 6.54h elapsed, ~4.1h left
+[ckpt] epoch 246 saved
+[21:42:52] ep 246/400 step 6400 | d  -11.564 adv +121.769 dist 0.0244 sim 0.1021 cont 0.0026 sd 0.350 | gpu 1.2GB 6.57h elapsed, ~4.1h left
+[21:44:24] ep 247/400 step 6425 | d  -11.856 adv +128.506 dist 0.0302 sim 0.1223 cont 0.0019 sd 0.397 | gpu 1.2GB 6.59h elapsed, ~4.1h left
+[ckpt] epoch 248 saved
+[21:45:56] ep 248/400 step 6450 | d  -20.506 adv +121.945 dist 0.0397 sim 0.1523 cont 0.0049 sd 0.403 | gpu 1.2GB 6.62h elapsed, ~4.1h left
+[21:47:27] ep 249/400 step 6475 | d  -13.772 adv +126.518 dist 0.0303 sim 0.1356 cont 0.0027 sd 0.401 | gpu 1.2GB 6.65h elapsed, ~4.0h left
+[ckpt] epoch 250 saved
+[21:49:00] ep 250/400 step 6500 | d  -25.641 adv +118.883 dist 0.0376 sim 0.1250 cont 0.0026 sd 0.371 | gpu 1.2GB 6.67h elapsed, ~4.0h left
+[val] step 6500 ep 250 | ema: ssim_fg 0.3756 mae_fg 0.0870 psnr 22.90 mmd2 -0.0449 | raw ssim_fg 0.3735  (best 0.3805 at step 6000)
+[21:50:34] ep 250/400 step 6525 | d  -14.004 adv +112.141 dist 0.0307 sim 0.1235 cont 0.0004 sd 0.400 | gpu 1.2GB 6.70h elapsed, ~4.0h left
+[21:52:06] ep 251/400 step 6550 | d  -16.327 adv +128.133 dist 0.0316 sim 0.1214 cont 0.0040 sd 0.402 | gpu 1.2GB 6.72h elapsed, ~4.0h left
+[ckpt] epoch 252 saved
+[21:53:37] ep 252/400 step 6575 | d  -32.738 adv +119.619 dist 0.0439 sim 0.1498 cont 0.0031 sd 0.418 | gpu 1.2GB 6.75h elapsed, ~3.9h left
+[21:55:09] ep 253/400 step 6600 | d  -20.021 adv +134.001 dist 0.0452 sim 0.1473 cont 0.0034 sd 0.390 | gpu 1.2GB 6.77h elapsed, ~3.9h left
+[ckpt] epoch 254 saved
+[21:56:41] ep 254/400 step 6625 | d  -14.013 adv +127.558 dist 0.0288 sim 0.1136 cont 0.0028 sd 0.381 | gpu 1.2GB 6.80h elapsed, ~3.9h left
+[21:58:13] ep 255/400 step 6650 | d  -27.454 adv +125.727 dist 0.0408 sim 0.1196 cont 0.0037 sd 0.395 | gpu 1.2GB 6.82h elapsed, ~3.9h left
+[ckpt] epoch 256 saved
+[21:59:45] ep 256/400 step 6675 | d  -18.245 adv +121.119 dist 0.0324 sim 0.1220 cont 0.0016 sd 0.380 | gpu 1.2GB 6.85h elapsed, ~3.8h left
+[22:01:17] ep 257/400 step 6700 | d  -19.935 adv +140.364 dist 0.0355 sim 0.1326 cont 0.0013 sd 0.392 | gpu 1.2GB 6.88h elapsed, ~3.8h left
+[ckpt] epoch 258 saved
+[22:02:49] ep 258/400 step 6725 | d  -16.724 adv +126.261 dist 0.0347 sim 0.1382 cont 0.0024 sd 0.421 | gpu 1.2GB 6.90h elapsed, ~3.8h left
+[22:04:20] ep 259/400 step 6750 | d  -25.219 adv +126.202 dist 0.0380 sim 0.1368 cont 0.0016 sd 0.426 | gpu 1.2GB 6.93h elapsed, ~3.8h left
+[ckpt] epoch 260 saved
+[22:05:52] ep 260/400 step 6775 | d  -15.327 adv +128.416 dist 0.0277 sim 0.1141 cont 0.0021 sd 0.372 | gpu 1.2GB 6.95h elapsed, ~3.7h left
+[22:07:23] ep 261/400 step 6800 | d  -21.775 adv +127.720 dist 0.0393 sim 0.1305 cont 0.0044 sd 0.399 | gpu 1.2GB 6.98h elapsed, ~3.7h left
+[ckpt] epoch 262 saved
+[22:08:55] ep 262/400 step 6825 | d  -11.769 adv +125.631 dist 0.0264 sim 0.1043 cont 0.0027 sd 0.371 | gpu 1.2GB 7.00h elapsed, ~3.7h left
+[22:10:26] ep 263/400 step 6850 | d  -21.714 adv +117.078 dist 0.0339 sim 0.1215 cont 0.0014 sd 0.382 | gpu 1.2GB 7.03h elapsed, ~3.7h left
+[ckpt] epoch 264 saved
+[22:11:58] ep 264/400 step 6875 | d  -32.902 adv +133.091 dist 0.0479 sim 0.1498 cont 0.0042 sd 0.424 | gpu 1.2GB 7.05h elapsed, ~3.6h left
+[22:13:30] ep 265/400 step 6900 | d  -28.381 adv +117.672 dist 0.0390 sim 0.1291 cont 0.0017 sd 0.374 | gpu 1.2GB 7.08h elapsed, ~3.6h left
+[ckpt] epoch 266 saved
+[22:15:02] ep 266/400 step 6925 | d  -19.076 adv +127.982 dist 0.0343 sim 0.1184 cont 0.0008 sd 0.396 | gpu 1.2GB 7.11h elapsed, ~3.6h left
+[22:16:34] ep 267/400 step 6950 | d  -16.262 adv +134.710 dist 0.0298 sim 0.1173 cont 0.0035 sd 0.403 | gpu 1.2GB 7.13h elapsed, ~3.5h left
+[ckpt] epoch 268 saved
+[22:18:06] ep 268/400 step 6975 | d  -19.328 adv +130.700 dist 0.0345 sim 0.1076 cont 0.0006 sd 0.378 | gpu 1.2GB 7.16h elapsed, ~3.5h left
+[22:19:37] ep 269/400 step 7000 | d  -10.475 adv +133.145 dist 0.0256 sim 0.1073 cont 0.0027 sd 0.400 | gpu 1.2GB 7.18h elapsed, ~3.5h left
+[val] step 7000 ep 269 | ema: ssim_fg 0.3817 mae_fg 0.0861 psnr 22.94 mmd2 -0.0454 | raw ssim_fg 0.3839  ** new best (raw) **
+[ckpt] epoch 270 saved
+[22:21:12] ep 270/400 step 7025 | d  -26.402 adv +131.199 dist 0.0371 sim 0.1184 cont 0.0002 sd 0.400 | gpu 1.2GB 7.21h elapsed, ~3.5h left
+[22:22:45] ep 271/400 step 7050 | d  -15.262 adv +124.600 dist 0.0279 sim 0.1214 cont 0.0001 sd 0.368 | gpu 1.2GB 7.23h elapsed, ~3.4h left
+[ckpt] epoch 272 saved
+[22:24:17] ep 272/400 step 7075 | d  -14.675 adv +127.339 dist 0.0316 sim 0.1196 cont 0.0020 sd 0.400 | gpu 1.2GB 7.26h elapsed, ~3.4h left
+[22:25:49] ep 273/400 step 7100 | d  -44.116 adv +137.708 dist 0.0430 sim 0.1338 cont 0.0040 sd 0.410 | gpu 1.2GB 7.28h elapsed, ~3.4h left
+[ckpt] epoch 274 saved
+[22:27:21] ep 274/400 step 7125 | d  -16.898 adv +122.574 dist 0.0327 sim 0.1292 cont 0.0001 sd 0.393 | gpu 1.2GB 7.31h elapsed, ~3.4h left
+[22:28:53] ep 275/400 step 7150 | d  -18.098 adv +127.288 dist 0.0330 sim 0.1373 cont 0.0020 sd 0.397 | gpu 1.2GB 7.34h elapsed, ~3.3h left
+[22:30:25] ep 275/400 step 7175 | d  -20.472 adv +145.283 dist 0.0367 sim 0.1225 cont 0.0001 sd 0.391 | gpu 1.2GB 7.36h elapsed, ~3.3h left
+[ckpt] epoch 276 saved
+[22:31:58] ep 276/400 step 7200 | d  -13.698 adv +125.594 dist 0.0282 sim 0.1182 cont 0.0016 sd 0.380 | gpu 1.2GB 7.39h elapsed, ~3.3h left
+[22:33:30] ep 277/400 step 7225 | d  -31.222 adv +124.177 dist 0.0432 sim 0.1468 cont 0.0029 sd 0.431 | gpu 1.2GB 7.41h elapsed, ~3.3h left
+[ckpt] epoch 278 saved
+[22:35:02] ep 278/400 step 7250 | d  -18.504 adv +120.054 dist 0.0319 sim 0.1132 cont 0.0001 sd 0.359 | gpu 1.2GB 7.44h elapsed, ~3.3h left
+[22:36:33] ep 279/400 step 7275 | d   +1.873 adv +107.005 dist 0.0357 sim 0.1168 cont 0.0018 sd 0.404 | gpu 1.2GB 7.46h elapsed, ~3.2h left
+[ckpt] epoch 280 saved
+[22:38:05] ep 280/400 step 7300 | d  -15.384 adv +125.173 dist 0.0230 sim 0.0942 cont 0.0020 sd 0.359 | gpu 1.2GB 7.49h elapsed, ~3.2h left
+[22:39:37] ep 281/400 step 7325 | d  -15.927 adv +119.668 dist 0.0243 sim 0.1028 cont 0.0015 sd 0.373 | gpu 1.2GB 7.51h elapsed, ~3.2h left
+[ckpt] epoch 282 saved
+[22:41:09] ep 282/400 step 7350 | d  -32.051 adv +126.647 dist 0.0423 sim 0.1206 cont 0.0033 sd 0.389 | gpu 1.2GB 7.54h elapsed, ~3.1h left
+[22:42:41] ep 283/400 step 7375 | d  -14.681 adv +127.008 dist 0.0280 sim 0.1120 cont 0.0019 sd 0.387 | gpu 1.2GB 7.57h elapsed, ~3.1h left
+[ckpt] epoch 284 saved
+[22:44:13] ep 284/400 step 7400 | d  -14.438 adv +125.746 dist 0.0263 sim 0.1093 cont 0.0032 sd 0.395 | gpu 1.2GB 7.59h elapsed, ~3.1h left
+[22:45:45] ep 285/400 step 7425 | d  -13.234 adv +127.949 dist 0.0274 sim 0.1116 cont 0.0016 sd 0.372 | gpu 1.2GB 7.62h elapsed, ~3.1h left
+[ckpt] epoch 286 saved
+[22:47:17] ep 286/400 step 7450 | d  -23.105 adv +129.502 dist 0.0346 sim 0.1086 cont 0.0010 sd 0.382 | gpu 1.2GB 7.64h elapsed, ~3.0h left
+[22:48:48] ep 287/400 step 7475 | d  -16.314 adv +130.465 dist 0.0362 sim 0.1228 cont 0.0062 sd 0.429 | gpu 1.2GB 7.67h elapsed, ~3.0h left
+[ckpt] epoch 288 saved
+[22:50:21] ep 288/400 step 7500 | d  -26.813 adv +122.392 dist 0.0414 sim 0.1392 cont 0.0032 sd 0.421 | gpu 1.2GB 7.69h elapsed, ~3.0h left
+[val] step 7500 ep 288 | ema: ssim_fg 0.3866 mae_fg 0.0855 psnr 22.96 mmd2 -0.0452 | raw ssim_fg 0.3922  ** new best (raw) **
+[22:51:54] ep 289/400 step 7525 | d  -27.399 adv +128.705 dist 0.0486 sim 0.1537 cont 0.0045 sd 0.387 | gpu 1.2GB 7.72h elapsed, ~3.0h left
+[ckpt] epoch 290 saved
+[22:53:26] ep 290/400 step 7550 | d  -29.136 adv +122.444 dist 0.0336 sim 0.1339 cont 0.0012 sd 0.416 | gpu 1.2GB 7.75h elapsed, ~2.9h left
+[22:54:58] ep 291/400 step 7575 | d  -28.596 adv +112.306 dist 0.0386 sim 0.1280 cont 0.0071 sd 0.378 | gpu 1.2GB 7.77h elapsed, ~2.9h left
+[ckpt] epoch 292 saved
+[22:56:30] ep 292/400 step 7600 | d  -26.887 adv +128.882 dist 0.0400 sim 0.1253 cont 0.0016 sd 0.368 | gpu 1.2GB 7.80h elapsed, ~2.9h left
+[22:58:02] ep 293/400 step 7625 | d  -13.398 adv +126.010 dist 0.0285 sim 0.1126 cont 0.0011 sd 0.378 | gpu 1.2GB 7.82h elapsed, ~2.9h left
+[ckpt] epoch 294 saved
+[22:59:34] ep 294/400 step 7650 | d  -25.381 adv +129.051 dist 0.0357 sim 0.1148 cont 0.0001 sd 0.389 | gpu 1.2GB 7.85h elapsed, ~2.8h left
+[23:01:06] ep 295/400 step 7675 | d  -16.942 adv +135.421 dist 0.0418 sim 0.1482 cont 0.0026 sd 0.426 | gpu 1.2GB 7.87h elapsed, ~2.8h left
+[ckpt] epoch 296 saved
+[23:02:37] ep 296/400 step 7700 | d  -12.634 adv +131.183 dist 0.0279 sim 0.1109 cont 0.0011 sd 0.378 | gpu 1.2GB 7.90h elapsed, ~2.8h left
+[23:04:10] ep 297/400 step 7725 | d  -13.280 adv +128.351 dist 0.0265 sim 0.1058 cont 0.0015 sd 0.386 | gpu 1.2GB 7.92h elapsed, ~2.7h left
+[ckpt] epoch 298 saved
+[23:05:42] ep 298/400 step 7750 | d  -21.840 adv +124.630 dist 0.0362 sim 0.1326 cont 0.0038 sd 0.384 | gpu 1.2GB 7.95h elapsed, ~2.7h left
+[23:07:14] ep 299/400 step 7775 | d  -14.113 adv +130.010 dist 0.0265 sim 0.1098 cont 0.0006 sd 0.366 | gpu 1.2GB 7.98h elapsed, ~2.7h left
+[ckpt] epoch 300 saved
+[23:08:46] ep 300/400 step 7800 | d   -9.140 adv +126.140 dist 0.0360 sim 0.1186 cont 0.0004 sd 0.394 | gpu 1.2GB 8.00h elapsed, ~2.7h left
+[23:10:18] ep 300/400 step 7825 | d  -17.703 adv +123.767 dist 0.0278 sim 0.1029 cont 0.0001 sd 0.371 | gpu 1.2GB 8.03h elapsed, ~2.7h left
+[23:11:50] ep 301/400 step 7850 | d  -28.323 adv +121.388 dist 0.0425 sim 0.1362 cont 0.0067 sd 0.390 | gpu 1.2GB 8.05h elapsed, ~2.6h left
+[ckpt] epoch 302 saved
+[23:13:23] ep 302/400 step 7875 | d  -33.528 adv +113.036 dist 0.0460 sim 0.1139 cont 0.0013 sd 0.370 | gpu 1.2GB 8.08h elapsed, ~2.6h left
+[23:14:56] ep 303/400 step 7900 | d  -28.969 adv +134.305 dist 0.0346 sim 0.1200 cont 0.0027 sd 0.369 | gpu 1.2GB 8.10h elapsed, ~2.6h left
+[ckpt] epoch 304 saved
+[23:16:28] ep 304/400 step 7925 | d  -16.142 adv +128.487 dist 0.0281 sim 0.1179 cont 0.0015 sd 0.392 | gpu 1.2GB 8.13h elapsed, ~2.6h left
+[23:18:00] ep 305/400 step 7950 | d  -12.631 adv +122.420 dist 0.0211 sim 0.0844 cont 0.0015 sd 0.345 | gpu 1.2GB 8.15h elapsed, ~2.5h left
+[ckpt] epoch 306 saved
+[23:19:32] ep 306/400 step 7975 | d  -12.625 adv +126.197 dist 0.0267 sim 0.1068 cont 0.0003 sd 0.363 | gpu 1.2GB 8.18h elapsed, ~2.5h left
+[23:21:04] ep 307/400 step 8000 | d  -31.551 adv +125.850 dist 0.0423 sim 0.1220 cont 0.0016 sd 0.390 | gpu 1.2GB 8.21h elapsed, ~2.5h left
+[val] step 8000 ep 307 | ema: ssim_fg 0.3913 mae_fg 0.0849 psnr 22.99 mmd2 -0.0452 | raw ssim_fg 0.3902  (best 0.3922 at step 7500)
+[ckpt] epoch 308 saved
+[23:22:38] ep 308/400 step 8025 | d  -30.898 adv +136.107 dist 0.0458 sim 0.1347 cont 0.0038 sd 0.407 | gpu 1.2GB 8.23h elapsed, ~2.5h left
+[23:24:10] ep 309/400 step 8050 | d  -16.830 adv +125.437 dist 0.0316 sim 0.1178 cont 0.0041 sd 0.422 | gpu 1.2GB 8.26h elapsed, ~2.4h left
+[ckpt] epoch 310 saved
+[23:25:41] ep 310/400 step 8075 | d  -51.545 adv +134.131 dist 0.0503 sim 0.1383 cont 0.0025 sd 0.411 | gpu 1.2GB 8.28h elapsed, ~2.4h left
+[23:27:13] ep 311/400 step 8100 | d  -13.482 adv +126.491 dist 0.0233 sim 0.0962 cont 0.0041 sd 0.369 | gpu 1.2GB 8.31h elapsed, ~2.4h left
+[ckpt] epoch 312 saved
+[23:28:44] ep 312/400 step 8125 | d  -24.707 adv +112.327 dist 0.0355 sim 0.1281 cont 0.0051 sd 0.395 | gpu 1.2GB 8.33h elapsed, ~2.3h left
+[23:30:16] ep 313/400 step 8150 | d  -29.281 adv +123.432 dist 0.0398 sim 0.1347 cont 0.0007 sd 0.417 | gpu 1.2GB 8.36h elapsed, ~2.3h left
+[ckpt] epoch 314 saved
+[23:31:48] ep 314/400 step 8175 | d  -22.412 adv +121.338 dist 0.0338 sim 0.1139 cont 0.0014 sd 0.387 | gpu 1.2GB 8.38h elapsed, ~2.3h left
+[23:33:20] ep 315/400 step 8200 | d  -14.700 adv +116.138 dist 0.0318 sim 0.1168 cont 0.0025 sd 0.400 | gpu 1.2GB 8.41h elapsed, ~2.3h left
+[ckpt] epoch 316 saved
+[23:34:52] ep 316/400 step 8225 | d  -19.053 adv +111.348 dist 0.0301 sim 0.1127 cont 0.0001 sd 0.406 | gpu 1.2GB 8.44h elapsed, ~2.2h left
+[23:36:24] ep 317/400 step 8250 | d  -27.958 adv +126.733 dist 0.0465 sim 0.1276 cont 0.0033 sd 0.431 | gpu 1.2GB 8.46h elapsed, ~2.2h left
+[ckpt] epoch 318 saved
+[23:37:56] ep 318/400 step 8275 | d  -19.752 adv +119.042 dist 0.0388 sim 0.1331 cont 0.0042 sd 0.406 | gpu 1.2GB 8.49h elapsed, ~2.2h left
+[23:39:27] ep 319/400 step 8300 | d  -23.388 adv +116.648 dist 0.0380 sim 0.1423 cont 0.0008 sd 0.438 | gpu 1.2GB 8.51h elapsed, ~2.2h left
+[ckpt] epoch 320 saved
+[23:41:00] ep 320/400 step 8325 | d  -24.342 adv +112.142 dist 0.0349 sim 0.1424 cont 0.0014 sd 0.424 | gpu 1.2GB 8.54h elapsed, ~2.1h left
+[23:42:32] ep 321/400 step 8350 | d  -31.054 adv +115.237 dist 0.0419 sim 0.1204 cont 0.0028 sd 0.409 | gpu 1.2GB 8.56h elapsed, ~2.1h left
+[ckpt] epoch 322 saved
+[23:44:04] ep 322/400 step 8375 | d  -27.876 adv +114.862 dist 0.0372 sim 0.1223 cont 0.0004 sd 0.393 | gpu 1.2GB 8.59h elapsed, ~2.1h left
+[23:45:36] ep 323/400 step 8400 | d  -12.907 adv +124.656 dist 0.0303 sim 0.1060 cont 0.0011 sd 0.363 | gpu 1.2GB 8.61h elapsed, ~2.1h left
+[ckpt] epoch 324 saved
+[23:47:08] ep 324/400 step 8425 | d  -33.779 adv +116.471 dist 0.0459 sim 0.1411 cont 0.0040 sd 0.416 | gpu 1.2GB 8.64h elapsed, ~2.0h left
+[23:48:40] ep 325/400 step 8450 | d  -24.924 adv +117.111 dist 0.0372 sim 0.1173 cont 0.0030 sd 0.391 | gpu 1.2GB 8.67h elapsed, ~2.0h left
+[23:50:12] ep 325/400 step 8475 | d  -24.725 adv +104.022 dist 0.0344 sim 0.1193 cont 0.0029 sd 0.393 | gpu 1.2GB 8.69h elapsed, ~2.0h left
+[ckpt] epoch 326 saved
+[23:51:44] ep 326/400 step 8500 | d  -12.945 adv +128.992 dist 0.0254 sim 0.0994 cont 0.0007 sd 0.388 | gpu 1.2GB 8.72h elapsed, ~2.0h left
+[val] step 8500 ep 326 | ema: ssim_fg 0.3947 mae_fg 0.0845 psnr 23.00 mmd2 -0.0452 | raw ssim_fg 0.3992  ** new best (raw) **
+[23:53:18] ep 327/400 step 8525 | d  -27.199 adv +120.027 dist 0.0464 sim 0.1361 cont 0.0061 sd 0.406 | gpu 1.2GB 8.74h elapsed, ~1.9h left
+[ckpt] epoch 328 saved
+[23:54:50] ep 328/400 step 8550 | d  -16.501 adv +118.910 dist 0.0333 sim 0.1075 cont 0.0007 sd 0.358 | gpu 1.2GB 8.77h elapsed, ~1.9h left
+[23:56:22] ep 329/400 step 8575 | d  -23.228 adv +129.835 dist 0.0370 sim 0.1238 cont 0.0001 sd 0.417 | gpu 1.2GB 8.79h elapsed, ~1.9h left
+[ckpt] epoch 330 saved
+[23:57:53] ep 330/400 step 8600 | d  -20.429 adv +122.839 dist 0.0364 sim 0.1270 cont 0.0033 sd 0.383 | gpu 1.2GB 8.82h elapsed, ~1.9h left
+[23:59:25] ep 331/400 step 8625 | d  -27.685 adv +118.852 dist 0.0392 sim 0.1331 cont 0.0044 sd 0.417 | gpu 1.2GB 8.84h elapsed, ~1.8h left
+[ckpt] epoch 332 saved
+[00:00:57] ep 332/400 step 8650 | d  -25.897 adv +119.205 dist 0.0330 sim 0.1079 cont 0.0015 sd 0.395 | gpu 1.2GB 8.87h elapsed, ~1.8h left
+[00:02:28] ep 333/400 step 8675 | d  -19.355 adv +119.658 dist 0.0357 sim 0.1343 cont 0.0050 sd 0.411 | gpu 1.2GB 8.90h elapsed, ~1.8h left
+[ckpt] epoch 334 saved
+[00:04:00] ep 334/400 step 8700 | d  -15.495 adv +125.109 dist 0.0363 sim 0.1204 cont 0.0044 sd 0.400 | gpu 1.2GB 8.92h elapsed, ~1.8h left
+[00:05:31] ep 335/400 step 8725 | d  -25.948 adv +120.015 dist 0.0362 sim 0.1236 cont 0.0006 sd 0.371 | gpu 1.2GB 8.95h elapsed, ~1.7h left
+[ckpt] epoch 336 saved
+[00:07:03] ep 336/400 step 8750 | d  -19.096 adv +117.156 dist 0.0307 sim 0.1191 cont 0.0014 sd 0.424 | gpu 1.2GB 8.97h elapsed, ~1.7h left
+[00:08:34] ep 337/400 step 8775 | d  -35.681 adv +127.868 dist 0.0411 sim 0.1224 cont 0.0008 sd 0.387 | gpu 1.2GB 9.00h elapsed, ~1.7h left
+[ckpt] epoch 338 saved
+[00:10:06] ep 338/400 step 8800 | d  -14.825 adv +129.023 dist 0.0291 sim 0.1062 cont 0.0021 sd 0.412 | gpu 1.2GB 9.02h elapsed, ~1.7h left
+[00:11:38] ep 339/400 step 8825 | d  -17.145 adv +121.445 dist 0.0294 sim 0.1203 cont 0.0010 sd 0.412 | gpu 1.2GB 9.05h elapsed, ~1.6h left
+[ckpt] epoch 340 saved
+[00:13:10] ep 340/400 step 8850 | d  -18.087 adv +119.540 dist 0.0326 sim 0.1244 cont 0.0018 sd 0.406 | gpu 1.2GB 9.07h elapsed, ~1.6h left
+[00:14:42] ep 341/400 step 8875 | d  -19.736 adv +119.559 dist 0.0429 sim 0.1355 cont 0.0023 sd 0.422 | gpu 1.2GB 9.10h elapsed, ~1.6h left
+[ckpt] epoch 342 saved
+[00:16:14] ep 342/400 step 8900 | d  -30.778 adv +124.374 dist 0.0462 sim 0.1362 cont 0.0034 sd 0.422 | gpu 1.2GB 9.13h elapsed, ~1.5h left
+[00:17:46] ep 343/400 step 8925 | d  -26.949 adv +117.557 dist 0.0446 sim 0.1512 cont 0.0047 sd 0.436 | gpu 1.2GB 9.15h elapsed, ~1.5h left
+[ckpt] epoch 344 saved
+[00:19:18] ep 344/400 step 8950 | d  -14.937 adv +123.237 dist 0.0224 sim 0.0853 cont 0.0008 sd 0.368 | gpu 1.2GB 9.18h elapsed, ~1.5h left
+[00:20:50] ep 345/400 step 8975 | d  -42.390 adv +109.406 dist 0.0498 sim 0.1244 cont 0.0035 sd 0.415 | gpu 1.2GB 9.20h elapsed, ~1.5h left
+[ckpt] epoch 346 saved
+[00:22:22] ep 346/400 step 9000 | d  -13.327 adv +128.368 dist 0.0218 sim 0.0824 cont 0.0013 sd 0.345 | gpu 1.2GB 9.23h elapsed, ~1.4h left
+[val] step 9000 ep 346 | ema: ssim_fg 0.3975 mae_fg 0.0841 psnr 23.00 mmd2 -0.0450 | raw ssim_fg 0.4022  ** new best (raw) **
+[00:23:56] ep 347/400 step 9025 | d  -15.674 adv +125.295 dist 0.0246 sim 0.0988 cont 0.0001 sd 0.389 | gpu 1.2GB 9.25h elapsed, ~1.4h left
+[ckpt] epoch 348 saved
+[00:25:28] ep 348/400 step 9050 | d  -22.029 adv +121.839 dist 0.0380 sim 0.1392 cont 0.0022 sd 0.422 | gpu 1.2GB 9.28h elapsed, ~1.4h left
+[00:27:00] ep 349/400 step 9075 | d  -14.642 adv +122.890 dist 0.0279 sim 0.1064 cont 0.0006 sd 0.393 | gpu 1.2GB 9.30h elapsed, ~1.4h left
+[ckpt] epoch 350 saved
+[00:28:32] ep 350/400 step 9100 | d  -25.536 adv +123.447 dist 0.0451 sim 0.1222 cont 0.0014 sd 0.400 | gpu 1.2GB 9.33h elapsed, ~1.3h left
+[00:30:04] ep 350/400 step 9125 | d  -17.737 adv +121.178 dist 0.0274 sim 0.0998 cont 0.0011 sd 0.403 | gpu 1.2GB 9.36h elapsed, ~1.3h left
+[00:31:35] ep 351/400 step 9150 | d  -11.869 adv +122.997 dist 0.0236 sim 0.1038 cont 0.0029 sd 0.361 | gpu 1.2GB 9.38h elapsed, ~1.3h left
+[ckpt] epoch 352 saved
+[00:33:07] ep 352/400 step 9175 | d  -56.181 adv +144.413 dist 0.0522 sim 0.1398 cont 0.0043 sd 0.420 | gpu 1.2GB 9.41h elapsed, ~1.3h left
+[00:34:39] ep 353/400 step 9200 | d  -13.150 adv +127.883 dist 0.0237 sim 0.0891 cont 0.0011 sd 0.356 | gpu 1.2GB 9.43h elapsed, ~1.3h left
+[ckpt] epoch 354 saved
+[00:36:10] ep 354/400 step 9225 | d  -20.006 adv +127.634 dist 0.0259 sim 0.0877 cont 0.0022 sd 0.349 | gpu 1.2GB 9.46h elapsed, ~1.2h left
+[00:37:42] ep 355/400 step 9250 | d  -33.511 adv +120.656 dist 0.0463 sim 0.1250 cont 0.0015 sd 0.416 | gpu 1.2GB 9.48h elapsed, ~1.2h left
+[ckpt] epoch 356 saved
+[00:39:14] ep 356/400 step 9275 | d  -25.556 adv +127.331 dist 0.0281 sim 0.0964 cont 0.0017 sd 0.385 | gpu 1.2GB 9.51h elapsed, ~1.2h left
+[00:40:46] ep 357/400 step 9300 | d  -25.342 adv +131.295 dist 0.0359 sim 0.1230 cont 0.0026 sd 0.422 | gpu 1.2GB 9.53h elapsed, ~1.1h left
+[ckpt] epoch 358 saved
+[00:42:18] ep 358/400 step 9325 | d  -16.931 adv +130.069 dist 0.0249 sim 0.1004 cont 0.0008 sd 0.384 | gpu 1.2GB 9.56h elapsed, ~1.1h left
+[00:43:49] ep 359/400 step 9350 | d  -12.223 adv +129.867 dist 0.0223 sim 0.0875 cont 0.0013 sd 0.361 | gpu 1.2GB 9.58h elapsed, ~1.1h left
+[ckpt] epoch 360 saved
+[00:45:22] ep 360/400 step 9375 | d  -16.457 adv +124.507 dist 0.0276 sim 0.1076 cont 0.0018 sd 0.387 | gpu 1.2GB 9.61h elapsed, ~1.1h left
+[00:46:53] ep 361/400 step 9400 | d  -15.917 adv +126.864 dist 0.0268 sim 0.0930 cont 0.0057 sd 0.382 | gpu 1.2GB 9.64h elapsed, ~1.0h left
+[ckpt] epoch 362 saved
+[00:48:26] ep 362/400 step 9425 | d  -29.575 adv +127.199 dist 0.0364 sim 0.1190 cont 0.0011 sd 0.416 | gpu 1.2GB 9.66h elapsed, ~1.0h left
+[00:49:57] ep 363/400 step 9450 | d  -27.207 adv +132.211 dist 0.0366 sim 0.1149 cont 0.0003 sd 0.407 | gpu 1.2GB 9.69h elapsed, ~1.0h left
+[ckpt] epoch 364 saved
+[00:51:29] ep 364/400 step 9475 | d  -26.860 adv +122.221 dist 0.0405 sim 0.1270 cont 0.0003 sd 0.424 | gpu 1.2GB 9.71h elapsed, ~1.0h left
+[00:53:01] ep 365/400 step 9500 | d  -25.395 adv +128.857 dist 0.0513 sim 0.1495 cont 0.0058 sd 0.421 | gpu 1.2GB 9.74h elapsed, ~0.9h left
+[val] step 9500 ep 365 | ema: ssim_fg 0.3998 mae_fg 0.0839 psnr 23.01 mmd2 -0.0450 | raw ssim_fg 0.4004  (best 0.4022 at step 9000)
+[ckpt] epoch 366 saved
+[00:54:35] ep 366/400 step 9525 | d  -24.149 adv +128.559 dist 0.0368 sim 0.1299 cont 0.0038 sd 0.435 | gpu 1.2GB 9.76h elapsed, ~0.9h left
+[00:56:07] ep 367/400 step 9550 | d  -34.243 adv +118.219 dist 0.0437 sim 0.1280 cont 0.0055 sd 0.386 | gpu 1.2GB 9.79h elapsed, ~0.9h left
+[ckpt] epoch 368 saved
+[00:57:39] ep 368/400 step 9575 | d  -27.796 adv +115.323 dist 0.0353 sim 0.1069 cont 0.0034 sd 0.383 | gpu 1.2GB 9.82h elapsed, ~0.9h left
+[00:59:11] ep 369/400 step 9600 | d  -26.702 adv +136.711 dist 0.0330 sim 0.0976 cont 0.0010 sd 0.369 | gpu 1.2GB 9.84h elapsed, ~0.8h left
+[ckpt] epoch 370 saved
+[01:00:43] ep 370/400 step 9625 | d  -17.214 adv +126.050 dist 0.0240 sim 0.0970 cont 0.0002 sd 0.380 | gpu 1.2GB 9.87h elapsed, ~0.8h left
+[01:02:14] ep 371/400 step 9650 | d  -23.075 adv +123.041 dist 0.0306 sim 0.1074 cont 0.0026 sd 0.392 | gpu 1.2GB 9.89h elapsed, ~0.8h left
+[ckpt] epoch 372 saved
+[01:03:46] ep 372/400 step 9675 | d  -23.452 adv +126.247 dist 0.0389 sim 0.1194 cont 0.0016 sd 0.410 | gpu 1.2GB 9.92h elapsed, ~0.7h left
+[01:05:18] ep 373/400 step 9700 | d  -36.667 adv +118.954 dist 0.0447 sim 0.1395 cont 0.0014 sd 0.417 | gpu 1.2GB 9.94h elapsed, ~0.7h left
+[ckpt] epoch 374 saved
+[01:06:50] ep 374/400 step 9725 | d  -30.066 adv +124.599 dist 0.0366 sim 0.1090 cont 0.0007 sd 0.399 | gpu 1.2GB 9.97h elapsed, ~0.7h left
+[01:08:21] ep 375/400 step 9750 | d  -33.230 adv +123.906 dist 0.0555 sim 0.1495 cont 0.0001 sd 0.446 | gpu 1.2GB 9.99h elapsed, ~0.7h left
+[01:09:53] ep 375/400 step 9775 | d  -23.514 adv +141.102 dist 0.0363 sim 0.1120 cont 0.0047 sd 0.369 | gpu 1.2GB 10.02h elapsed, ~0.7h left
+[ckpt] epoch 376 saved
+[01:11:25] ep 376/400 step 9800 | d  -12.113 adv +124.907 dist 0.0251 sim 0.0913 cont 0.0022 sd 0.345 | gpu 1.2GB 10.04h elapsed, ~0.6h left
+[01:12:57] ep 377/400 step 9825 | d  -40.637 adv +111.964 dist 0.0430 sim 0.1215 cont 0.0003 sd 0.409 | gpu 1.2GB 10.07h elapsed, ~0.6h left
+[ckpt] epoch 378 saved
+[01:14:28] ep 378/400 step 9850 | d  -13.583 adv +123.714 dist 0.0190 sim 0.0745 cont 0.0009 sd 0.345 | gpu 1.2GB 10.10h elapsed, ~0.6h left
+[01:16:00] ep 379/400 step 9875 | d  -20.784 adv +129.091 dist 0.0363 sim 0.1094 cont 0.0020 sd 0.366 | gpu 1.2GB 10.12h elapsed, ~0.6h left
+[ckpt] epoch 380 saved
+[01:17:32] ep 380/400 step 9900 | d  -17.842 adv +126.778 dist 0.0251 sim 0.0980 cont 0.0003 sd 0.379 | gpu 1.2GB 10.15h elapsed, ~0.5h left
+[01:19:04] ep 381/400 step 9925 | d  -30.526 adv +126.627 dist 0.0357 sim 0.1033 cont 0.0009 sd 0.401 | gpu 1.2GB 10.17h elapsed, ~0.5h left
+[ckpt] epoch 382 saved
+[01:20:37] ep 382/400 step 9950 | d  -17.291 adv +124.613 dist 0.0225 sim 0.0887 cont 0.0013 sd 0.371 | gpu 1.2GB 10.20h elapsed, ~0.5h left
+[01:22:09] ep 383/400 step 9975 | d  -35.010 adv +137.391 dist 0.0481 sim 0.1283 cont 0.0025 sd 0.430 | gpu 1.2GB 10.22h elapsed, ~0.5h left
+[ckpt] epoch 384 saved
+[01:23:41] ep 384/400 step 10000 | d  -29.044 adv +127.643 dist 0.0387 sim 0.1068 cont 0.0046 sd 0.419 | gpu 1.2GB 10.25h elapsed, ~0.4h left
+[val] step 10000 ep 384 | ema: ssim_fg 0.4018 mae_fg 0.0836 psnr 23.02 mmd2 -0.0449 | raw ssim_fg 0.4062  ** new best (raw) **
+[01:25:15] ep 385/400 step 10025 | d  -30.418 adv +112.340 dist 0.0440 sim 0.1282 cont 0.0012 sd 0.406 | gpu 1.2GB 10.28h elapsed, ~0.4h left
+[ckpt] epoch 386 saved
+[01:26:47] ep 386/400 step 10050 | d  -12.916 adv +127.132 dist 0.0228 sim 0.0889 cont 0.0006 sd 0.368 | gpu 1.2GB 10.30h elapsed, ~0.4h left
+[01:28:19] ep 387/400 step 10075 | d  -19.483 adv +120.769 dist 0.0316 sim 0.1165 cont 0.0006 sd 0.421 | gpu 1.2GB 10.33h elapsed, ~0.3h left
+[ckpt] epoch 388 saved
+[01:29:50] ep 388/400 step 10100 | d  -19.006 adv +127.417 dist 0.0363 sim 0.1051 cont 0.0022 sd 0.413 | gpu 1.2GB 10.35h elapsed, ~0.3h left
+[01:31:22] ep 389/400 step 10125 | d  -23.298 adv +130.876 dist 0.0367 sim 0.1151 cont 0.0008 sd 0.420 | gpu 1.2GB 10.38h elapsed, ~0.3h left
+[ckpt] epoch 390 saved
+[01:32:54] ep 390/400 step 10150 | d  -23.111 adv +118.160 dist 0.0298 sim 0.1028 cont 0.0009 sd 0.392 | gpu 1.2GB 10.40h elapsed, ~0.3h left
+[01:34:26] ep 391/400 step 10175 | d  -19.037 adv +114.972 dist 0.0284 sim 0.1090 cont 0.0014 sd 0.383 | gpu 1.2GB 10.43h elapsed, ~0.2h left
+[ckpt] epoch 392 saved
+[01:35:58] ep 392/400 step 10200 | d  -25.327 adv +119.504 dist 0.0471 sim 0.1397 cont 0.0020 sd 0.435 | gpu 1.2GB 10.45h elapsed, ~0.2h left
+[01:37:29] ep 393/400 step 10225 | d  -16.708 adv +124.734 dist 0.0262 sim 0.0981 cont 0.0012 sd 0.420 | gpu 1.2GB 10.48h elapsed, ~0.2h left
+[ckpt] epoch 394 saved
+[01:39:01] ep 394/400 step 10250 | d  -14.869 adv +127.486 dist 0.0282 sim 0.0907 cont 0.0001 sd 0.390 | gpu 1.2GB 10.50h elapsed, ~0.2h left
+[01:40:33] ep 395/400 step 10275 | d  -23.568 adv +120.448 dist 0.0301 sim 0.0983 cont 0.0000 sd 0.388 | gpu 1.2GB 10.53h elapsed, ~0.1h left
+[ckpt] epoch 396 saved
+[01:42:05] ep 396/400 step 10300 | d  -22.508 adv +117.573 dist 0.0308 sim 0.1036 cont 0.0002 sd 0.403 | gpu 1.2GB 10.56h elapsed, ~0.1h left
+[01:43:38] ep 397/400 step 10325 | d  -19.379 adv +120.309 dist 0.0279 sim 0.1037 cont 0.0015 sd 0.378 | gpu 1.2GB 10.58h elapsed, ~0.1h left
+[ckpt] epoch 398 saved
+[01:45:10] ep 398/400 step 10350 | d  -20.581 adv +121.280 dist 0.0293 sim 0.0955 cont 0.0002 sd 0.358 | gpu 1.2GB 10.61h elapsed, ~0.1h left
+[01:46:43] ep 399/400 step 10375 | d  -33.241 adv +122.222 dist 0.0354 sim 0.1009 cont 0.0022 sd 0.412 | gpu 1.2GB 10.63h elapsed, ~0.0h left
+[ckpt] epoch 400 saved
+[val] step 10400 ep 399 | ema: ssim_fg 0.4032 mae_fg 0.0835 psnr 23.02 mmd2 -0.0449 | raw ssim_fg 0.4066  ** new best (raw) **
+[done] 400 epochs complete in 10.7h; best ssim_fg 0.4066 at epoch 399 (raw weights) -> ..\runs_r2\brain_rmsprop\brain_best.pt
