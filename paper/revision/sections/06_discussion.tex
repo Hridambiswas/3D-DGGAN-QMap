@@ -1,0 +1,76 @@
+\section{Discussion}\label{sec:discussion}
+
+\emph{Calibration is a property to measure, not to assume.} The parametric
+reference distribution, the Benjamini--Hochberg cluster-forming step and a
+threshold learned from six null maps each look principled, and together they
+reported a false cluster in \PubFwerRange{} of anomaly-free volumes, with
+single subjects far above that. None of the three components is exotic; each
+has a well-known finite-sample defect that a single-subject evaluation does
+not reveal. The leave-one-out construction costs nothing at inference time
+beyond the null realizations the method needs anyway, and turns the claim
+``statistically calibrated'' into a statement with a proof
+(Proposition~\ref{prop:fwer}) and a measured rate (\CluFwerRange). This
+mirrors the experience of functional neuroimaging, where parametric cluster
+inference was found to inflate false positives and permutation inference did
+not~\cite{eklund2016cluster}.
+
+\emph{What the cluster step buys.} Under the complete null, BH alone already
+reports nothing in most volumes, so a cluster threshold learned from
+BH-formed null clusters is zero and does nothing. The cluster step matters
+once something is present: a strong lesion lowers the BH cut-off everywhere
+and lets small clusters through far from it. Forming clusters at a fixed,
+calibrated level removes that coupling, and the extent threshold learned from
+leave-one-out maps then has a definite meaning: the size a null cluster
+reaches with probability $\alpha$.
+
+\emph{Local SSIM sees edges.} A uniform intensity offset changes SSIM mostly
+through its structure term at the lesion boundary, because the luminance term
+is relative; the anomaly set therefore tends to outline a homogeneous lesion
+rather than fill it (Fig.~\ref{fig:example}). The two-stage detector
+recovers much of the extent, and an intensity-difference statistic with the
+same calibration is a natural complement for homogeneous lesions
+(Table~\ref{tab:detection}). Which statistic to calibrate is a modelling
+choice; the calibration machinery is the transferable contribution.
+
+\emph{Real synthesis output.} A corruption model is useful for validating a
+detector against exact ground truth, but it is not a model of any
+generator's errors, and applied to real reconstructions it flags essentially
+all tissue. \QG{} replaces it with the generator's own behaviour on unseen
+patients and keeps a finite-sample, patient-level guarantee. Its power is
+bounded by the generator: localizing a failure requires the failure to stand
+out from the generator's normal error, which for our liver generator is about
+57\,HU in-body. \QG{} makes that bound explicit, as the smallest failure each
+generator allows to be localized, and it shows how little a global metric
+reacts: erasing a 15\,mm lesion moved PSNR by \QgDpsnr\,dB.
+
+\emph{Negative results.} The finite-sample bound on local SSIM is inert under
+per-voxel standardization (Proposition~\ref{prop:m4}); effective-sample-size
+corrections only matter with a null pooled across voxels. And raw local SSIM
+against a real scan measures noise agreement: an anatomically perfect
+generator would score \NoiseQrawLiver{} on liver, so any comparison of
+generated and real CT should smooth both, or use a statistic that does not
+reward reproducing noise.
+
+\subsection{Limitations}
+The controlled protocol uses one corruption model and spherical lesions;
+synthesis failures can be textural or diffuse. The calibrated threshold
+holds for exchangeable null realizations; misregistration that differs
+systematically between null and assessed volumes is outside it, which is why
+the null must be matched to the corruption (Table~\ref{tab:misalignment}).
+\QG{} needs patients the generator never saw, at least
+$\lceil 1/\alpha\rceil-1$ of them for calibration; with all 105 brains used
+for training, only 11 remained, which is why a half-data brain generator was
+trained. The generators are reimplementations evaluated on TotalSegmentator
+CT, so their scores are not comparable with the published scores of the base
+method on CT-ORG and HCP MRI, and brain results are on CT, not MRI. Finally,
+the generators' normal error limits the failures \QG{} can localize; a
+stronger generator would show the method's power on clinically sized
+failures.
+
+\subsection{Future Work}
+Calibrating threshold-free cluster enhancement~\cite{smith2009tfce} in the
+same leave-one-out framework would remove the choice of cluster-forming
+level. Applying \QG{} to public generators, including diffusion models, and
+to failure modes beyond spherical offsets, is the natural next step, as is
+validating the displacement field $d^*$ as a label of displaced versus
+malformed structure.
