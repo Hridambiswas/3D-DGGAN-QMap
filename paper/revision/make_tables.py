@@ -482,11 +482,24 @@ def more_numbers(N, S, G):
         N["QgOmit"] = f"{pct(np.mean([r[QG_METHOD]['det'] for r in f('omission_r15_d0.5')]))}\\%"
         N["QgOmitThree"] = f"{pct(np.mean([r[QG_METHOD]['det'] for r in f('omission_r15_d0.3')]))}\\%"
         N["QgCommit"] = f"{pct(np.mean([r[QG_COMMISSION]['det'] for r in f('commission_r15_d0.8')]))}\\%"
-        N["QgDpsnr"] = f"{np.mean([r['dpsnr'] for r in f('omission_r15_d0.5')]):+.3f}"
+        N["QgDpsnr"] = f"${np.mean([r['dpsnr'] for r in f('omission_r15_d0.5')]):+.3f}$"
         N["QgKept"] = f"{pct(np.mean([r['kept'] for r in f('omission_r15_d0.5')]), 1)}\\%"
     else:
         for k in ("QgFwerRef", "QgOmit", "QgOmitThree", "QgCommit", "QgDpsnr", "QgKept"):
             N[k] = q
+    # the other generators: same tests, for the comparison across generators
+    for tag, name in (("v1_liver", "Vone"), ("r2_brain_rmsprop_half", "Brain"), ("r2_spine_adam", "Spine")):
+        if tag in G:
+            pts = G[tag][1]["patients"]
+            f = lambda kind: [p["failures"][kind] for p in pts if kind in p["failures"]]
+            N[f"QgN{name}"] = str(len(pts))
+            N[f"QgFwer{name}"] = f"{pct(np.mean([p['null'][QG_METHOD]['any'] for p in pts]), 1)}\\%"
+            N[f"QgFwerRef{name}"] = f"{pct(np.mean([p['null'][QG_COMMISSION]['any'] for p in pts]), 1)}\\%"
+            N[f"QgOmit{name}"] = f"{pct(np.mean([r[QG_METHOD]['det'] for r in f('omission_r15_d0.5')]))}\\%"
+            N[f"QgCommit{name}"] = f"{pct(np.mean([r[QG_COMMISSION]['det'] for r in f('commission_r15_d0.8')]))}\\%"
+        else:
+            for k in ("QgN", "QgFwer", "QgFwerRef", "QgOmit", "QgCommit"):
+                N[f"{k}{name}"] = q
     for o in ORGANS:
         for k in (f"Pub{TITLE[o]}", f"Clu{TITLE[o]}", f"Surf{TITLE[o]}", f"Neff{TITLE[o]}",
                   f"CluRep{TITLE[o]}", f"PubRep{TITLE[o]}", f"MaxRep{TITLE[o]}"):
