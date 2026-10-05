@@ -75,9 +75,9 @@ def table_geometry(S, noise):
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
-RULES = [("published", r"published (parametric $p$, 6 maps)"),
-         ("corrected", r"BH-formed clusters, corrected $p$ and $c$"),
-         ("bh_only", r"BH only (FDR, no cluster step)"),
+RULES = [("published", r"published (param.\ $p$)"),
+         ("corrected", r"BH clusters, corrected"),
+         ("bh_only", r"BH only"),
          ("maxstat", r"voxel max-statistic"),
          ("uncorrected_p001", r"uncorrected $p<10^{-3}$"),
          ("cluster", r"\textbf{\Qs{} (cluster rule)}")]
@@ -114,6 +114,7 @@ def table_calibration(S):
     nvol = {o: S.get(o, {}).get("calibration", {}).get("tau0", {}).get("fwer", {}).get("cluster", {}).get("n", 0)
             for o in ORGANS}
     write("calibration", "\n".join([
+        r"\setlength{\tabcolsep}{3pt}",
         r"\begin{tabular}{@{}lccc@{}}", r"\toprule",
         "rule & " + " & ".join(f"{TITLE[o]}" for o in ORGANS) + r" \\", r"\midrule",
         *out[:-1], r"\bottomrule", r"\end{tabular}"]))
@@ -151,9 +152,20 @@ def table_exceedance(S):
 
 DETECTORS = [("q*_2.5mm", r"\Qs, $\sigma=2.5$\,mm"), ("q*_4mm", r"\Qs, $\sigma=4$\,mm"),
              ("q*_6mm", r"\Qs, $\sigma=6$\,mm"), ("scale_space_max", "scale-space maximum"),
-             ("two_stage", r"\textbf{two-stage}"), ("published_4mm", "published rule, 4\\,mm"),
+             ("two_stage", "coarse-to-fine (6/2.5\\,mm)"), ("published_4mm", "published rule, 4\\,mm"),
              ("bh_extent_4mm", "BH-formed clusters, 4\\,mm"), ("bh_only_4mm", "BH only, 4\\,mm"),
-             ("maxstat_4mm", "voxel max-statistic, 4\\,mm"), ("difference_4mm", "local difference, 4\\,mm")]
+             ("maxstat_4mm", "voxel max-statistic, 4\\,mm"), ("difference_4mm", r"local difference $S_\Delta$, 4\,mm"),
+             ("combined_4mm", r"\textbf{\Qs{} with $S_\Delta$, 4\,mm}")]
+
+
+def detector(S, o, key, part="overall"):
+    """A detector's summary from the detection study, or from the combined
+    study, which repeats its draws."""
+    for study in ("detection", "combined"):
+        d = S.get(o, {}).get(study, {}).get(part, {}).get(key)
+        if d:
+            return d
+    return None
 
 
 def table_detection(S):
@@ -161,9 +173,11 @@ def table_detection(S):
     for key, name in DETECTORS:
         cells = []
         for o in ORGANS:
-            d = S.get(o, {}).get("detection", {}).get("overall", {}).get(key)
+            d = detector(S, o, key)
             cells += ["--"] * 3 if not d else [pct(d["detection"]["mean"]), f"{d['dice']['mean']:.2f}",
                                                pct(d["false_cluster"]["mean"])]
+        if key == "combined_4mm":
+            rows.append(r"\midrule")
         rows.append(f"{name} & " + " & ".join(cells) + r" \\")
     write("detection", "\n".join([
         r"\begin{tabular}{@{}lccccccccc@{}}", r"\toprule",
@@ -171,6 +185,30 @@ def table_detection(S):
         r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}",
         r"detector & det.\,\% & Dice & f.c.\,\% & det.\,\% & Dice & f.c.\,\% & det.\,\% & Dice & f.c.\,\% \\",
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
+
+
+STRUCT_ROWS = [("flatten_r6", r"lost texture, 6\,mm"), ("flatten_r10", r"lost texture, 10\,mm"),
+               ("checker_r6_a0.02", r"checkerboard 0.02, 6\,mm"), ("checker_r10_a0.02", r"checkerboard 0.02, 10\,mm"),
+               ("checker_r6_a0.05", r"checkerboard 0.05, 6\,mm"), ("checker_r10_a0.05", r"checkerboard 0.05, 10\,mm")]
+STRUCT_DET = [("q*_4mm", r"\Qs"), ("difference_4mm", r"$S_\Delta$"), ("combined_4mm", "both")]
+
+
+def table_structure(S):
+    rows = []
+    for cfg, name in STRUCT_ROWS:
+        cells = []
+        for o in ORGANS:
+            pc = S.get(o, {}).get("structure", {}).get("per_config", {})
+            for key, _ in STRUCT_DET:
+                d = pc.get(key, {}).get(cfg)
+                cells.append("--" if not d else pct(d["detection"]["rate"]))
+        rows.append(f"{name} & " + " & ".join(cells) + r" \\")
+    head = " & ".join(n for o in ORGANS for _, n in STRUCT_DET)
+    write("structure", "\n".join([
+        r"\begin{tabular}{@{}lccccccccc@{}}", r"\toprule",
+        " & " + " & ".join(rf"\multicolumn{{3}}{{c}}{{{TITLE[o]}}}" for o in ORGANS) + r" \\",
+        r"\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}",
+        f"failure & {head} \\\\", r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
 MIS = [("published_warpfree_tau0", r"published, warp-free null, $\tau=0$"),
@@ -196,11 +234,11 @@ def table_misalignment(S):
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
-GEN_RUNS = [("liver", "v1/liver", "first run, 140 vol., sagittal"), ("liver", "r2/liver_rmsprop", "RMSprop, 783 vol."),
-            ("liver", "r2/liver_adam", "Adam, 783 vol."), ("spine", "v1/spine", "first run, 128 vol., sagittal"),
-            ("spine", "r2/spine_adam", "Adam, 600 vol."), ("brain", "v1/brain", "first run, 105 vol., sagittal"),
-            ("brain", "r2/brain_adam", "Adam, 105 vol."), ("brain", "r2/brain_rmsprop", "RMSprop, 105 vol."),
-            ("brain", "r2/brain_rmsprop_half", "RMSprop, 52 vol.")]
+GEN_RUNS = [("liver", "v1/liver", "first run (140, sag.)"), ("liver", "r2/liver_rmsprop", "RMSprop (783)"),
+            ("liver", "r2/liver_adam", "Adam (783)"), ("spine", "v1/spine", "first run (128, sag.)"),
+            ("spine", "r2/spine_adam", "Adam (600)"), ("brain", "v1/brain", "first run (105, sag.)"),
+            ("brain", "r2/brain_adam", "Adam (105)"), ("brain", "r2/brain_rmsprop", "RMSprop (105)"),
+            ("brain", "r2/brain_rmsprop_half", "RMSprop (52)")]
 
 
 def table_generators():
@@ -221,9 +259,10 @@ def table_generators():
         rows.append(f" & {label} & {v['ssim_fg']:.3f} & {v['mae_fg'] * HU[organ]:.0f} & {v['psnr']:.2f} & "
                     f"{pct(e['frac_beats_nn']['ssim_fg'])} & {c['train']['psnr'] - v['psnr']:+.1f} \\\\")
     write("generators", "\n".join([
+        r"\setlength{\tabcolsep}{3pt}",
         r"\begin{tabular}{@{}llccccc@{}}", r"\toprule",
-        r" & & held-out & in-body & PSNR & beats & train--val \\",
-        r"organ & model & SSIM & MAE (HU) & (dB) & NN (\%) & gap (dB) \\",
+        r" & model (training & held-out & MAE & PSNR & beats & gap \\",
+        r"organ & volumes) & SSIM & (HU) & (dB) & NN (\%) & (dB) \\",
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
@@ -266,6 +305,7 @@ def table_qstarg(G):
             cells.append("--" if not k_ else pct(d))
         rows.append(f"{label} & " + " & ".join(cells) + r" \\")
     write("qstarg", "\n".join([
+        r"\setlength{\tabcolsep}{4pt}",
         r"\begin{tabular}{@{}lcccccccccc@{}}", r"\toprule",
         r" & & \multicolumn{2}{c}{false cluster (\%)} & published & \multicolumn{3}{c}{omission found (\%)} & \multicolumn{2}{c}{commission (\%)} \\",
         r"\cmidrule(lr){3-4}\cmidrule(lr){6-8}\cmidrule(l){9-10}",
@@ -343,13 +383,18 @@ def more_numbers(N, S, G):
     x = r"\texttimes"
     rng = lambda v, f: (f(min(v)) + "--" + f(max(v)) if len(v) > 1 else f(v[0])) if v else q
     cal = {o: S[o]["calibration"] for o in ORGANS if S.get(o, {}).get("calibration", {}).get("tau0")}
-    # per-subject spread of the published rule
-    subj = []
-    for o in cal:
-        p = os.path.join(ROOT, "qstar", "results", "native", f"calibration_{o}.jsonl")
-        for line in open(p):
-            r = json.loads(line)
-            subj.append(np.mean(r["conditions"]["tau0"]["fwer"]["published"]))
+    # per-subject spread of the published rule, over all null sets once the
+    # replication covers every organ (as Fig. subjects shows it)
+    rep = [S[o]["replication"] for o in ORGANS if S.get(o, {}).get("replication")]
+    if len(rep) == len(ORGANS):
+        subj = [r["published"]["subject_rate_max"] for r in rep]
+    else:
+        subj = []
+        for o in cal:
+            p = os.path.join(ROOT, "qstar", "results", "native", f"calibration_{o}.jsonl")
+            for line in open(p):
+                r = json.loads(line)
+                subj.append(np.mean(r["conditions"]["tau0"]["fwer"]["published"]))
     N["PubSubjMax"] = f"{pct(max(subj))}\\%" if subj else q
     warp = [c["tau3_warp2"]["fwer"]["cluster"]["rate"] for c in cal.values() if "tau3_warp2" in c]
     N["CluWarpRange"] = rng(warp, lambda v: f"{pct(v, 1)}\\%")
@@ -370,6 +415,34 @@ def more_numbers(N, S, G):
         N[name] = f"{pct(np.mean(v))}\\%" if v else q
     v = mean_over("difference_4mm", "dice")
     N["DiffDiceAll"] = f"{np.mean(v):.2f}" if v else q
+    v = mean_over("difference_4mm", "detection")
+    N["DiffDetAll"] = f"{pct(np.mean(v))}\\%" if v else q
+    v = mean_over("q*_4mm", "detection")
+    N["QDetAll"] = f"{pct(np.mean(v))}\\%" if v else q
+    v = mean_over("q*_4mm", "dice")
+    N["QDiceAll"] = f"{np.mean(v):.2f}" if v else q
+    N["TsFcRange"] = rng(mean_over("two_stage", "false_cluster"), lambda v: f"{pct(v)}\\%")
+    comb = {o: S[o]["combined"] for o in ORGANS if S.get(o, {}).get("combined")}
+    full = len(comb) == len(ORGANS)
+    cv = lambda k: [c["overall"]["combined_4mm"][k]["mean"] for c in comb.values()]
+    N["CombDetAll"] = f"{pct(np.mean(cv('detection')))}\\%" if full else q
+    N["CombDiceAll"] = f"{np.mean(cv('dice')):.2f}" if full else q
+    N["FcCombAll"] = f"{pct(np.mean(cv('false_cluster')))}\\%" if full else q
+    for key, name in (("difference_4mm", "DiffFwerRange"), ("combined_4mm", "CombFwerRange"),
+                      ("q*_4mm", "QFourFwerRange")):
+        N[name] = rng([c["fwer"][key]["rate"] for c in comb.values()], lambda v: f"{pct(v, 1)}\\%") if full else q
+    st = {o: S[o]["structure"] for o in ORGANS if S.get(o, {}).get("structure")}
+    if len(st) == len(ORGANS):
+        rate = lambda key, cfg: np.mean([s["per_config"][key][cfg]["detection"]["rate"] for s in st.values()])
+        N["StructQFlat"] = f"{pct(rate('q*_4mm', 'flatten_r10'))}\\%"
+        N["StructQChk"] = f"{pct(rate('q*_4mm', 'checker_r10_a0.05'))}\\%"
+        N["StructCombFlat"] = f"{pct(rate('combined_4mm', 'flatten_r10'))}\\%"
+        N["StructCombChk"] = f"{pct(rate('combined_4mm', 'checker_r10_a0.05'))}\\%"
+        N["StructDiffMax"] = f"{pct(max(s['per_config']['difference_4mm'][c]['detection']['rate'] for s in st.values() for c in s['configs']))}\\%"
+        N["StructShift"] = f"{max(s['mean_shift'][c]['median'] * HU[o] for o, s in st.items() for c in s['configs']):.1f}\\,HU"
+    else:
+        for k in ("StructQFlat", "StructQChk", "StructCombFlat", "StructCombChk", "StructDiffMax", "StructShift"):
+            N[k] = q
     mis = {o: S[o]["misalignment"]["r10_d0.2"] for o in ORGANS if S.get(o, {}).get("misalignment")}
     if mis:
         N["MisWarpfreeRatio"] = f"{np.median([m['warpfree_tau0']['ratio']['median'] for m in mis.values()]):.0f}"
@@ -413,6 +486,7 @@ def main():
     table_calibration(S)
     table_exceedance(S)
     table_detection(S)
+    table_structure(S)
     table_misalignment(S)
     table_generators()
     table_qstarg(G)
