@@ -37,13 +37,30 @@ is the organ's largest depth. Its support within the organ is the ground
 truth $\mathcal T$. In HU, the contrasts are 16, 32 and 64\,HU in liver, 70,
 140 and 280\,HU in spine, and 10, 20 and 40\,HU in brain.
 
+\emph{Structural failures} keep the local mean and are applied after
+corruption, as a generator would produce them: inside a sphere of radius
+$r\in\{6,10\}$\,mm (same taper and placement) the volume is either replaced
+by its own 2\,mm Gaussian smoothing, removing its texture as an
+over-smoothing generator does, or overlaid with a checkerboard of
+alternating sign on the voxel grid and amplitude $a\in\{0.02,0.05\}$ (6 and
+16\,HU in liver, 28 and 70\,HU in spine, 4 and 10\,HU in brain), the
+artefact of strided transposed convolutions.
+
 Every subject receives $N=39$ null realizations. Calibration is measured on
 10 further anomaly-free realizations per subject (300 per organ) without
 misalignment and with $\tau=0$, and on 10 per subject for the first 15
 subjects (150 per organ) with a 2\,mm warp applied to null and assessed
-volumes alike and $\tau=3$\,mm. Detection uses one corrupted volume per
-lesion configuration per subject (270 per organ), and misalignment one
-warped volume per contrast per subject for 15 subjects.
+volumes alike and $\tau=3$\,mm. A replication draws four further
+independent null sets per subject, each with its own 10 test volumes, so
+that the rate without misalignment is averaged over five null sets per
+subject (1500 volumes per organ) for \Qs, the published rule and the
+maximum statistic. Detection uses one corrupted volume per lesion
+configuration per subject (270 per organ), followed by 10 anomaly-free
+volumes per subject that measure the false-cluster rate of the local
+difference and of the combination; structural failures use one volume per
+configuration per
+subject (180 per organ), and misalignment one warped volume with a 10\,mm
+lesion per contrast $\Delta\in\{0.10,0.20\}$ per subject.
 
 \subsection{Rules, Detectors and Baselines}
 We compare, on the same null realizations, the parametric rule of earlier
@@ -56,11 +73,12 @@ we evaluate BH-formed clusters with the corrected p-values and extent
 threshold, BH alone (false-discovery-rate control, no cluster step),
 voxel-level family-wise error control by the maximum
 statistic~\cite{nichols2002permutation}, and uncorrected $p<10^{-3}$. For
-detection we report \Qs{} at $\sigma\in\{2.5,4,6\}$\,mm, the per-voxel
-scale-space maximum (calibrated in the same way on the maximum of the
-leave-one-out maps), the two-stage detector, and a local-difference
-statistic $|\mu_g-\mu_r|$ in the same window with the same calibration, which
-asks whether structural similarity adds anything over intensity difference.
+detection we report \Qs{} at $\sigma\in\{2.5,4,6\}$\,mm, the calibrated
+scale-space maximum over these widths, a coarse-to-fine variant that
+locates clusters at 6\,mm and resolves their extent by BH at 2.5\,mm inside
+a two-voxel dilation of them, the local difference $S_\Delta$ alone, and its
+combination with $Q$ at 4\,mm (Section~\ref{sec:combine}), all calibrated on
+the same null realizations.
 
 \subsection{Generators}
 The generator is our reimplementation of 3D-DGGAN~\cite{kim2024dggan}: an
@@ -96,11 +114,18 @@ A lesion is detected if $\mathcal A\cap\mathcal T\neq\emptyset$; we also
 report Dice$(\mathcal A,\mathcal T)$, $|\mathcal A|/|\mathcal T|$, the voxel
 AUC of $z$ (lesion voxels against organ voxels more than two voxels from the
 lesion), and false clusters, i.e., clusters of $\mathcal A$ more than
-15\,mm from $\mathcal T$, beyond the reach of the widest window. False-cluster
-rates and detection rates carry exact Clopper--Pearson and Wilson 95\%
-intervals; means and exceedance ratios carry 95\% intervals from 2000
-bootstrap resamples of subjects, the unit of independence; detectors are
-compared by Wilcoxon signed-rank tests on per-subject mean Dice. Held-out
+15\,mm from $\mathcal T$, beyond the reach of the widest window. Subjects
+are the unit of independence: false-cluster rates, means and exceedance
+ratios carry 95\% intervals from 2000 bootstrap resamples of subjects
+(the test volumes of one null set share its threshold, so they are not
+independent trials), and detection rates of a single configuration carry
+exact Clopper--Pearson intervals. The number of false clusters per null set
+is compared by a $\chi^2$ test with the beta-binomial distribution
+$\mathrm{BetaBin}(10;\,2,\,38)$ that exchangeability implies for $N=39$
+(Section~\ref{sec:null}), and the spread of subjects' rates by a
+permutation test that reassigns null sets to subjects at random (10\,000
+permutations). Detectors are compared by Wilcoxon signed-rank tests on
+per-subject mean Dice. Held-out
 reconstruction is scored by 3D SSIM over the body, in-body mean absolute
 error and PSNR, against two baselines that need no training: the mean
 training volume and the nearest training volume. Experiments ran on one
