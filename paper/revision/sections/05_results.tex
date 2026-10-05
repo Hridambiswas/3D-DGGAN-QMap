@@ -220,7 +220,15 @@ lesion-free patients. The generator kept almost none of an inserted lesion
 \QgDpsnr\,dB. The omission test localized \QgOmit{} of 15\,mm erasures at the
 strongest contrast and \QgOmitThree{} at 96\,HU; the commission test found
 \QgCommit{} of strong 15\,mm additions. Smaller and weaker failures were
-within this generator's normal error and were not localized.
+within this generator's normal error and were not localized. The first
+liver generator, whose held-out error is larger, kept its false-cluster
+rates (\QgFwerVone{} and \QgFwerRefVone) but localized the same erasures in
+only \QgOmitVone{} of patients: the failures \QG{} can localize are bounded
+by the generator's normal error and grow with its quality. On the
+half-data brain generator (\QgNBrain{} unseen patients) the two tests
+reported a false cluster for \QgFwerBrain{} and \QgFwerRefBrain{} of
+patients and localized \QgOmitBrain{} of 15\,mm omissions and
+\QgCommitBrain{} of strong commissions.
 
 \begin{table*}[t]
 \caption{\QG{} on unseen patients: share of lesion-free patients with a
