@@ -1,0 +1,19 @@
+﻿726 unseen liver volumes -> fit 250, calibrate 250, test 226
+[epoch300] fit: median Q(x, G(E(x))) raw 0.089, denoised 0.237; sparse bins Q-raw 0, Q-dn 0, D-dn 0, Q-dn-global 0  [32s]
+[epoch300] conformal extent thresholds (keep clusters larger than): Q-raw 153, Q-dn 0, D-dn 0, Q-dn-global 0  [88s]
+[epoch300] FWER on 226 lesion-free unseen patients (nominal 0.05): Q-raw 0.053, Q-dn 0.040, D-dn 0.000, Q-dn-global 0.000, paper-null 1.000; paper-null flags 100.0% of tissue  [157s]
+[epoch300] lesions done  [211s]
+
+===== generator epoch300: FWER Q-raw 0.053, Q-dn 0.040, D-dn 0.000, Q-dn-global 0.000, paper-null 1.000  (nominal 0.05)
+     lesion   n  kept   dPSNR |       Q-raw det  Dice  |A|/|T| |        Q-dn det  Dice  |A|/|T| |        D-dn det  Dice  |A|/|T| | Q-dn-global det  Dice  |A|/|T|
+   r6_d-0.1  29  0.00  +0.000 |             0.00 0.000    4.15 |             0.00 0.000     nan |             0.00 0.000     nan |             0.00 0.000     nan
+   r6_d-0.2  29  0.00  +0.000 |             0.00 0.000    4.14 |             0.00 0.000     nan |             0.00 0.000     nan |             0.00 0.000     nan
+   r6_d-0.3  29  0.00  -0.000 |             0.00 0.000    4.13 |             0.00 0.000     nan |             0.00 0.000     nan |             0.00 0.000     nan
+  r10_d-0.1  29  0.00  +0.001 |             0.00 0.000    1.02 |             0.00 0.000     nan |             0.00 0.000     nan |             0.00 0.000     nan
+  r10_d-0.2  29  0.00  +0.001 |             0.00 0.000    1.03 |             0.00 0.000     nan |             0.00 0.000     nan |             0.00 0.000     nan
+  r10_d-0.3  29  0.00  +0.001 |             0.00 0.000    1.04 |             0.00 0.000     nan |             0.00 0.000     nan |             0.00 0.000     nan
+  r15_d-0.1  27  0.01  +0.003 |             0.00 0.000    0.29 |             0.00 0.000     nan |             0.00 0.000     nan |             0.00 0.000     nan
+  r15_d-0.2  27  0.01  +0.003 |             0.00 0.000    0.29 |             0.00 0.000     nan |             0.00 0.000     nan |             0.00 0.000     nan
+  r15_d-0.3  27  0.01  +0.001 |             0.00 0.000    0.27 |             0.00 0.000     nan |             0.00 0.000     nan |             0.00 0.000     nan
+
+wrote results/generator_null.json  (211s)
