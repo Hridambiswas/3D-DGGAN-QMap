@@ -1,0 +1,78 @@
+﻿[    0s] s0101: 470854 brain voxels at 1.22 mm
+   tau0_N12: thresholds paper 0, pred_t inf, loo inf  [33s]
+   tau0_N32: thresholds paper 0, pred_t 0, loo 27  [68s]
+   tau3_warp2_N12: thresholds paper 0, pred_t inf, loo inf  [118s]
+   tau3_warp2_N32: thresholds paper 0, pred_t 0, loo 0  [188s]
+   lesions done (depth 34.0 mm)  [207s]
+[  208s] s0497: 352057 brain voxels at 1.58 mm
+   tau0_N12: thresholds paper 0, pred_t inf, loo inf  [234s]
+   tau0_N32: thresholds paper 0, pred_t 0, loo 62  [265s]
+   tau3_warp2_N12: thresholds paper 0, pred_t inf, loo inf  [285s]
+   tau3_warp2_N32: thresholds paper 0, pred_t 0, loo 7  [313s]
+   lesions done (depth 18.0 mm)  [329s]
+[  330s] s0766: 435401 brain voxels at 1.45 mm
+   tau0_N12: thresholds paper 0, pred_t inf, loo inf  [362s]
+   tau0_N32: thresholds paper 4.05, pred_t 56, loo 12  [392s]
+   tau3_warp2_N12: thresholds paper 0, pred_t inf, loo inf  [418s]
+   tau3_warp2_N32: thresholds paper 0, pred_t 16, loo 22  [453s]
+   lesions done (depth 48.2 mm)  [472s]
+[  472s] s1045: 416156 brain voxels at 1.45 mm
+   tau0_N12: thresholds paper 0, pred_t inf, loo inf  [504s]
+   tau0_N32: thresholds paper 0, pred_t 48, loo 15  [533s]
+   lesions done (depth 48.0 mm)  [551s]
+[  551s] s1192: 430673 brain voxels at 1.50 mm
+   tau0_N12: thresholds paper 0, pred_t inf, loo inf  [582s]
+   tau0_N32: thresholds paper 0, pred_t 0, loo 42  [616s]
+   lesions done (depth 23.5 mm)  [634s]
+[  634s] s1419: 439016 brain voxels at 1.34 mm
+   tau0_N12: thresholds paper 0, pred_t inf, loo inf  [666s]
+   tau0_N32: thresholds paper 4.5, pred_t 71, loo 37  [696s]
+   lesions done (depth 46.6 mm)  [712s]
+
+=== voxel-level calibration: empirical / nominal exceedance (Table VI style) ===
+          setting    rule | overall .01   .001 | interior .01   .001 | border .01   .001
+         tau0_N12   paper |       1.81x  3.82x |        1.93x  4.25x |      1.56x  2.93x
+         tau0_N12  pred_t |       0.66x  0.34x |        0.72x  0.40x |      0.53x  0.21x
+         tau0_N12     loo |       0.98x  0.97x |        1.05x  1.08x |      0.83x  0.74x
+         tau0_N32   paper |       1.41x  2.41x |        1.53x  2.76x |      1.16x  1.68x
+         tau0_N32  pred_t |       0.98x  1.03x |        1.08x  1.21x |      0.79x  0.65x
+         tau0_N32     loo |       1.03x  1.02x |        1.11x  1.16x |      0.84x  0.72x
+   tau3_warp2_N12   paper |       2.20x  4.28x |        2.19x  4.34x |      2.22x  4.17x
+   tau3_warp2_N12  pred_t |       0.77x  0.29x |        0.77x  0.28x |      0.76x  0.31x
+   tau3_warp2_N12     loo |       1.01x  0.84x |        1.04x  0.83x |      0.96x  0.87x
+   tau3_warp2_N32   paper |       1.43x  1.71x |        1.45x  1.83x |      1.41x  1.49x
+   tau3_warp2_N32  pred_t |       0.94x  0.61x |        0.96x  0.64x |      0.90x  0.55x
+   tau3_warp2_N32     loo |       1.03x  1.08x |        1.07x  1.13x |      0.95x  0.98x
+
+=== cluster-level family-wise error on pure-null volumes (nominal 0.05) ===
+         tau0_N12     loo | FWER 0.000  (0/600 null volumes with a false cluster)
+         tau0_N12   paper | FWER 0.717  (430/600 null volumes with a false cluster)
+         tau0_N12  pred_t | FWER 0.000  (0/600 null volumes with a false cluster)
+         tau0_N32     loo | FWER 0.008  (5/600 null volumes with a false cluster)
+         tau0_N32   paper | FWER 0.338  (203/600 null volumes with a false cluster)
+         tau0_N32  pred_t | FWER 0.012  (7/600 null volumes with a false cluster)
+   tau3_warp2_N12     loo | FWER 0.000  (0/120 null volumes with a false cluster)
+   tau3_warp2_N12   paper | FWER 0.592  (71/120 null volumes with a false cluster)
+   tau3_warp2_N12  pred_t | FWER 0.000  (0/120 null volumes with a false cluster)
+   tau3_warp2_N32     loo | FWER 0.050  (6/120 null volumes with a false cluster)
+   tau3_warp2_N32   paper | FWER 0.158  (19/120 null volumes with a false cluster)
+   tau3_warp2_N32  pred_t | FWER 0.000  (0/120 null volumes with a false cluster)
+
+=== M4 (Eq. 8) on vs off, same null draws: corr(z) 0.999989, mean |dz| 0.0024, 99th pct |dz| 0.0229
+
+=== detection power on synthetic lesions (sigma 4 mm, N=32, tau 0) ===
+      lesion    rule | detected   Dice  |A|/|T|
+    r6_d0.05   paper |     0.83  0.339     2.92
+    r6_d0.05  pred_t |     0.77  0.356     2.07
+    r6_d0.05     loo |     0.79  0.391     2.01
+     r6_d0.1   paper |     1.00  0.284     7.27
+     r6_d0.1  pred_t |     0.98  0.316     5.93
+     r6_d0.1     loo |     0.98  0.313     5.89
+   r10_d0.05   paper |     1.00  0.423     2.42
+   r10_d0.05  pred_t |     0.98  0.438     1.96
+   r10_d0.05     loo |     1.00  0.447     1.92
+    r10_d0.1   paper |     1.00  0.357     4.85
+    r10_d0.1  pred_t |     1.00  0.401     4.18
+    r10_d0.1     loo |     1.00  0.397     4.21
+
+wrote results/calibration.json  (712s)
