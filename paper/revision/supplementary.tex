@@ -54,28 +54,21 @@ with the adversarial term normalized by its running mean).
 \end{table}
 
 \section{Detection per Lesion Configuration}
-Tables~\ref{tab:s-det-liver}--\ref{tab:s-dice-brain} give the share of
+Tables~\ref{tab:s-det-liver}--\ref{tab:s-det-brain} give the share of
 lesions detected and the mean Dice for every detector and every lesion
 (radius in mm, contrast $\Delta$ in window units), 30 subjects per organ,
 all detectors on the same test volumes.
 
-\newcommand{\organtables}[2]{%
+\newcommand{\organtable}[2]{%
 \begin{table}[h]
-\caption{#2: share of lesions detected (\%).}
+\caption{#2: share of lesions detected (\%) / mean Dice.}
 \label{tab:s-det-#1}
-\centering\small
-\input{tables/supp_detection_#1_det}
-\end{table}
-\begin{table}[h]
-\caption{#2: mean Dice.}
-\label{tab:s-dice-#1}
-\centering\small
-\input{tables/supp_detection_#1_dice}
+\centering\footnotesize
+\input{tables/supp_detection_#1}
 \end{table}}
-\organtables{liver}{Liver}
-\organtables{spine}{Spine}
-\organtables{brain}{Brain}
-\clearpage
+\organtable{liver}{Liver}
+\organtable{spine}{Spine}
+\organtable{brain}{Brain}
 
 \section{Failures of Structure}
 Table~\ref{tab:s-structure} complements the detection rates of the main
@@ -114,7 +107,7 @@ change in PSNR the failure caused.
 
 \begin{table}[h]
 \caption{\QG{} on unseen patients, by failure (radius in mm, contrast in
-window units).}
+window units); failures that no test localized in any patient are omitted.}
 \label{tab:s-qstarg}
 \centering\small
 \input{tables/supp_qstarg}
