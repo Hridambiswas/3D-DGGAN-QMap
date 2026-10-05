@@ -1,0 +1,8 @@
+# PyTorch is NOT listed here: it must be installed from the PyTorch index
+# matching the machine's CUDA driver (INSTALL.bat does this). Installing
+# plain "torch" from PyPI on Windows gives a CPU-only build.
+numpy
+scipy
+matplotlib
+# only for rebuilding the dataset from the raw TotalSegmentator NIfTI files
+nibabel
