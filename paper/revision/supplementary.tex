@@ -1,0 +1,137 @@
+\documentclass[10pt]{article}
+\usepackage{iftex}
+\ifXeTeX
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular,
+    BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+\usepackage[margin=2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage[hidelinks]{hyperref}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\newcommand{\Qs}{Q$^{*}$}
+\newcommand{\QG}{Q$^{*}$-G}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+
+% Every table below is generated from the result files by
+% make_supplementary.py; nothing is typed in by hand.
+
+\title{Supplementary Material\\[2pt]
+\large 3D-DGGAN-QMap: Calibrated, Alignment-Tolerant Voxel-Wise Quality Maps
+for Localizing Failures in 3D Medical Image Synthesis}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Constants}
+Table~\ref{tab:s-constants} lists every constant of \Qs, of the controlled
+protocol and of \QG, read from the code that produced the results.
+
+\begin{table}[h]
+\caption{Constants of \Qs, the controlled protocol and \QG.}
+\label{tab:s-constants}
+\centering\small
+\input{tables/supp_constants}
+\end{table}
+
+\section{Generator Training}
+Table~\ref{tab:s-training} lists the configuration of every generator run
+reported in the paper, as recorded by the training script at launch
+(learning rates $\eta$ for generator, critics and encoder; slice axis of the
+slab and slice critics; the reconstruction weight $\alpha_\mathrm{rec}$
+with the adversarial term normalized by its running mean).
+
+\begin{table}[h]
+\caption{Training configurations.}
+\label{tab:s-training}
+\centering\small
+\input{tables/supp_training}
+\end{table}
+
+\section{Detection per Lesion Configuration}
+Tables~\ref{tab:s-det-liver}--\ref{tab:s-dice-brain} give the share of
+lesions detected and the mean Dice for every detector and every lesion
+(radius in mm, contrast $\Delta$ in window units), 30 subjects per organ,
+all detectors on the same test volumes.
+
+\newcommand{\organtables}[2]{%
+\begin{table}[h]
+\caption{#2: share of lesions detected (\%).}
+\label{tab:s-det-#1}
+\centering\small
+\input{tables/supp_detection_#1_det}
+\end{table}
+\begin{table}[h]
+\caption{#2: mean Dice.}
+\label{tab:s-dice-#1}
+\centering\small
+\input{tables/supp_detection_#1_dice}
+\end{table}}
+\organtables{liver}{Liver}
+\organtables{spine}{Spine}
+\organtables{brain}{Brain}
+\clearpage
+
+\section{Failures of Structure}
+Table~\ref{tab:s-structure} complements the detection rates of the main
+paper with mean Dice and voxel AUC.
+
+\begin{table}[h]
+\caption{Failures that keep the local mean: mean Dice / voxel AUC of local
+SSIM (\Qs), the local intensity difference ($S_\Delta$) and both combined, at
+4\,mm; 30 subjects per organ.}
+\label{tab:s-structure}
+\centering\small
+\input{tables/supp_structure}
+\end{table}
+
+\section{Misalignment}
+Table~\ref{tab:s-misalignment} gives both lesion contrasts and the
+recovered displacement field.
+
+\begin{table}[h]
+\caption{A 10\,mm lesion under a 2\,mm elastic warp, 30 subjects per organ:
+median detected-to-true volume ratio, mean Dice and share detected; and, for
+$\tau=3$\,mm, the median angle between the recovered and the applied
+displacement, the share of voxels within $45^\circ$, and the share of the
+organ where the tolerance bound is reached.}
+\label{tab:s-misalignment}
+\centering\footnotesize\setlength{\tabcolsep}{3.5pt}
+\input{tables/supp_misalignment}
+\end{table}
+
+\section{\QG{} per Failure}
+Table~\ref{tab:s-qstarg} gives, for every injected failure and generator,
+the share of unseen patients in which it was localized by the test the
+paper reports (omission test for omissions and flattening, commission test
+for commissions), by local SSIM after the same smoothing ($Q$), and the
+change in PSNR the failure caused.
+
+\begin{table}[h]
+\caption{\QG{} on unseen patients, by failure (radius in mm, contrast in
+window units).}
+\label{tab:s-qstarg}
+\centering\small
+\input{tables/supp_qstarg}
+\end{table}
+
+\section{Reproduction}
+The repository contains the code, data splits, trained weights, every
+result file, and the scripts that turn the result files into the tables of
+the paper and of this supplement:
+\begin{itemize}
+\item \texttt{qstar/summarize\_native.py}: per-subject records to summary
+statistics with intervals;
+\item \texttt{paper/revision/make\_tables.py}: the paper's tables and every
+number quoted in its text;
+\item \texttt{paper/revision/make\_supplementary.py}: the tables above.
+\end{itemize}
+The studies resume from their result files, so an interrupted run continues
+where it stopped.
+
+\end{document}
