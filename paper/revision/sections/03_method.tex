@@ -1,0 +1,199 @@
+\section{Method}\label{sec:method}
+
+Let $V_\mathrm{ref}$ be a reference volume, $\tilde V$ the volume under
+assessment, $\mathcal R$ the organ mask and $s=(s_z,s_y,s_x)$ the voxel
+spacing in millimetres. Fig.~\ref{fig:pipeline} summarizes the five stages.
+
+\begin{figure*}[t]
+\centering
+\input{figures/pipeline}
+\caption{The \Qs{} pipeline. A local similarity is estimated in a window
+defined in millimetres and renormalized inside the organ (A); maximized over
+displacements below a physical tolerance (B); standardized against a
+Monte-Carlo null whose leave-one-out maps also give empirical p-values and
+the null distribution of the largest cluster (C); thresholded at a fixed
+cluster-forming level and an order-statistic cluster-extent threshold (D);
+and resolved at two scales, with colour applied to the selected set alone
+(E). For real generator output, (C) is replaced by a null fitted on the
+generator's errors on unseen patients and calibrated by split conformal
+inference (\QG).}
+\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Mask-Restricted Window in Physical Units}
+Local moments are computed with Gaussian weights whose width is given in
+millimetres and which are renormalized inside the organ,
+\begin{equation}
+\begin{aligned}
+g(u)&=\exp\!\Big(-\frac{\lVert \mathrm{diag}(s)\,u\rVert^2}{2\sigma^2}\Big),\\
+\hat w_x(u)&=\frac{g(u)\,\mathbf 1[x+u\in\mathcal R]}{\sum_{u'} g(u')\,\mathbf 1[x+u'\in\mathcal R]}.
+\end{aligned}
+\label{eq:window}
+\end{equation}
+With $\mu_r(x)=\sum_u \hat w_x(u)V_\mathrm{ref}(x+u)$ and analogous
+$\mu_g,\sigma_r^2,\sigma_g^2,\sigma_{rg}$ for $\tilde V$, the local quality
+is the structural similarity~\cite{wang2004ssim}
+\begin{equation}
+Q(x)=\frac{(2\mu_r\mu_g+C_1)(2\sigma_{rg}+C_2)}{(\mu_r^2+\mu_g^2+C_1)(\sigma_r^2+\sigma_g^2+C_2)},
+\label{eq:q}
+\end{equation}
+with $C_1=(0.01L)^2$, $C_2=(0.03L)^2$ and $L=1$. Because $\hat w_x$ vanishes
+outside $\mathcal R$, a voxel on the organ surface is compared only with
+organ tissue. The effective number of voxels behind each estimate is Kish's
+$n_\mathrm{eff}(x)=(\sum_u g\,\mathbf 1)^2/\sum_u g^2\mathbf 1$~\cite{kish1965survey},
+which falls sharply where the window is truncated by the organ boundary.
+
+\subsection{Deformation-Tolerant Matching}
+To remove the voxel-correspondence assumption, \Qs{} maximizes over
+displacements no larger than a physical tolerance $\tau$,
+\begin{equation}
+Q_\tau(x)=\max_{\lVert \mathrm{diag}(s)\,d\rVert\le\tau} Q(x;d),\qquad
+d^*(x)=\arg\max_d Q(x;d),
+\label{eq:qtau}
+\end{equation}
+where $Q(x;d)$ evaluates \eqref{eq:q} with $\tilde V$ shifted by $d$. A low
+$Q_\tau$ therefore indicates structural disagreement that no admissible
+displacement explains. The integer arg-max is refined to sub-voxel
+precision by a parabola through its neighbours along each axis, and the
+field $d^*$ distinguishes displaced structure from malformed structure. The
+selection bias of the maximum needs no separate correction because the null
+of Section~\ref{sec:null} is computed with the same operator.
+
+\subsection{Calibrated Monte-Carlo Null}\label{sec:null}
+Let $\mathcal C$ be a corruption model standing in for imperfect synthesis.
+$N$ independent realizations $\tilde V^{(k)}=\mathcal C(V_\mathrm{ref})$,
+$k=1,\dots,N$, contain no anomaly by construction; passing each through
+\eqref{eq:window}--\eqref{eq:qtau} gives scores $S^{(k)}(x)=-Q_\tau^{(k)}(x)$,
+oriented so that larger means worse. With $\mu_0(x)$ their mean and
+$s_0^2(x)$ their sample variance smoothed over two voxels inside the organ,
+the assessed volume's score is standardized as
+\begin{equation}
+z(x)=\frac{S(x)-\mu_0(x)}{s_0(x)}.
+\label{eq:z}
+\end{equation}
+The null mean is deliberately not smoothed: it carries the anatomy's spatial
+structure, and smoothing it biases $z$.
+
+\emph{Leave-one-out maps.} For each $k$, recomputing $\mu_0$ and $s_0$
+without draw $k$ and standardizing $S^{(k)}$ against them gives a map
+$z^{(-k)}$ that is a fair stand-in for a new anomaly-free volume. The
+standardized score is not normal when $\mu_0$ and $s_0$ are estimated from
+$N$ draws: for a new draw it is closer to $\sqrt{1+1/N}$ times a Student
+variable. Instead of a parametric reference, \Qs{} uses the pooled
+leave-one-out maps as an empirical one~\cite{phipson2010permutation},
+\begin{equation}
+p(x)=\frac{1+\#\{(k,y):\,y\in\mathcal R,\ z^{(-k)}(y)\ge z(x)\}}{1+N|\mathcal R|}.
+\label{eq:p}
+\end{equation}
+
+\emph{Cluster-extent inference.} Overlapping windows make neighbouring
+voxels strongly dependent, so voxel-level control alone is not sufficient.
+Voxels with $p(x)<p_\mathrm{cf}$ are grouped into 6-connected clusters;
+$M$ is the size of the largest. Applying the same steps to each
+leave-one-out map gives $M^{(1)},\dots,M^{(N)}$, and the extent threshold is
+their order statistic
+\begin{equation}
+c=M^{(\lceil (N+1)(1-\alpha)\rceil)},\qquad
+\mathcal A=\{\text{clusters of size}>c\}.
+\label{eq:extent}
+\end{equation}
+We use $p_\mathrm{cf}=10^{-3}$, $\alpha=0.05$ and $N=39$, for which $c$ is
+the second-largest of the 39 values.
+
+\begin{proposition}\label{prop:fwer}
+If, for an anomaly-free assessed volume, the $N+1$ largest-cluster sizes
+$M^{(1)},\dots,M^{(N)},M$ are exchangeable, then
+$\Pr(\mathcal A\neq\emptyset)\le\alpha$. If $N<\lceil 1/\alpha\rceil-1$, no
+threshold of the form \eqref{eq:extent} exists at level $\alpha$.
+\end{proposition}
+\begin{proof}
+$\mathcal A\neq\emptyset$ exactly when $M>c$. Under exchangeability, with
+ties broken at random, the rank of $M$ among the $N+1$ values is uniform, and
+$M$ exceeds the $k$-th smallest of the other $N$ only if it is among the
+$N+1-k$ largest of all, an event of probability at most
+$(N+1-k)/(N+1)\le\alpha$ for $k=\lceil (N+1)(1-\alpha)\rceil$. The order
+statistic exists only if $k\le N$, that is $N\ge\lceil 1/\alpha\rceil-1$.
+\end{proof}
+
+Exchangeability is exact if every map, the assessed one included, is
+standardized against the other $N$ realizations. Our leave-one-out maps use
+$N-1$ of them, which makes them slightly more dispersed than the assessed
+map and the rule slightly conservative; Section~\ref{sec:res-calibration}
+measures the resulting rate directly. Two properties distinguish
+\eqref{eq:extent} from forming clusters with the Benjamini--Hochberg (BH)
+procedure~\cite{benjamini1995fdr}. Because $p_\mathrm{cf}$ and $c$ do not
+depend on the assessed map, a lesion cannot loosen the threshold elsewhere,
+whereas BH lowers its cut-off for every voxel when a strong lesion is
+present. And under the null BH rarely selects anything, so the largest null
+cluster is usually zero and an extent threshold learned from BH-formed null
+clusters is inert.
+
+\emph{A finite-sample bound cannot change $z$.} The moments in \eqref{eq:q}
+are estimated from about $n_\mathrm{eff}$ voxels, which suggests testing a
+one-sided upper confidence bound
+$Q^+=\tanh\!\big(\operatorname{atanh}Q+z_{1-\alpha}/\sqrt{n_\mathrm{eff}-3}\big)$
+instead of $Q$, conservative exactly where the window is truncated. It has
+no effect, for a structural reason.
+
+\begin{proposition}\label{prop:m4}
+Let $S'^{(k)}(x)=h_x(S^{(k)}(x))$ and $S'(x)=h_x(S(x))$ for a transform $h_x$
+fixed at each voxel. If $h_x$ is affine with positive slope, then $z'=z$
+(up to the variation of the slope within the two-voxel variance smoothing).
+If $h_x$ is smooth and increasing, $z'=z+O(\delta_x)$, where $\delta_x$ is
+the spread of the null scores at $x$ relative to the curvature scale of
+$h_x$.
+\end{proposition}
+\begin{proof}
+For $h_x(t)=a_xt+b_x$, $\mu_0'=a_x\mu_0+b_x$ and $s_0'=a_xs_0$, so
+$z'=(a_xS+b_x-a_x\mu_0-b_x)/(a_xs_0)=z$. A smooth $h_x$ is affine to first
+order over an interval of width $\delta_x$ around $\mu_0(x)$.
+\end{proof}
+
+The bound $Q^+$ is such a transform: $n_\mathrm{eff}$ depends only on the
+mask and $\sigma$, never on the volume, so the shift in atanh space is the
+same for every null draw and for the assessed volume.
+
+\subsection{Two-Stage Detection}\label{sec:twostage}
+A wide window detects fainter anomalies but blurs their extent; a narrow one
+resolves extent but misses faint ones. A per-voxel maximum over scales
+degenerates to the coarsest scale, because averaging more voxels increases
+$z$ almost everywhere. \Qs{} therefore separates the two questions. Stage one
+applies \eqref{eq:extent} at $\sigma_c=6$\,mm to decide \emph{where}
+anomalies are, with the guarantee of Proposition~\ref{prop:fwer}. Stage two
+decides \emph{how far} each extends: with $\Omega$ the stage-one clusters
+dilated by two voxels,
+\begin{equation}
+\mathcal A_{2s}=\{x\in\Omega:\ p_{\sigma_f}(x)\le t_\mathrm{BH}(\Omega)\},
+\label{eq:twostage}
+\end{equation}
+where $t_\mathrm{BH}(\Omega)$ is the BH cut-off at level $q=0.05$ over the
+voxels of $\Omega$ and $\sigma_f=2.5$\,mm. Since $\mathcal A_{2s}\subseteq\Omega$,
+stage two refines the extent of detections and never adds a cluster away
+from them.
+
+\subsection{\QG: A Null for Real Generator Output}\label{sec:qg}
+A corruption model is a stand-in for imperfect synthesis; a trained
+generator's normal errors are neither smoothing, noise nor warping. For a
+reference $x$ and its reconstruction $r=G(E(x))$, \QG{} therefore learns the
+null from the generator itself, on patients it never saw. Two scores are
+computed in the analysis region: $-\operatorname{atanh}Q$ after smoothing
+both volumes at 2\,mm (no generator reproduces a scan's noise realization),
+and $\log|\mu_r(x)-\mu_g(x)|$, the absolute difference of local means, which
+SSIM's relative luminance term understates. A context model fitted on one
+set of unseen patients gives each score's mean and spread within bins of
+$n_\mathrm{eff}$ and of the \emph{generator's} local standard deviation and
+mean; conditioning on the generator rather than the reference avoids
+explaining an anomaly away by its own appearance. Clusters are formed at
+$p<10^{-3}$, and the extent threshold is the order statistic
+\eqref{eq:extent} of the per-patient largest-cluster sizes over a second,
+calibration set of unseen patients. Proposition~\ref{prop:fwer} then holds
+with patients as the exchangeable units: for a new patient from the same
+population, the probability that any false cluster is reported is at most
+$\alpha$, whatever the generator's error distribution and however rough the
+context model, which affects only power~\cite{lei2018conformal,bates2023outliers}.
+
+\subsection{Anomaly-Restricted Rendering}
+Colour is applied only to $\mathcal A$: the anatomy is shown in grayscale
+with the organ outlined, and the anomaly set is coloured by $z$. Every
+coloured voxel is thus a claim at a stated error level, and each cluster is
+reported with its volume, peak $z$ and centroid.
