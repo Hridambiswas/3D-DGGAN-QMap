@@ -168,10 +168,14 @@ def supp_qstarg():
     if not G:
         return
     kinds = list(next(iter(G.values()))[1]["patients"][0]["failures"])
-    # failures no generator localized in any patient carry no information
+    # failures that no test localized in at least 5% of some generator's
+    # patients carry little information
     def localized(kind):
-        return any(p["failures"][kind][m]["det"] for _, res in G.values() for p in res["patients"]
-                   if kind in p["failures"] for m in (mt.QG_METHOD, mt.QG_COMMISSION, "Q-dn"))
+        for _, res in G.values():
+            f = [p["failures"][kind] for p in res["patients"] if kind in p["failures"]]
+            if f and max(np.mean([x[m]["det"] for x in f]) for m in (mt.QG_METHOD, mt.QG_COMMISSION, "Q-dn")) >= 0.05:
+                return True
+        return False
     kinds = [k for k in kinds if localized(k)]
     rows = []
     for kind in kinds:
