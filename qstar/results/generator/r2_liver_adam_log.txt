@@ -1,0 +1,19 @@
+r2_liver_adam: 83 unseen liver patients, 3 fold(s); weights epoch 172
+[fold 0] fit 28 cal 27 test 28  c = {'D-gen': 100.0, 'D-ref': 1007.0, 'Q-dn': 539.0}  [29s]
+  [fold 0] 1/28 s0685  [43s]
+  [fold 0] 11/28 s0788  [185s]
+  [fold 0] 21/28 s0775  [329s]
+[fold 1] fit 27 cal 28 test 28  c = {'D-gen': 233.0, 'D-ref': 1131.0, 'Q-dn': 1461.0}  [422s]
+  [fold 1] 1/28 s0916  [437s]
+  [fold 1] 11/28 s0749  [582s]
+  [fold 1] 21/28 s0785  [721s]
+[fold 2] fit 28 cal 28 test 27  c = {'D-gen': 3.0, 'D-ref': 1283.0, 'Q-dn': 525.0}  [814s]
+  [fold 2] 1/27 s1257  [828s]
+  [fold 2] 11/27 s0401  [967s]
+  [fold 2] 21/27 s0829  [1100s]
+false-cluster rate on 83 lesion-free unseen patients: {'D-gen': 0.04819277108433735, 'D-ref': 0.04819277108433735, 'Q-dn': 0.024096385542168676, 'published': 1.0}; the published rule flags 100% of R
+  omission_r15_d0.5      D-gen det 0.48  D-ref det 0.00  Q-dn det 0.00  dPSNR -0.026 dB
+  commission_r10_d0.5    D-gen det 0.00  D-ref det 0.00  Q-dn det 0.00  dPSNR -0.006 dB
+  commission_r15_d0.8    D-gen det 0.01  D-ref det 0.22  Q-dn det 0.00  dPSNR -0.023 dB
+  flattening_r20         D-gen det 0.00  D-ref det 0.00  Q-dn det 0.00  dPSNR +0.001 dB
+wrote C:\Users\KIIT\Desktop\3D-DGGAN-QMap\qstar\results\generator\r2_liver_adam.json  [1163s]
