@@ -19,15 +19,40 @@ in [`qstar/FINDINGS.md`](qstar/FINDINGS.md).
 
 | folder | contents |
 |---|---|
+| [`system/`](system) | how the whole project fits together: pipeline, data flow, compute, reproduction, and 15 decision records |
 | [`setup/`](setup) | Windows installer for the CUDA environment and a pre-flight check |
-| [`data/`](data) | preprocessing and QC scripts, per-subject metadata, QC montages, the exact training splits |
-| [`model/`](model) | 3D-DGGAN networks (generator, encoder, volume/slab/slice critics) and losses |
-| [`training/`](training) | training loop, launchers, training journal |
+| [`data/`](data) | preprocessing, QC and native-crop scripts, per-subject metadata, QC montages, data cards, exact training splits |
+| [`model/`](model) | 3D-DGGAN networks and losses, with one architecture document per network |
+| [`training/`](training) | training loop, launchers, exact run configurations, training journal |
 | [`evaluation/`](evaluation) | held-out evaluation and training health checks |
-| [`qstar/`](qstar) | Q\* implementation, calibration and generator-null experiments, their results |
+| [`qstar/`](qstar) | Q\* implementation, the multi-subject studies, Q\*-G, and every result file |
 | [`results/`](results) | every finished training run: loss and validation histories, logs, held-out evaluation |
 | [`weights/`](weights) | best checkpoint of each retrained run (G and E) |
-| [`paper/`](paper) | manuscript |
+| [`graphs/`](graphs) | every figure, per organ and per study, with the scripts that draw them |
+| [`topsis/`](topsis) | TOPSIS rankings of the published 3D GANs and of our runs (kept separate) |
+| [`literature/`](literature) | related work, notes, and the base paper's reported metrics |
+| [`paper/`](paper) | the draft, its inconsistencies, and the revised IEEE JBHI manuscript (LaTeX) |
+
+## Q\* in one paragraph
+
+For an assessed volume, Q\* standardises local SSIM (Gaussian window in mm,
+restricted to the organ, maximised over displacements up to τ) against 39
+corrupted copies of the reference, converts it to an empirical p-value by
+its rank among the pooled leave-one-out null maps, forms clusters at
+p < 0.001, and reports those larger than the second-largest leave-one-out
+maximum: if the maps are exchangeable, the chance of reporting any false
+cluster is at most 5% (Proposition 1 of the revision). Q\*-G does the same on
+real generator output, with a null learned from the generator's errors on
+unseen patients and a split-conformal threshold.
+
+| lesion-free volumes with a false cluster (30 subjects × 10 volumes) | liver | spine |
+|---|---|---|
+| rule of the draft (normal-theory p, BH clusters, 6 null maps) | 8.3% | 13.3% |
+| **Q\*** | **3.0%** | **2.7%** |
+
+On real reconstructions of 83 unseen livers, the draft's corruption null
+flags 100% of tissue; Q\*-G reports a false cluster for 4.8% of patients.
+Full results, including brain, are generated into the revised manuscript.
 
 ## Generators: held-out reconstruction G(E(x))
 
