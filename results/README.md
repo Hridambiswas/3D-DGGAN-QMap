@@ -14,6 +14,7 @@ log, the validation history (round r2 only) and the held-out evaluation from
 | `r2/liver_rmsprop/` | round r2 | liver, 783 | axial | RMSprop | 0.207 (262) |
 | `r2/brain_adam/` | round r2 | brain, 105 | axial | Adam | 0.401 (327) |
 | `r2/brain_rmsprop/` | round r2 | brain, 105 | axial | RMSprop | **0.407** (400) |
+| `r2/brain_rmsprop_half/` | round r2, for Q\*-G | brain, 52 of 105 | axial | RMSprop | 0.379 (231) |
 
 Baselines that need no training (all held-out patients):
 
@@ -22,11 +23,14 @@ Baselines that need no training (all held-out patients):
 | liver | 0.128 | 0.106 |
 | spine | 0.273 | 0.227 |
 | brain | 0.327 | 0.320 |
+| brain, 52 training volumes | 0.306 | 0.318 |
 
 The first spine run does not beat the mean volume; spine is being retrained
-with the r2 settings, and a half-data brain generator is being trained for
-Q\*-G. Brain checkpoints are selected on the same 11 held-out brains they
-are scored on, so brain numbers are optimistic.
+with the r2 settings (Adam, 600 of 1019 volumes, 250 epochs). The half-data
+brain generator leaves 53 training brains unseen, so that Q\*-G has 64
+unseen patients; it beats nearest-volume retrieval on all 11 held-out brains.
+Brain checkpoints are selected on the same 11 held-out brains they are
+scored on, so brain numbers are optimistic.
 
 ## Files in each folder
 
