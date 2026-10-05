@@ -1,0 +1,22 @@
+% Q* pipeline (Fig. 1). Five stages left to right; the Q*-G branch replaces
+% stage C for real generator output.
+\begin{tikzpicture}[
+  font=\footnotesize,
+  stage/.style={draw=black!70, rounded corners=2pt, fill=blue!4, align=center,
+                minimum height=17mm, text width=26.5mm, inner sep=3pt},
+  alt/.style={draw=black!50, dashed, rounded corners=2pt, fill=orange!6, align=center,
+              text width=62mm, inner sep=3pt},
+  arr/.style={-{Stealth[length=2mm]}, semithick, black!70},
+  node distance=3.5mm]
+\node[stage] (a) {\textbf{A. Window in mm}\\ Gaussian, $\sigma$ in mm,\\ renormalized inside $\mathcal R$\\ local SSIM $Q(x)$};
+\node[stage, right=of a] (b) {\textbf{B. Tolerance}\\ $Q_\tau=\max_{\lVert d\rVert\le\tau}Q(x;d)$\\ field $d^*(x)$,\\ sub-voxel refined};
+\node[stage, right=of b] (c) {\textbf{C. Monte-Carlo null}\\ $N=39$ draws of $\mathcal C$\\ $z=(S-\mu_0)/s_0$\\ leave-one-out maps};
+\node[stage, right=of c] (d) {\textbf{D. Calibrated set}\\ empirical $p$, clusters at\\ $p<10^{-3}$, extent $c$ by\\ order statistic};
+\node[stage, right=of d] (e) {\textbf{E. Two stages}\\ locate at 6\,mm,\\ extent by BH at 2.5\,mm;\\ colour only $\mathcal A$};
+\foreach \u/\v in {a/b, b/c, c/d, d/e} \draw[arr] (\u) -- (\v);
+\node[alt, below=5mm of $(c)!0.5!(d)$] (g) {\textbf{\QG{} (real generator output):} null fitted on the
+generator's errors on unseen patients, binned by local context; extent
+threshold calibrated on a second set of unseen patients (split conformal)};
+\draw[arr, dashed] (g.north) ++(-14mm,0) -- ++(0,4.3mm);
+\draw[arr, dashed] (g.north) ++(14mm,0) -- ++(0,4.3mm);
+\end{tikzpicture}
