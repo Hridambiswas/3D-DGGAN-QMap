@@ -455,8 +455,15 @@ def more_numbers(N, S, G):
         N["StructCombChk"] = f"{pct(rate('combined_4mm', 'checker_r10_a0.05'))}\\%"
         N["StructDiffMax"] = f"{pct(max(s['per_config']['difference_4mm'][c]['detection']['rate'] for s in st.values() for c in s['configs']))}\\%"
         N["StructShift"] = f"{max(s['mean_shift'][c]['median'] * HU[o] for o, s in st.items() for c in s['configs']):.1f}\\,HU"
+        # sensitivity the combination gives up against SSIM alone, in percentage points
+        loss = lambda r: max(s["per_config"]["q*_4mm"][c]["detection"]["rate"]
+                             - s["per_config"]["combined_4mm"][c]["detection"]["rate"]
+                             for s in st.values() for c in s["configs"] if f"_r{r}" in c)
+        N["StructCombLossTen"] = pct(loss(10))
+        N["StructCombLossSix"] = pct(loss(6))
     else:
-        for k in ("StructQFlat", "StructQChk", "StructCombFlat", "StructCombChk", "StructDiffMax", "StructShift"):
+        for k in ("StructQFlat", "StructQChk", "StructCombFlat", "StructCombChk", "StructDiffMax", "StructShift",
+                  "StructCombLossTen", "StructCombLossSix"):
             N[k] = q
     mis = {o: S[o]["misalignment"]["r10_d0.2"] for o in ORGANS if S.get(o, {}).get("misalignment")}
     if mis:
