@@ -10,15 +10,17 @@ restricted to the organ, maximizes it over displacements below a physical
 tolerance, and calibrates it against a Monte-Carlo null using leave-one-out
 empirical p-values and permutation cluster-extent inference, which bounds
 the probability of reporting any false cluster at $\alpha$ in finite samples.
-A two-stage detector localizes at a coarse scale and resolves extent at a
-fine one. For real synthesis output we add \QG, a null learned from the
-generator's own errors on unseen patients and calibrated by split conformal
-inference. On 90 organs from TotalSegmentator CT (30 livers, spines and
-brains), the parametric calibration used by earlier voxel-wise maps reported
-a false cluster in \PubFwerRange{} of lesion-free volumes, whereas \Qs{} held
-\CluFwerRange{} at a nominal 5\%. \Qs{} detected \TsDetAll{} of synthetic
-lesions with mean Dice \TsDiceAll{}, recovered lesions under a 2\,mm elastic
-warp that defeats alignment-dependent maps, and recovered the applied
+The same calibration combines it with a local intensity difference, which
+sees the failures SSIM misses and misses those it sees. For real synthesis
+output we add \QG, a null learned from the generator's own errors on unseen
+patients and calibrated by split conformal inference. On 90 organs from
+TotalSegmentator CT (30 livers, spines and brains), the parametric
+calibration used by earlier voxel-wise maps reported a false cluster in
+\PubFwerRange{} of lesion-free volumes, whereas \Qs{} held \CluFwerRange{}
+at a nominal 5\%. The combination detected \CombDetAll{} of synthetic
+intensity lesions and \StructCombFlat{} of regions of lost texture, which the
+intensity difference alone missed; \Qs{} recovered lesions under a 2\,mm
+elastic warp that defeats alignment-dependent maps, and the applied
 displacement field (median error \DispAngle{}$^\circ$). On a 3D-DGGAN
 reimplementation trained on TotalSegmentator, a corruption-model null
 flagged \PubFlagged{} of tissue on lesion-free reconstructions, while \QG{}
