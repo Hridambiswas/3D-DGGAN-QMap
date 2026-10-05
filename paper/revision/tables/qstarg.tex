@@ -1,0 +1,12 @@
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & & \multicolumn{2}{c}{false cluster (\%)} & published & \multicolumn{3}{c}{omission found (\%)} & \multicolumn{2}{c}{commission (\%)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){6-8}\cmidrule(l){9-10}
+generator & $n$ & omission & commission & null (\% R) & 10/0.5 & 15/0.3 & 15/0.5 & 15/0.5 & 15/0.8 \\
+\midrule
+Liver, Adam (783 vol.) & 83 & 4.8 [1, 12] & 4.8 [1, 12] & 100 & 25 & 22 & 48 & 14 & 22 \\
+Liver, first run (140 vol.) & 226 & 4.0 [2, 7] & 3.1 [1, 6] & 100 & 0 & 0 & 15 & 4 & 5 \\
+Brain, RMSprop (52 vol.) & 64 & 4.7 [1, 13] & 6.2 [2, 15] & 99 & 28 & 34 & 55 & 27 & 34 \\
+\bottomrule
+\end{tabular}
