@@ -13,8 +13,9 @@ displacements below a physical tolerance (B); standardized against a
 Monte-Carlo null whose leave-one-out maps also give empirical p-values and
 the null distribution of the largest cluster (C); thresholded at a fixed
 cluster-forming level and an order-statistic cluster-extent threshold (D);
-and resolved at two scales, with colour applied to the selected set alone
-(E). For real generator output, (C) is replaced by a null fitted on the
+and combined with a local intensity difference by a maximum calibrated in
+the same way, with colour applied to the selected set alone (E). For real
+generator output, (C) is replaced by a null fitted on the
 generator's errors on unseen patients and calibrated by split conformal
 inference (\QG).}
 \label{fig:pipeline}
@@ -159,23 +160,24 @@ The bound $Q^+$ is such a transform: $n_\mathrm{eff}$ depends only on the
 mask and $\sigma$, never on the volume, so the shift in atanh space is the
 same for every null draw and for the assessed volume.
 
-\subsection{Two-Stage Detection}\label{sec:twostage}
-A wide window detects fainter anomalies but blurs their extent; a narrow one
-resolves extent but misses faint ones. A per-voxel maximum over scales
-degenerates to the coarsest scale, because averaging more voxels increases
-$z$ almost everywhere. \Qs{} therefore separates the two questions. Stage one
-applies \eqref{eq:extent} at $\sigma_c=6$\,mm to decide \emph{where}
-anomalies are, with the guarantee of Proposition~\ref{prop:fwer}. Stage two
-decides \emph{how far} each extends: with $\Omega$ the stage-one clusters
-dilated by two voxels,
-\begin{equation}
-\mathcal A_{2s}=\{x\in\Omega:\ p_{\sigma_f}(x)\le t_\mathrm{BH}(\Omega)\},
-\label{eq:twostage}
-\end{equation}
-where $t_\mathrm{BH}(\Omega)$ is the BH cut-off at level $q=0.05$ over the
-voxels of $\Omega$ and $\sigma_f=2.5$\,mm. Since $\mathcal A_{2s}\subseteq\Omega$,
-stage two refines the extent of detections and never adds a cluster away
-from them.
+\subsection{Combining Statistics}\label{sec:combine}
+Local SSIM compares structure. Its luminance term is relative and nearly
+flat for small intensity offsets, so a homogeneous lesion changes $Q$ mainly
+through the structure term at its boundary. The local intensity difference
+$S_\Delta(x)=|\mu_g(x)-\mu_r(x)|$, in the same window, sees offsets but is
+blind to failures that keep the local mean, such as lost texture or the
+checkerboard artefact of strided transposed convolutions. Nothing in
+\eqref{eq:z}--\eqref{eq:extent} is specific to SSIM, and several statistics
+$S_1,\dots,S_J$ are combined by the per-voxel maximum of their standardized
+maps, $z_\vee(x)=\max_j z_j(x)$, calibrated as one statistic: \eqref{eq:p}
+ranks $z_\vee$ among the pooled maxima of the leave-one-out maps,
+$z_\vee^{(-k)}=\max_j z_j^{(-k)}$, and \eqref{eq:extent} takes the order
+statistic of their largest clusters. Each $z_\vee^{(-k)}$ is the same
+function of draw $k$ as $z_\vee$ is of the assessed volume, so
+Proposition~\ref{prop:fwer} holds for the combination with no multiplicity
+correction; combining costs power only through the heavier tail of the
+pooled maxima. We combine $Q$ and $S_\Delta$ at $\sigma=4$\,mm. The same
+construction over window widths gives a calibrated scale-space maximum.
 
 \subsection{\QG: A Null for Real Generator Output}\label{sec:qg}
 A corruption model is a stand-in for imperfect synthesis; a trained
