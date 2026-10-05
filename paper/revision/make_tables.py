@@ -438,6 +438,14 @@ def more_numbers(N, S, G):
     for key, name in (("difference_4mm", "DiffFwerRange"), ("combined_4mm", "CombFwerRange"),
                       ("q*_4mm", "QFourFwerRange")):
         N[name] = rng([c["fwer"][key]["rate"] for c in comb.values()], lambda v: f"{pct(v, 1)}\\%") if full else q
+    if full:
+        # largest Wilcoxon p of the combination against SSIM alone, as a power of ten
+        pmax = max(c["wilcoxon_combined"]["q*_4mm"][m]["p"] for c in comb.values() for m in ("dice", "det"))
+        N["CombVsQP"] = f"$p<10^{{{int(np.floor(np.log10(pmax))) + 1}}}$"
+        sp_ = comb["spine"]["wilcoxon_combined"]["difference_4mm"]["dice"]
+        N["CombDiceCostSpine"] = f"${sp_['median_diff']:+.2f}$"
+    else:
+        N["CombVsQP"] = N["CombDiceCostSpine"] = q
     st = {o: S[o]["structure"] for o in ORGANS if S.get(o, {}).get("structure")}
     if len(st) == len(ORGANS):
         rate = lambda key, cfg: np.mean([s["per_config"][key][cfg]["detection"]["rate"] for s in st.values()])
