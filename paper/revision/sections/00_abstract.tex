@@ -1,33 +1,31 @@
 \begin{abstract}
-Scalar fidelity metrics such as MMD, FID, LPIPS and PSNR rank generative
-models of 3D medical images but cannot say where a synthetic volume fails.
-Voxel-wise similarity maps can, but they carry no error control, presume a
-voxel correspondence that generated volumes do not have, and mix tissue
-across organ boundaries. We present \Qs, a quality-mapping framework that
-reports an explicit anomaly set with a stated error level. \Qs{} computes a
-local structural similarity in a Gaussian window defined in millimetres and
-restricted to the organ, maximizes it over displacements below a physical
-tolerance, and calibrates it against a Monte-Carlo null using leave-one-out
-empirical p-values and permutation cluster-extent inference, which bounds
-the probability of reporting any false cluster at $\alpha$ in finite samples.
-The same calibration combines it with a local intensity difference, which
-sees the failures SSIM misses and misses those it sees. For real synthesis
-output we add \QG, a null learned from the generator's own errors on unseen
-patients and calibrated by split conformal inference. On 90 organs from
-TotalSegmentator CT (30 livers, spines and brains), the parametric
-calibration used by earlier voxel-wise maps reported a false cluster in
-\PubFwerRange{} of lesion-free volumes, whereas \Qs{} held \CluFwerRange{}
-at a nominal 5\%. The combination detected \CombDetAll{} of synthetic
-intensity lesions and \StructCombFlat{} of regions of lost texture, which the
-intensity difference alone missed; \Qs{} recovered lesions under a 2\,mm
-elastic warp that defeats alignment-dependent maps, and the applied
-displacement field (median error \DispAngle{}$^\circ$). On a 3D-DGGAN
-reimplementation trained on TotalSegmentator, a corruption-model null
-flagged \PubFlagged{} of tissue on lesion-free reconstructions, while \QG{}
-kept a patient-level false-cluster rate of \QgFwer{} and quantified the
-smallest failure each generator allows to be localized.
+\emph{Objective:} Scalar fidelity scores rank generative models of
+three-dimensional medical images but cannot show where a synthetic volume
+fails, and voxel-wise similarity maps, which could, carry no error control.
+\emph{Methods:} We present \Qs, a quality map that reports an explicit set of
+anomalous voxels at a guaranteed error rate. Local similarity is computed in a
+window defined in millimetres and restricted to the organ, maximized over
+small physical displacements, and calibrated against simulated anomaly-free
+volumes by leave-one-out permutation inference, which bounds the probability
+of reporting any false cluster in finite samples. The same calibration
+combines structural similarity with a local intensity difference, and \QG{}
+learns the reference distribution from a trained generator's errors on
+patients it never saw.
+\emph{Results:} On 90 organs from computed tomography (30 livers, spines and
+brains), the calibration used by earlier voxel-wise maps reported a false
+cluster in \PubFwerRange{} of anomaly-free volumes at a nominal 5\%, whereas
+\Qs{} reported one in \CluFwerRange. The combined map detected \CombDetAll{}
+of synthetic lesions and \StructCombFlat{} of regions of lost texture, which
+an intensity difference alone missed, and tolerated elastic misalignment. On
+reconstructions by a retrained generative adversarial network, a simulated
+reference flagged \PubFlagged{} of tissue, while \QG{} kept a patient-level
+false-cluster rate of \QgFwer{} and localized erased lesions of 15\,mm.
+\emph{Conclusion:} Calibration turns voxel-wise similarity into failure maps
+with a stated error rate.
+\emph{Significance:} Generative models of medical images can be audited
+region by region before their synthetic data are used.
 \end{abstract}
 
 \begin{IEEEkeywords}
-Generative models, medical image synthesis, image quality assessment, anomaly localization, false discovery rate, permutation inference, conformal inference, structural similarity.
+Generative models, medical image synthesis, image quality assessment, anomaly localization, permutation inference, conformal inference, structural similarity, computed tomography.
 \end{IEEEkeywords}
