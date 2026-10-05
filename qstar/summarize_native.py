@@ -232,7 +232,41 @@ def summarize_combined(recs):
         return {}
     out = summarize_detection(recs)
     out["fwer"] = {k: subject_cluster_rate([r["fwer"][k] for r in recs]) for k in recs[0]["fwer"]}
+    out["wilcoxon_combined"] = paired(recs, "combined_4mm", ("q*_4mm", "difference_4mm"))
     return out
+
+
+def paired(recs, a, others):
+    """Wilcoxon signed-rank tests of detector a against others on per-subject
+    mean Dice and mean detection over configurations."""
+    cfgs = list(recs[0]["results"])
+    subj = lambda d, m: np.array([np.mean([float(r["results"][c][d][m]) for c in cfgs]) for r in recs])
+    out = {}
+    for b in others:
+        out[b] = {}
+        for m in ("dice", "det"):
+            x, y = subj(a, m), subj(b, m)
+            out[b][m] = {"median_diff": float(np.median(x - y)),
+                         "p": float(stats.wilcoxon(x, y).pvalue) if not np.allclose(x, y) else 1.0}
+    return out
+
+
+def summarize_structure(recs):
+    if not recs:
+        return {}
+    out = summarize_detection(recs)
+    out["wilcoxon_combined"] = paired(recs, "combined_4mm", ("q*_4mm", "difference_4mm"))
+    return out
+
+
+def runtime(rep):
+    """Seconds for one complete analysis at tau 0 (N null draws, the leave-one-
+    out null and thresholds, and the assessed volumes of one null set), from
+    the replication, whose subjects ran nothing else; median over subjects."""
+    if not rep:
+        return {}
+    per_set = [r["seconds"] / len(r["sets"]) for r in rep]
+    return {"seconds_per_null_set": iqr(per_set), "tests_per_set": len(rep[0]["sets"][0]["fwer"]["cluster"])}
 
 
 def summarize_misalignment(recs):
@@ -275,7 +309,8 @@ def main():
                           "replication": summarize_replication(read("calibration", organ),
                                                                read("replication", organ)),
                           "detection": summarize_detection(read("detection", organ)),
-                          "structure": summarize_detection(read("structure", organ)),
+                          "structure": summarize_structure(read("structure", organ)),
+                          "runtime": runtime(read("replication", organ)),
                           "combined": summarize_combined(read("combined", organ)),
                           "misalignment": summarize_misalignment(read("misalignment", organ))}
     path = os.path.join(RES, "summary.json")
