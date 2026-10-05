@@ -1,0 +1,384 @@
+[2026-10-05 15:33:33] start geometry liver
+[geometry liver] s0011 1957 mL surface 0.081
+[geometry liver] s1332 826 mL surface 0.093
+[geometry liver] s0257 1095 mL surface 0.085
+[geometry liver] s0057 1660 mL surface 0.071
+[geometry liver] s0168 1490 mL surface 0.072
+[geometry liver] s0950 1186 mL surface 0.092
+[geometry liver] s0369 1338 mL surface 0.080
+[geometry liver] s1369 1721 mL surface 0.081
+[geometry liver] s0428 4164 mL surface 0.062
+[geometry liver] s0480 1377 mL surface 0.080
+[geometry liver] s1426 1603 mL surface 0.077
+[geometry liver] s0117 1159 mL surface 0.087
+[geometry liver] s0339 1369 mL surface 0.077
+[geometry liver] s1404 1204 mL surface 0.104
+[geometry liver] s0549 2317 mL surface 0.064
+[geometry liver] s1238 2841 mL surface 0.058
+[geometry liver] s0607 2526 mL surface 0.065
+[geometry liver] s1171 1411 mL surface 0.076
+[geometry liver] s0141 1662 mL surface 0.070
+[geometry liver] s0010 1616 mL surface 0.076
+[geometry liver] s0623 1433 mL surface 0.076
+[geometry liver] s0590 1742 mL surface 0.062
+[geometry liver] s1100 1589 mL surface 0.079
+[geometry liver] s0174 1085 mL surface 0.088
+[geometry liver] s0543 2682 mL surface 0.063
+[geometry liver] s1347 1395 mL surface 0.072
+[geometry liver] s0042 2243 mL surface 0.066
+[geometry liver] s0585 1518 mL surface 0.073
+[geometry liver] s0587 1389 mL surface 0.079
+[geometry liver] s1412 1732 mL surface 0.072
+[2026-10-05 15:34:38] end geometry liver: exit 0 after 1.1 min
+[2026-10-05 15:34:38] start geometry spine
+[geometry spine] s0011 716 mL surface 0.305
+[geometry spine] s1332 544 mL surface 0.341
+[geometry spine] s0257 409 mL surface 0.290
+[geometry spine] s0083 180 mL surface 0.319
+[geometry spine] s1169 153 mL surface 0.433
+[geometry spine] s1277 265 mL surface 0.366
+[geometry spine] s0057 448 mL surface 0.322
+[geometry spine] s0168 377 mL surface 0.324
+[geometry spine] s0950 690 mL surface 0.318
+[geometry spine] s0369 736 mL surface 0.326
+[geometry spine] s0398 468 mL surface 0.326
+[geometry spine] s1134 177 mL surface 0.325
+[geometry spine] s0914 304 mL surface 0.396
+[geometry spine] s0908 417 mL surface 0.341
+[geometry spine] s0138 431 mL surface 0.338
+[geometry spine] s0653 185 mL surface 0.375
+[geometry spine] s1369 710 mL surface 0.355
+[geometry spine] s0698 437 mL surface 0.315
+[geometry spine] s0428 412 mL surface 0.325
+[geometry spine] s1330 673 mL surface 0.312
+[geometry spine] s0466 158 mL surface 0.420
+[geometry spine] s0480 619 mL surface 0.300
+[geometry spine] s0598 619 mL surface 0.303
+[geometry spine] s0865 180 mL surface 0.431
+[geometry spine] s0080 576 mL surface 0.322
+[geometry spine] s0376 363 mL surface 0.311
+[geometry spine] s1110 576 mL surface 0.338
+[geometry spine] s0339 421 mL surface 0.325
+[geometry spine] s1404 609 mL surface 0.344
+[geometry spine] s0549 1006 mL surface 0.296
+[2026-10-05 15:35:27] end geometry spine: exit 0 after 0.8 min
+[2026-10-05 15:35:27] start geometry brain
+[geometry brain] s1206 1509 mL surface 0.060
+[geometry brain] s1194 1291 mL surface 0.062
+[geometry brain] s1369 1306 mL surface 0.062
+[geometry brain] s1171 1433 mL surface 0.063
+[geometry brain] s0588 1366 mL surface 0.061
+[geometry brain] s0713 895 mL surface 0.076
+[geometry brain] s0727 1117 mL surface 0.080
+[geometry brain] s0622 1317 mL surface 0.063
+[geometry brain] s1154 1241 mL surface 0.064
+[geometry brain] s0933 1291 mL surface 0.062
+[geometry brain] s1184 1376 mL surface 0.062
+[geometry brain] s1113 1380 mL surface 0.061
+[geometry brain] s1300 1547 mL surface 0.059
+[geometry brain] s0820 1376 mL surface 0.063
+[geometry brain] s0754 1245 mL surface 0.064
+[geometry brain] s0152 1310 mL surface 0.062
+[geometry brain] s1150 1263 mL surface 0.062
+[geometry brain] s0340 1518 mL surface 0.059
+[geometry brain] s1056 1383 mL surface 0.061
+[geometry brain] s1231 1004 mL surface 0.074
+[geometry brain] s1419 1046 mL surface 0.066
+[geometry brain] s1416 1269 mL surface 0.060
+[geometry brain] s0352 928 mL surface 0.081
+[geometry brain] s0474 1074 mL surface 0.074
+[geometry brain] s0986 996 mL surface 0.097
+[geometry brain] s0974 1400 mL surface 0.059
+[geometry brain] s1397 1453 mL surface 0.075
+[geometry brain] s0514 1359 mL surface 0.060
+[geometry brain] s0949 1293 mL surface 0.063
+[geometry brain] s1417 1148 mL surface 0.064
+[2026-10-05 15:36:06] end geometry brain: exit 0 after 0.7 min
+[2026-10-05 15:36:06] start calibration liver
+[calibration liver] s0011 tau0: false-cluster rate published 0.40 cluster 0.00 (c 300)  tau3_warp2: false-cluster rate published 0.10 cluster 0.00 (c 486)  [137s]
+[calibration liver] s1332 tau0: false-cluster rate published 0.10 cluster 0.00 (c 218)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 293)  [54s]
+[calibration liver] s0257 tau0: false-cluster rate published 0.00 cluster 0.00 (c 228)  tau3_warp2: false-cluster rate published 0.00 cluster 0.10 (c 529)  [81s]
+[calibration liver] s0057 tau0: false-cluster rate published 0.00 cluster 0.10 (c 235)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 581)  [116s]
+[calibration liver] s0168 tau0: false-cluster rate published 0.20 cluster 0.00 (c 323)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 299)  [88s]
+[calibration liver] s0950 tau0: false-cluster rate published 0.00 cluster 0.00 (c 254)  tau3_warp2: false-cluster rate published 0.10 cluster 0.10 (c 368)  [73s]
+[calibration liver] s0369 tau0: false-cluster rate published 0.00 cluster 0.00 (c 211)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 497)  [89s]
+[calibration liver] s1369 tau0: false-cluster rate published 0.10 cluster 0.00 (c 292)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 773)  [110s]
+[calibration liver] s0428 tau0: false-cluster rate published 0.00 cluster 0.10 (c 299)  tau3_warp2: false-cluster rate published 0.10 cluster 0.10 (c 626)  [592s]
+[calibration liver] s0480 tau0: false-cluster rate published 0.00 cluster 0.00 (c 245)  tau3_warp2: false-cluster rate published 0.10 cluster 0.40 (c 284)  [99s]
+[calibration liver] s1426 tau0: false-cluster rate published 0.00 cluster 0.10 (c 235)  tau3_warp2: false-cluster rate published 0.10 cluster 0.10 (c 339)  [112s]
+[calibration liver] s0117 tau0: false-cluster rate published 0.00 cluster 0.00 (c 289)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 211)  [97s]
+[calibration liver] s0339 tau0: false-cluster rate published 0.10 cluster 0.10 (c 271)  tau3_warp2: false-cluster rate published 0.10 cluster 0.10 (c 593)  [92s]
+[calibration liver] s1404 tau0: false-cluster rate published 0.00 cluster 0.00 (c 235)  tau3_warp2: false-cluster rate published 0.10 cluster 0.00 (c 614)  [101s]
+[calibration liver] s0549 tau0: false-cluster rate published 0.00 cluster 0.00 (c 306)  tau3_warp2: false-cluster rate published 0.00 cluster 0.10 (c 510)  [1066s]
+[calibration liver] s1238 tau0: false-cluster rate published 0.00 cluster 0.00 (c 352)  [26s]
+[calibration liver] s0607 tau0: false-cluster rate published 0.10 cluster 0.00 (c 402)  [30s]
+[calibration liver] s1171 tau0: false-cluster rate published 0.30 cluster 0.10 (c 232)  [15s]
+[calibration liver] s0141 tau0: false-cluster rate published 0.10 cluster 0.10 (c 279)  [17s]
+[calibration liver] s0010 tau0: false-cluster rate published 0.10 cluster 0.00 (c 264)  [18s]
+[calibration liver] s0623 tau0: false-cluster rate published 0.00 cluster 0.00 (c 313)  [13s]
+[calibration liver] s0590 tau0: false-cluster rate published 0.10 cluster 0.00 (c 232)  [13s]
+[calibration liver] s1100 tau0: false-cluster rate published 0.20 cluster 0.20 (c 242)  [18s]
+[calibration liver] s0174 tau0: false-cluster rate published 0.20 cluster 0.00 (c 295)  [14s]
+[calibration liver] s0543 tau0: false-cluster rate published 0.10 cluster 0.00 (c 236)  [29s]
+[calibration liver] s1347 tau0: false-cluster rate published 0.00 cluster 0.10 (c 192)  [15s]
+[calibration liver] s0042 tau0: false-cluster rate published 0.00 cluster 0.00 (c 272)  [22s]
+[calibration liver] s0585 tau0: false-cluster rate published 0.10 cluster 0.00 (c 247)  [17s]
+[calibration liver] s0587 tau0: false-cluster rate published 0.00 cluster 0.00 (c 325)  [14s]
+[calibration liver] s1412 tau0: false-cluster rate published 0.30 cluster 0.00 (c 301)  [20s]
+[2026-10-05 16:29:19] end calibration liver: exit 0 after 53.2 min
+[2026-10-05 16:29:19] start calibration spine
+[calibration spine] s0011 tau0: false-cluster rate published 0.10 cluster 0.00 (c 199)  tau3_warp2: false-cluster rate published 0.10 cluster 0.00 (c 166)  [90s]
+[calibration spine] s1332 tau0: false-cluster rate published 0.00 cluster 0.00 (c 141)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 178)  [81s]
+[calibration spine] s0257 tau0: false-cluster rate published 0.00 cluster 0.00 (c 113)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 168)  [52s]
+[calibration spine] s0083 tau0: false-cluster rate published 0.00 cluster 0.00 (c 139)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 138)  [21s]
+[calibration spine] s1169 tau0: false-cluster rate published 0.00 cluster 0.00 (c 87)  tau3_warp2: false-cluster rate published 0.00 cluster 0.20 (c 123)  [33s]
+[calibration spine] s1277 tau0: false-cluster rate published 0.20 cluster 0.00 (c 181)  tau3_warp2: false-cluster rate published 0.10 cluster 0.00 (c 136)  [46s]
+[calibration spine] s0057 tau0: false-cluster rate published 0.00 cluster 0.00 (c 210)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 148)  [58s]
+[calibration spine] s0168 tau0: false-cluster rate published 0.30 cluster 0.10 (c 127)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 134)  [50s]
+[calibration spine] s0950 tau0: false-cluster rate published 0.10 cluster 0.00 (c 184)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 180)  [89s]
+[calibration spine] s0369 tau0: false-cluster rate published 0.10 cluster 0.00 (c 167)  tau3_warp2: false-cluster rate published 0.10 cluster 0.00 (c 149)  [102s]
+[calibration spine] s0398 tau0: false-cluster rate published 0.30 cluster 0.10 (c 132)  tau3_warp2: false-cluster rate published 0.00 cluster 0.10 (c 149)  [52s]
+[calibration spine] s1134 tau0: false-cluster rate published 0.10 cluster 0.00 (c 106)  tau3_warp2: false-cluster rate published 0.00 cluster 0.10 (c 86)  [22s]
+[calibration spine] s0914 tau0: false-cluster rate published 0.00 cluster 0.00 (c 138)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 105)  [58s]
+[calibration spine] s0908 tau0: false-cluster rate published 0.20 cluster 0.00 (c 192)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 142)  [61s]
+[calibration spine] s0138 tau0: false-cluster rate published 0.00 cluster 0.00 (c 142)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 140)  [67s]
+[calibration spine] s0653 tau0: false-cluster rate published 0.10 cluster 0.00 (c 100)  [6s]
+[calibration spine] s1369 tau0: false-cluster rate published 0.00 cluster 0.00 (c 166)  [19s]
+[calibration spine] s0698 tau0: false-cluster rate published 0.00 cluster 0.00 (c 138)  [11s]
+[calibration spine] s0428 tau0: false-cluster rate published 0.10 cluster 0.10 (c 150)  [10s]
+[calibration spine] s1330 tau0: false-cluster rate published 0.50 cluster 0.00 (c 136)  [14s]
+[calibration spine] s0466 tau0: false-cluster rate published 0.00 cluster 0.10 (c 88)  [8s]
+[calibration spine] s0480 tau0: false-cluster rate published 0.50 cluster 0.00 (c 196)  [12s]
+[calibration spine] s0598 tau0: false-cluster rate published 0.00 cluster 0.00 (c 148)  [15s]
+[calibration spine] s0865 tau0: false-cluster rate published 0.20 cluster 0.00 (c 123)  [7s]
+[calibration spine] s0080 tau0: false-cluster rate published 0.20 cluster 0.00 (c 143)  [10s]
+[calibration spine] s0376 tau0: false-cluster rate published 0.30 cluster 0.10 (c 100)  [7s]
+[calibration spine] s1110 tau0: false-cluster rate published 0.30 cluster 0.20 (c 143)  [14s]
+[calibration spine] s0339 tau0: false-cluster rate published 0.10 cluster 0.10 (c 122)  [10s]
+[calibration spine] s1404 tau0: false-cluster rate published 0.10 cluster 0.00 (c 132)  [15s]
+[calibration spine] s0549 tau0: false-cluster rate published 0.20 cluster 0.00 (c 166)  [20s]
+[2026-10-05 16:47:03] end calibration spine: exit 0 after 17.7 min
+[2026-10-05 16:47:03] start calibration brain
+[calibration brain] s1206 tau0: false-cluster rate published 0.20 cluster 0.10 (c 262)  tau3_warp2: false-cluster rate published 0.10 cluster 0.00 (c 398)  [66s]
+[calibration brain] s1194 tau0: false-cluster rate published 0.00 cluster 0.10 (c 196)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 245)  [56s]
+[calibration brain] s1369 tau0: false-cluster rate published 0.50 cluster 0.30 (c 213)  tau3_warp2: false-cluster rate published 0.00 cluster 0.10 (c 384)  [56s]
+[calibration brain] s1171 tau0: false-cluster rate published 0.00 cluster 0.00 (c 313)  tau3_warp2: false-cluster rate published 0.00 cluster 0.10 (c 404)  [66s]
+[calibration brain] s0588 tau0: false-cluster rate published 0.10 cluster 0.30 (c 221)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 520)  [78s]
+[calibration brain] s0713 tau0: false-cluster rate published 0.00 cluster 0.00 (c 196)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 226)  [120s]
+[calibration brain] s0727 tau0: false-cluster rate published 0.00 cluster 0.20 (c 259)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 618)  [47s]
+[calibration brain] s0622 tau0: false-cluster rate published 0.00 cluster 0.00 (c 370)  tau3_warp2: false-cluster rate published 0.10 cluster 0.20 (c 214)  [59s]
+[calibration brain] s1154 tau0: false-cluster rate published 0.20 cluster 0.30 (c 206)  tau3_warp2: false-cluster rate published 0.00 cluster 0.10 (c 565)  [52s]
+[calibration brain] s0933 tau0: false-cluster rate published 0.40 cluster 0.10 (c 230)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 363)  [56s]
+[calibration brain] s1184 tau0: false-cluster rate published 0.00 cluster 0.00 (c 196)  tau3_warp2: false-cluster rate published 0.00 cluster 0.10 (c 529)  [55s]
+[calibration brain] s1113 tau0: false-cluster rate published 0.10 cluster 0.00 (c 238)  tau3_warp2: false-cluster rate published 0.00 cluster 0.00 (c 515)  [66s]
+[calibration brain] s1300 tau0: false-cluster rate published 0.00 cluster 0.00 (c 281)  tau3_warp2: false-cluster rate published 0.30 cluster 0.00 (c 315)  [63s]
+[calibration brain] s0820 tau0: false-cluster rate published 0.10 cluster 0.10 (c 202)  tau3_warp2: false-cluster rate published 0.00 cluster 0.10 (c 701)  [58s]
+[calibration brain] s0754 tau0: false-cluster rate published 0.00 cluster 0.00 (c 239)  tau3_warp2: false-cluster rate published 0.40 cluster 0.10 (c 321)  [56s]
+[calibration brain] s0152 tau0: false-cluster rate published 0.30 cluster 0.00 (c 206)  [11s]
+[calibration brain] s1150 tau0: false-cluster rate published 0.00 cluster 0.00 (c 226)  [10s]
+[calibration brain] s0340 tau0: false-cluster rate published 0.10 cluster 0.10 (c 240)  [12s]
+[calibration brain] s1056 tau0: false-cluster rate published 0.10 cluster 0.20 (c 239)  [11s]
+[calibration brain] s1231 tau0: false-cluster rate published 0.30 cluster 0.40 (c 181)  [9s]
+[calibration brain] s1419 tau0: false-cluster rate published 0.00 cluster 0.00 (c 292)  [9s]
+[calibration brain] s1416 tau0: false-cluster rate published 0.10 cluster 0.10 (c 237)  [10s]
+[calibration brain] s0352 tau0: false-cluster rate published 0.00 cluster 0.00 (c 355)  [8s]
+[calibration brain] s0474 tau0: false-cluster rate published 0.30 cluster 0.00 (c 299)  [9s]
+[calibration brain] s0986 tau0: false-cluster rate published 0.30 cluster 0.00 (c 335)  [10s]
+[calibration brain] s0974 tau0: false-cluster rate published 0.10 cluster 0.00 (c 327)  [11s]
+[calibration brain] s1397 tau0: false-cluster rate published 0.20 cluster 0.00 (c 239)  [12s]
+[calibration brain] s0514 tau0: false-cluster rate published 0.10 cluster 0.00 (c 213)  [11s]
+[calibration brain] s0949 tau0: false-cluster rate published 0.20 cluster 0.00 (c 361)  [10s]
+[calibration brain] s1417 tau0: false-cluster rate published 0.00 cluster 0.10 (c 254)  [10s]
+[2026-10-05 17:05:34] end calibration brain: exit 0 after 18.5 min
+[2026-10-05 17:05:34] start detection liver
+[detection liver] s0011 two-stage detects 0.56 of configs  [37s]
+[detection liver] s1332 two-stage detects 0.56 of configs  [14s]
+[detection liver] s0257 two-stage detects 0.33 of configs  [21s]
+[detection liver] s0057 two-stage detects 0.56 of configs  [30s]
+[detection liver] s0168 two-stage detects 0.89 of configs  [24s]
+[detection liver] s0950 two-stage detects 0.56 of configs  [19s]
+[detection liver] s0369 two-stage detects 0.56 of configs  [23s]
+[detection liver] s1369 two-stage detects 0.56 of configs  [28s]
+[detection liver] s0428 two-stage detects 0.56 of configs  [3650s]
+[detection liver] s0480 two-stage detects 0.67 of configs  [30s]
+[detection liver] s1426 two-stage detects 0.78 of configs  [29s]
+[detection liver] s0117 two-stage detects 0.89 of configs  [22s]
+[detection liver] s0339 two-stage detects 0.56 of configs  [22s]
+[detection liver] s1404 two-stage detects 0.33 of configs  [23s]
+[detection liver] s0549 two-stage detects 0.67 of configs  [38s]
+[detection liver] s1238 two-stage detects 0.56 of configs  [37s]
+[detection liver] s0607 two-stage detects 0.67 of configs  [42s]
+[detection liver] s1171 two-stage detects 0.44 of configs  [21s]
+[detection liver] s0141 two-stage detects 1.00 of configs  [24s]
+[detection liver] s0010 two-stage detects 0.67 of configs  [26s]
+[detection liver] s0623 two-stage detects 0.67 of configs  [20s]
+[detection liver] s0590 two-stage detects 0.89 of configs  [21s]
+[detection liver] s1100 two-stage detects 0.33 of configs  [28s]
+[detection liver] s0174 two-stage detects 0.78 of configs  [18s]
+[detection liver] s0543 two-stage detects 0.67 of configs  [42s]
+[detection liver] s1347 two-stage detects 0.44 of configs  [21s]
+[detection liver] s0042 two-stage detects 0.89 of configs  [31s]
+[detection liver] s0585 two-stage detects 0.67 of configs  [25s]
+[detection liver] s0587 two-stage detects 0.33 of configs  [18s]
+[detection liver] s1412 two-stage detects 0.33 of configs  [27s]
+[2026-10-05 18:19:12] end detection liver: exit 0 after 73.6 min
+[2026-10-05 18:19:12] start detection spine
+[detection spine] s0011 two-stage detects 0.89 of configs  [21s]
+[detection spine] s1332 two-stage detects 0.89 of configs  [18s]
+[detection spine] s0257 two-stage detects 0.89 of configs  [12s]
+[detection spine] s0083 two-stage detects 0.89 of configs  [5s]
+[detection spine] s1169 two-stage detects 0.56 of configs  [8s]
+[detection spine] s1277 two-stage detects 0.89 of configs  [10s]
+[detection spine] s0057 two-stage detects 0.78 of configs  [13s]
+[detection spine] s0168 two-stage detects 1.00 of configs  [11s]
+[detection spine] s0950 two-stage detects 0.89 of configs  [20s]
+[detection spine] s0369 two-stage detects 0.89 of configs  [23s]
+[detection spine] s0398 two-stage detects 0.67 of configs  [12s]
+[detection spine] s1134 two-stage detects 0.67 of configs  [5s]
+[detection spine] s0914 two-stage detects 0.89 of configs  [13s]
+[detection spine] s0908 two-stage detects 0.78 of configs  [14s]
+[detection spine] s0138 two-stage detects 0.67 of configs  [14s]
+[detection spine] s0653 two-stage detects 1.00 of configs  [7s]
+[detection spine] s1369 two-stage detects 0.78 of configs  [28s]
+[detection spine] s0698 two-stage detects 0.89 of configs  [16s]
+[detection spine] s0428 two-stage detects 0.89 of configs  [13s]
+[detection spine] s1330 two-stage detects 0.89 of configs  [20s]
+[detection spine] s0466 two-stage detects 0.89 of configs  [9s]
+[detection spine] s0480 two-stage detects 0.89 of configs  [16s]
+[detection spine] s0598 two-stage detects 0.89 of configs  [22s]
+[detection spine] s0865 two-stage detects 0.89 of configs  [9s]
+[detection spine] s0080 two-stage detects 0.56 of configs  [14s]
+[detection spine] s0376 two-stage detects 0.78 of configs  [8s]
+[detection spine] s1110 two-stage detects 0.89 of configs  [20s]
+[detection spine] s0339 two-stage detects 0.78 of configs  [14s]
+[detection spine] s1404 two-stage detects 0.89 of configs  [24s]
+[detection spine] s0549 two-stage detects 1.00 of configs  [28s]
+[2026-10-05 18:26:50] end detection spine: exit 0 after 7.6 min
+[2026-10-05 18:26:50] start detection brain
+[detection brain] s1206 two-stage detects 0.33 of configs  [16s]
+[detection brain] s1194 two-stage detects 0.78 of configs  [14s]
+[detection brain] s1369 two-stage detects 0.33 of configs  [14s]
+[detection brain] s1171 two-stage detects 0.56 of configs  [15s]
+[detection brain] s0588 two-stage detects 0.44 of configs  [14s]
+[detection brain] s0713 two-stage detects 0.78 of configs  [10s]
+[detection brain] s0727 two-stage detects 0.56 of configs  [12s]
+[detection brain] s0622 two-stage detects 0.89 of configs  [14s]
+[detection brain] s1154 two-stage detects 0.22 of configs  [13s]
+[detection brain] s0933 two-stage detects 0.89 of configs  [14s]
+[detection brain] s1184 two-stage detects 0.44 of configs  [14s]
+[detection brain] s1113 two-stage detects 0.44 of configs  [15s]
+[detection brain] s1300 two-stage detects 0.89 of configs  [17s]
+[detection brain] s0820 two-stage detects 0.33 of configs  [14s]
+[detection brain] s0754 two-stage detects 0.89 of configs  [15s]
+[detection brain] s0152 two-stage detects 0.89 of configs  [14s]
+[detection brain] s1150 two-stage detects 0.89 of configs  [14s]
+[detection brain] s0340 two-stage detects 0.89 of configs  [16s]
+[detection brain] s1056 two-stage detects 0.67 of configs  [15s]
+[detection brain] s1231 two-stage detects 0.56 of configs  [12s]
+[detection brain] s1419 two-stage detects 0.89 of configs  [12s]
+[detection brain] s1416 two-stage detects 0.56 of configs  [14s]
+[detection brain] s0352 two-stage detects 0.67 of configs  [9s]
+[detection brain] s0474 two-stage detects 0.67 of configs  [11s]
+[detection brain] s0986 two-stage detects 0.89 of configs  [13s]
+[detection brain] s0974 two-stage detects 0.11 of configs  [14s]
+[detection brain] s1397 two-stage detects 0.67 of configs  [16s]
+[detection brain] s0514 two-stage detects 0.89 of configs  [15s]
+[detection brain] s0949 two-stage detects 0.44 of configs  [13s]
+[detection brain] s1417 two-stage detects 0.89 of configs  [13s]
+[2026-10-05 18:33:45] end detection brain: exit 0 after 6.9 min
+[2026-10-05 18:33:45] start misalignment liver
+[misalignment liver] s0011 |A| warp-free 302048 matched 2134 tau 4393 (Dice 0.44)  [97s]
+[misalignment liver] s1332 |A| warp-free 217910 matched 0 tau 1201 (Dice 0.56)  [37s]
+[misalignment liver] s0257 |A| warp-free 322615 matched 0 tau 425 (Dice 0.43)  [58s]
+[misalignment liver] s0057 |A| warp-free 262004 matched 3567 tau 5306 (Dice 0.38)  [82s]
+[misalignment liver] s0168 |A| warp-free 52341 matched 5523 tau 7075 (Dice 0.30)  [61s]
+[misalignment liver] s0950 |A| warp-free 285602 matched 1428 tau 3477 (Dice 0.52)  [50s]
+[misalignment liver] s0369 |A| warp-free 213418 matched 2492 tau 4927 (Dice 0.40)  [64s]
+[misalignment liver] s1369 |A| warp-free 436600 matched 1872 tau 3518 (Dice 0.52)  [76s]
+[misalignment liver] s0428 |A| warp-free 579679 matched 2551 tau 4466 (Dice 0.41)  [178s]
+[misalignment liver] s0480 |A| warp-free 248921 matched 2662 tau 5105 (Dice 0.39)  [75s]
+[misalignment liver] s1426 |A| warp-free 150095 matched 4086 tau 5874 (Dice 0.35)  [76s]
+[misalignment liver] s0117 |A| warp-free 58727 matched 5076 tau 6339 (Dice 0.33)  [59s]
+[misalignment liver] s0339 |A| warp-free 381382 matched 0 tau 1629 (Dice 0.68)  [60s]
+[misalignment liver] s1404 |A| warp-free 224619 matched 1153 tau 2557 (Dice 0.64)  [64s]
+[misalignment liver] s0549 |A| warp-free 369543 matched 3107 tau 4761 (Dice 0.41)  [100s]
+[misalignment liver] s1238 |A| warp-free 62679 matched 5690 tau 7098 (Dice 0.30)  [100s]
+[misalignment liver] s0607 |A| warp-free 346865 matched 2883 tau 4103 (Dice 0.46)  [125s]
+[misalignment liver] s1171 |A| warp-free 321026 matched 0 tau 2530 (Dice 0.48)  [63s]
+[misalignment liver] s0141 |A| warp-free 72706 matched 7103 tau 7797 (Dice 0.27)  [68s]
+[misalignment liver] s0010 |A| warp-free 280152 matched 3417 tau 5362 (Dice 0.37)  [76s]
+[misalignment liver] s0623 |A| warp-free 168001 matched 3955 tau 5650 (Dice 0.36)  [59s]
+[misalignment liver] s0590 |A| warp-free 69893 matched 5750 tau 7214 (Dice 0.29)  [57s]
+[misalignment liver] s1100 |A| warp-free 371129 matched 0 tau 2025 (Dice 0.65)  [86s]
+[misalignment liver] s0174 |A| warp-free 85543 matched 4171 tau 5636 (Dice 0.36)  [53s]
+[misalignment liver] s0543 |A| warp-free 291174 matched 4472 tau 7349 (Dice 0.29)  [121s]
+[misalignment liver] s1347 |A| warp-free 191943 matched 929 tau 2897 (Dice 0.57)  [62s]
+[misalignment liver] s0042 |A| warp-free 446344 matched 2370 tau 3844 (Dice 0.49)  [89s]
+[misalignment liver] s0585 |A| warp-free 65004 matched 4314 tau 6985 (Dice 0.30)  [69s]
+[misalignment liver] s0587 |A| warp-free 317278 matched 0 tau 2840 (Dice 0.53)  [53s]
+[misalignment liver] s1412 |A| warp-free 387964 matched 1300 tau 2131 (Dice 0.64)  [81s]
+[2026-10-05 19:12:09] end misalignment liver: exit 0 after 38.4 min
+[2026-10-05 19:12:09] start misalignment spine
+[misalignment spine] s0011 |A| warp-free 125529 matched 3508 tau 5971 (Dice 0.34)  [64s]
+[misalignment spine] s1332 |A| warp-free 131638 matched 2196 tau 4563 (Dice 0.43)  [57s]
+[misalignment spine] s0257 |A| warp-free 103031 matched 3234 tau 5456 (Dice 0.37)  [36s]
+[misalignment spine] s0083 |A| warp-free 27332 matched 3093 tau 5017 (Dice 0.40)  [13s]
+[misalignment spine] s1169 |A| warp-free 45010 matched 296 tau 1743 (Dice 0.79)  [22s]
+[misalignment spine] s1277 |A| warp-free 57556 matched 2246 tau 3673 (Dice 0.50)  [31s]
+[misalignment spine] s0057 |A| warp-free 79580 matched 3665 tau 6489 (Dice 0.32)  [40s]
+[misalignment spine] s0168 |A| warp-free 52895 matched 4358 tau 6033 (Dice 0.34)  [35s]
+[misalignment spine] s0950 |A| warp-free 141285 matched 3561 tau 5193 (Dice 0.38)  [63s]
+[misalignment spine] s0369 |A| warp-free 146390 matched 3189 tau 5679 (Dice 0.36)  [73s]
+[misalignment spine] s0398 |A| warp-free 126911 matched 1157 tau 3188 (Dice 0.52)  [36s]
+[misalignment spine] s1134 |A| warp-free 47449 matched 1435 tau 4192 (Dice 0.45)  [14s]
+[misalignment spine] s0914 |A| warp-free 65131 matched 3089 tau 4811 (Dice 0.41)  [40s]
+[misalignment spine] s0908 |A| warp-free 90575 matched 2142 tau 4994 (Dice 0.40)  [43s]
+[misalignment spine] s0138 |A| warp-free 99567 matched 2416 tau 4781 (Dice 0.41)  [47s]
+[misalignment spine] s0653 |A| warp-free 33712 matched 3133 tau 4947 (Dice 0.39)  [19s]
+[misalignment spine] s1369 |A| warp-free 145860 matched 3340 tau 4728 (Dice 0.41)  [92s]
+[misalignment spine] s0698 |A| warp-free 62597 matched 2961 tau 5156 (Dice 0.39)  [49s]
+[misalignment spine] s0428 |A| warp-free 71283 matched 3169 tau 5207 (Dice 0.38)  [42s]
+[misalignment spine] s1330 |A| warp-free 131831 matched 3081 tau 4754 (Dice 0.41)  [62s]
+[misalignment spine] s0466 |A| warp-free 45889 matched 1346 tau 2643 (Dice 0.58)  [26s]
+[misalignment spine] s0480 |A| warp-free 126376 matched 3682 tau 5156 (Dice 0.39)  [50s]
+[misalignment spine] s0598 |A| warp-free 93200 matched 4625 tau 7612 (Dice 0.28)  [71s]
+[misalignment spine] s0865 |A| warp-free 50639 matched 1395 tau 2668 (Dice 0.58)  [27s]
+[misalignment spine] s0080 |A| warp-free 147923 matched 2082 tau 5359 (Dice 0.38)  [46s]
+[misalignment spine] s0376 |A| warp-free 67930 matched 3851 tau 5574 (Dice 0.36)  [23s]
+[misalignment spine] s1110 |A| warp-free 139839 matched 3172 tau 4663 (Dice 0.42)  [62s]
+[misalignment spine] s0339 |A| warp-free 98190 matched 2310 tau 4616 (Dice 0.42)  [42s]
+[misalignment spine] s1404 |A| warp-free 129327 matched 3065 tau 4799 (Dice 0.41)  [88s]
+[misalignment spine] s0549 |A| warp-free 214933 matched 3191 tau 6189 (Dice 0.33)  [108s]
+[2026-10-05 19:36:00] end misalignment spine: exit 0 after 23.9 min
+[2026-10-05 19:36:00] start misalignment brain
+[misalignment brain] s1206 |A| warp-free 309617 matched 3154 tau 3874 (Dice 0.42)  [54s]
+[misalignment brain] s1194 |A| warp-free 53364 matched 5474 tau 6928 (Dice 0.30)  [46s]
+[misalignment brain] s1369 |A| warp-free 380092 matched 0 tau 1443 (Dice 0.30)  [47s]
+[misalignment brain] s1171 |A| warp-free 414656 matched 0 tau 1524 (Dice 0.49)  [51s]
+[misalignment brain] s0588 |A| warp-free 394996 matched 1150 tau 1422 (Dice 0.61)  [47s]
+[misalignment brain] s0713 |A| warp-free 103841 matched 4995 tau 7341 (Dice 0.29)  [35s]
+[misalignment brain] s0727 |A| warp-free 330722 matched 0 tau 1912 (Dice 0.45)  [40s]
+[misalignment brain] s0622 |A| warp-free 180196 matched 3720 tau 5222 (Dice 0.38)  [50s]
+[misalignment brain] s1154 |A| warp-free 367420 matched 0 tau 0 (Dice 0.00)  [43s]
+[misalignment brain] s0933 |A| warp-free 95523 matched 4288 tau 7096 (Dice 0.30)  [50s]
+[misalignment brain] s1184 |A| warp-free 407348 matched 0 tau 1112 (Dice 0.32)  [53s]
+[misalignment brain] s1113 |A| warp-free 407034 matched 0 tau 1006 (Dice 0.40)  [55s]
+[misalignment brain] s1300 |A| warp-free 96596 matched 6726 tau 7384 (Dice 0.29)  [55s]
+[misalignment brain] s0820 |A| warp-free 407700 matched 0 tau 0 (Dice 0.00)  [57s]
+[misalignment brain] s0754 |A| warp-free 94776 matched 5430 tau 6685 (Dice 0.31)  [56s]
+[misalignment brain] s0152 |A| warp-free 260214 matched 4058 tau 5854 (Dice 0.33)  [55s]
+[misalignment brain] s1150 |A| warp-free 79844 matched 6468 tau 8091 (Dice 0.27)  [52s]
+[misalignment brain] s0340 |A| warp-free 187052 matched 4821 tau 5944 (Dice 0.34)  [58s]
+[misalignment brain] s1056 |A| warp-free 258752 matched 3922 tau 5066 (Dice 0.39)  [56s]
+[misalignment brain] s1231 |A| warp-free 87702 matched 4000 tau 5673 (Dice 0.36)  [46s]
+[misalignment brain] s1419 |A| warp-free 107720 matched 5590 tau 7154 (Dice 0.29)  [44s]
+[misalignment brain] s1416 |A| warp-free 324803 matched 2844 tau 4321 (Dice 0.45)  [54s]
+[misalignment brain] s0352 |A| warp-free 120623 matched 2127 tau 4033 (Dice 0.44)  [37s]
+[misalignment brain] s0474 |A| warp-free 159430 matched 3055 tau 4546 (Dice 0.41)  [43s]
+[misalignment brain] s0986 |A| warp-free 171284 matched 4101 tau 5529 (Dice 0.37)  [48s]
+[misalignment brain] s0974 |A| warp-free 414606 matched 0 tau 0 (Dice 0.00)  [55s]
+[misalignment brain] s1397 |A| warp-free 398042 matched 2871 tau 4649 (Dice 0.39)  [66s]
+[misalignment brain] s0514 |A| warp-free 119121 matched 5713 tau 7281 (Dice 0.29)  [425s]
+[misalignment brain] s0949 |A| warp-free 376796 matched 0 tau 984 (Dice 0.24)  [94s]
+[misalignment brain] s1417 |A| warp-free 98559 matched 6567 tau 8187 (Dice 0.26)  [134s]
+[2026-10-05 20:09:38] end misalignment brain: exit 0 after 33.6 min
