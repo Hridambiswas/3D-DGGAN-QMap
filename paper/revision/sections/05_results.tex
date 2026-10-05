@@ -163,13 +163,17 @@ detected (\%) by local SSIM (\Qs), the local intensity difference
 
 \subsection{Misalignment and the Displacement Field}
 Under a 2\,mm elastic warp (Table~\ref{tab:misalignment}), a warp-free null
-reported a region a median \MisWarpfreeRatio{} times the lesion's volume. A
-null matched to the warp removed that flood; deformation tolerance then
-recovered the lesion with mean Dice \MisTauDice. The field $d^*$ returned by
-the matching, refined to sub-voxel precision, pointed a median
-\DispAngle$^\circ$ from the applied displacement, with \DispWithin{} of
-voxels within $45^\circ$, and the tolerance bound on only \DispBinds{} of the
-organ.
+reported a region a median \MisWarpfreeRatio{} times the lesion's volume,
+with false clusters away from it in \MisWarpfreeFc{} of volumes. A null
+matched to the warp removed that flood; at $\tau=0$ it detected
+\MisTauZeroDetRange{} of the lesions, and deformation tolerance at
+$\tau=3$\,mm raised detection to \MisTauDetRange, with mean Dice
+\MisTauDice. The field $d^*$ returned by the matching, refined to sub-voxel
+precision, pointed a median \DispAngle$^\circ$ from the applied
+displacement, with \DispWithin{} of voxels within $45^\circ$; in the thin
+spine, whose window is most often truncated, direction was recovered less
+well (\DispAngleSpine$^\circ$, \DispWithinSpine). The tolerance bound on
+only \DispBinds{} of the organ.
 
 \begin{table*}[t]
 \caption{A 10\,mm lesion of contrast 0.20 under a 2\,mm elastic warp,
