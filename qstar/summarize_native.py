@@ -263,6 +263,7 @@ def main():
                           "replication": summarize_replication(read("calibration", organ),
                                                                read("replication", organ)),
                           "detection": summarize_detection(read("detection", organ)),
+                          "structure": summarize_detection(read("structure", organ)),
                           "misalignment": summarize_misalignment(read("misalignment", organ))}
     path = os.path.join(RES, "summary.json")
     with open(path + ".tmp", "w") as f:
