@@ -4,12 +4,15 @@
 \centering
 \includegraphics[width=\textwidth]{example_maps}
 \caption{The problem \Qs{} solves, on one scan (liver s0011, a lesion of
-radius 10\,mm and contrast 32\,HU, after the corruption model; three planes
-through the lesion, radiological orientation; organ outlined in black,
-lesion in orange). Top: the uncalibrated map $1-Q$ colours the whole organ
-and offers no threshold. Bottom: the \Qs{} anomaly set, coloured by $z$;
-every coloured voxel is a claim at a stated error level. Local SSIM responds
-mainly to the lesion's boundary.}
+radius 10\,mm and contrast 32\,HU, after the corruption model; axial and
+coronal planes through the lesion, radiological orientation; organ outlined
+in black, lesion in orange). Left: the uncalibrated map $1-Q$ colours the
+whole organ and offers no threshold. Middle: the \Qs{} anomaly set from local
+SSIM, coloured by $z$, outlines the lesion, because SSIM responds mainly to
+its boundary. Right: combined with the local intensity difference by the
+calibrated maximum, the set fills the lesion and extends about one window
+width beyond it. Every coloured voxel in the middle and right panels is a
+claim at a stated error level.}
 \label{fig:example}
 \end{figure*}
 
