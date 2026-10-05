@@ -1,0 +1,31 @@
+v1_liver: 726 unseen liver patients, 1 fold(s); weights epoch 400
+[fold 0] fit 250 cal 250 test 226  c = {'D-gen': 320.0, 'D-ref': 358.0, 'Q-dn': 526.0}  [160s]
+  [fold 0] 1/226 s1174  [180s]
+  [fold 0] 11/226 s1386  [499s]
+  [fold 0] 21/226 s0762  [663s]
+  [fold 0] 31/226 s0046  [804s]
+  [fold 0] 41/226 s0213  [946s]
+  [fold 0] 51/226 s0462  [1082s]
+  [fold 0] 61/226 s1258  [1218s]
+  [fold 0] 71/226 s1421  [1356s]
+  [fold 0] 81/226 s0483  [1622s]
+  [fold 0] 91/226 s1124  [1871s]
+  [fold 0] 101/226 s0590  [2124s]
+  [fold 0] 111/226 s1241  [2417s]
+  [fold 0] 121/226 s0934  [2678s]
+  [fold 0] 131/226 s0702  [2943s]
+  [fold 0] 141/226 s0383  [3191s]
+  [fold 0] 151/226 s0584  [3442s]
+  [fold 0] 161/226 s0975  [3700s]
+  [fold 0] 171/226 s1224  [3956s]
+  [fold 0] 181/226 s0667  [4216s]
+  [fold 0] 191/226 s0530  [4464s]
+  [fold 0] 201/226 s1309  [4717s]
+  [fold 0] 211/226 s0859  [4972s]
+  [fold 0] 221/226 s1004  [5103s]
+false-cluster rate on 226 lesion-free unseen patients: {'D-gen': 0.03982300884955752, 'D-ref': 0.030973451327433628, 'Q-dn': 0.0752212389380531, 'published': 1.0}; the published rule flags 100% of R
+  omission_r15_d0.5      D-gen det 0.15  D-ref det 0.00  Q-dn det 0.04  dPSNR -0.016 dB
+  commission_r10_d0.5    D-gen det 0.00  D-ref det 0.00  Q-dn det 0.00  dPSNR -0.004 dB
+  commission_r15_d0.8    D-gen det 0.00  D-ref det 0.05  Q-dn det 0.00  dPSNR -0.017 dB
+  flattening_r20         D-gen det 0.00  D-ref det 0.00  Q-dn det 0.00  dPSNR +0.001 dB
+wrote C:\Users\KIIT\Desktop\3D-DGGAN-QMap\qstar\results\generator\v1_liver.json  [5168s]
