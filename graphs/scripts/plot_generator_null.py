@@ -20,6 +20,7 @@ from scipy import stats
 
 from style import setup, save, bar, whisker, marker_kw, ROOT, BLUE, ORANGE, AQUA, DEEMPH, MUTED, INK2
 
+HU = {"liver": 320, "spine": 1400, "brain": 200}   # width of each organ's intensity window
 LABEL = {"r2_liver_adam": "liver, r2 Adam", "v1_liver": "liver, first run",
          "r2_spine_adam": "spine, r2 Adam", "r2_brain_rmsprop_half": "brain, r2 RMSprop (52)"}
 
@@ -74,7 +75,7 @@ def main(a):
             y = [np.mean([p["failures"][f"{kind}_r{r}_d{d:g}"][key]["det"] for p in pts]) for d in deltas]
             ax.plot(deltas, y, color=color, label=f"radius {r} mm", **marker_kw(color))
         ax.set_title(name, loc="left", fontsize=7.5)
-        ax.set_xlabel("contrast Δ (window units; liver: ×320 HU)")
+        ax.set_xlabel(f"contrast Δ (window units; ×{HU[R['organ']]} HU)")
         ax.set_ylim(-0.03, 1.03)
     axes[0].set_ylabel("patients where it is found")
     axes[0].yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
