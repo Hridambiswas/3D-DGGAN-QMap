@@ -1,0 +1,1986 @@
+{
+ "source": "Totalsegmentator_dataset_v201.zip",
+ "margin_mm": 12.0,
+ "hu_window": {
+  "liver": [
+   -100.0,
+   220.0
+  ],
+  "spine": [
+   -160.0,
+   1240.0
+  ],
+  "brain": [
+   -50.0,
+   150.0
+  ]
+ },
+ "organs": {
+  "liver": {
+   "used": [
+    {
+     "sid": "s0011",
+     "shape": [
+      166,
+      142,
+      149
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 579780,
+     "organ_ml": 1956.8,
+     "border_fraction": 0.0812,
+     "paper_subject": true
+    },
+    {
+     "sid": "s1332",
+     "shape": [
+      131,
+      109,
+      91
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 244706,
+     "organ_ml": 825.9,
+     "border_fraction": 0.0934,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0257",
+     "shape": [
+      134,
+      117,
+      133
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 324526,
+     "organ_ml": 1095.3,
+     "border_fraction": 0.0848,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0057",
+     "shape": [
+      159,
+      152,
+      123
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 491793,
+     "organ_ml": 1659.8,
+     "border_fraction": 0.0714,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0168",
+     "shape": [
+      145,
+      131,
+      115
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 441455,
+     "organ_ml": 1489.9,
+     "border_fraction": 0.072,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0950",
+     "shape": [
+      132,
+      122,
+      113
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 351519,
+     "organ_ml": 1186.4,
+     "border_fraction": 0.0918,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0369",
+     "shape": [
+      133,
+      136,
+      127
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 396426,
+     "organ_ml": 1337.9,
+     "border_fraction": 0.0796,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1369",
+     "shape": [
+      140,
+      146,
+      136
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 509844,
+     "organ_ml": 1720.7,
+     "border_fraction": 0.0809,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0428",
+     "shape": [
+      201,
+      181,
+      179
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 1233736,
+     "organ_ml": 4163.9,
+     "border_fraction": 0.0622,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0480",
+     "shape": [
+      159,
+      125,
+      138
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 407973,
+     "organ_ml": 1376.9,
+     "border_fraction": 0.0803,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1426",
+     "shape": [
+      135,
+      166,
+      123
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 474890,
+     "organ_ml": 1602.8,
+     "border_fraction": 0.0772,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0117",
+     "shape": [
+      141,
+      139,
+      109
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 343432,
+     "organ_ml": 1159.1,
+     "border_fraction": 0.0872,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0339",
+     "shape": [
+      133,
+      140,
+      116
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 405692,
+     "organ_ml": 1369.2,
+     "border_fraction": 0.0772,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1404",
+     "shape": [
+      165,
+      116,
+      121
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 356778,
+     "organ_ml": 1204.1,
+     "border_fraction": 0.1042,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0549",
+     "shape": [
+      170,
+      147,
+      145
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 686528,
+     "organ_ml": 2317.0,
+     "border_fraction": 0.0637,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1238",
+     "shape": [
+      159,
+      151,
+      151
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 841634,
+     "organ_ml": 2840.5,
+     "border_fraction": 0.0579,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0607",
+     "shape": [
+      185,
+      164,
+      151
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 748387,
+     "organ_ml": 2525.8,
+     "border_fraction": 0.0652,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1171",
+     "shape": [
+      151,
+      115,
+      131
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 418050,
+     "organ_ml": 1410.9,
+     "border_fraction": 0.0758,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0141",
+     "shape": [
+      153,
+      135,
+      120
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 492346,
+     "organ_ml": 1661.7,
+     "border_fraction": 0.0703,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0010",
+     "shape": [
+      142,
+      147,
+      133
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 478881,
+     "organ_ml": 1616.2,
+     "border_fraction": 0.0765,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0623",
+     "shape": [
+      124,
+      151,
+      114
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 424491,
+     "organ_ml": 1432.7,
+     "border_fraction": 0.0763,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0590",
+     "shape": [
+      118,
+      112,
+      155
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 516195,
+     "organ_ml": 1742.2,
+     "border_fraction": 0.0619,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1100",
+     "shape": [
+      164,
+      131,
+      148
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 470758,
+     "organ_ml": 1588.8,
+     "border_fraction": 0.079,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0174",
+     "shape": [
+      161,
+      112,
+      107
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 321391,
+     "organ_ml": 1084.7,
+     "border_fraction": 0.0879,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0543",
+     "shape": [
+      181,
+      160,
+      155
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 794761,
+     "organ_ml": 2682.3,
+     "border_fraction": 0.0628,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1347",
+     "shape": [
+      142,
+      132,
+      120
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 413239,
+     "organ_ml": 1394.7,
+     "border_fraction": 0.0716,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0042",
+     "shape": [
+      149,
+      165,
+      130
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 664655,
+     "organ_ml": 2243.2,
+     "border_fraction": 0.0662,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0585",
+     "shape": [
+      150,
+      144,
+      120
+     ],
+     "spacing_mm": [
+      1.4999998807907104,
+      1.5000001192092896,
+      1.5
+     ],
+     "organ_voxels": 449853,
+     "organ_ml": 1518.3,
+     "border_fraction": 0.0733,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0587",
+     "shape": [
+      132,
+      117,
+      123
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 411583,
+     "organ_ml": 1389.1,
+     "border_fraction": 0.0788,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1412",
+     "shape": [
+      144,
+      158,
+      131
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 513228,
+     "organ_ml": 1732.1,
+     "border_fraction": 0.0716,
+     "paper_subject": false
+    }
+   ],
+   "skipped": {
+    "s0083": "organ truncated by the field of view",
+    "s1169": "empty mask",
+    "s1277": "organ truncated by the field of view",
+    "s0398": "organ truncated by the field of view",
+    "s1134": "organ truncated by the field of view",
+    "s0914": "organ truncated by the field of view",
+    "s0908": "organ truncated by the field of view",
+    "s0138": "organ truncated by the field of view",
+    "s0653": "empty mask",
+    "s0955": "empty mask",
+    "s1194": "empty mask",
+    "s1104": "empty mask",
+    "s0573": "organ truncated by the field of view",
+    "s0698": "organ truncated by the field of view",
+    "s1330": "organ truncated by the field of view",
+    "s0466": "empty mask",
+    "s0598": "organ truncated by the field of view",
+    "s0744": "empty mask",
+    "s0865": "empty mask",
+    "s0080": "organ truncated by the field of view",
+    "s0376": "organ truncated by the field of view",
+    "s1110": "organ truncated by the field of view",
+    "s0843": "empty mask",
+    "s0782": "organ truncated by the field of view",
+    "s0709": "organ truncated by the field of view",
+    "s0520": "organ truncated by the field of view",
+    "s0211": "organ truncated by the field of view",
+    "s0952": "organ truncated by the field of view",
+    "s0110": "empty mask",
+    "s0438": "organ truncated by the field of view",
+    "s1039": "organ truncated by the field of view",
+    "s0508": "organ truncated by the field of view",
+    "s1165": "organ truncated by the field of view",
+    "s1157": "organ truncated by the field of view",
+    "s0769": "empty mask",
+    "s0433": "organ truncated by the field of view",
+    "s1122": "organ truncated by the field of view",
+    "s0850": "empty mask",
+    "s0736": "organ truncated by the field of view",
+    "s0421": "organ truncated by the field of view",
+    "s0285": "organ truncated by the field of view",
+    "s0738": "organ truncated by the field of view",
+    "s0871": "organ truncated by the field of view",
+    "s0366": "organ truncated by the field of view",
+    "s0673": "empty mask",
+    "s0775": "organ truncated by the field of view"
+   }
+  },
+  "spine": {
+   "used": [
+    {
+     "sid": "s0011",
+     "shape": [
+      75,
+      89,
+      349
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 212186,
+     "organ_ml": 716.1,
+     "border_fraction": 0.3054,
+     "paper_subject": true,
+     "vertebrae": 19
+    },
+    {
+     "sid": "s1332",
+     "shape": [
+      82,
+      92,
+      277
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 161158,
+     "organ_ml": 543.9,
+     "border_fraction": 0.3406,
+     "paper_subject": false,
+     "vertebrae": 21
+    },
+    {
+     "sid": "s0257",
+     "shape": [
+      76,
+      99,
+      173
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 121128,
+     "organ_ml": 408.8,
+     "border_fraction": 0.2905,
+     "paper_subject": false,
+     "vertebrae": 10
+    },
+    {
+     "sid": "s0083",
+     "shape": [
+      60,
+      53,
+      140
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 53469,
+     "organ_ml": 180.5,
+     "border_fraction": 0.3195,
+     "paper_subject": false,
+     "vertebrae": 10
+    },
+    {
+     "sid": "s1169",
+     "shape": [
+      68,
+      91,
+      122
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 45416,
+     "organ_ml": 153.3,
+     "border_fraction": 0.4331,
+     "paper_subject": false,
+     "vertebrae": 11
+    },
+    {
+     "sid": "s1277",
+     "shape": [
+      70,
+      87,
+      180
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 78374,
+     "organ_ml": 264.5,
+     "border_fraction": 0.3659,
+     "paper_subject": false,
+     "vertebrae": 12
+    },
+    {
+     "sid": "s0057",
+     "shape": [
+      78,
+      94,
+      200
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 132690,
+     "organ_ml": 447.8,
+     "border_fraction": 0.3225,
+     "paper_subject": false,
+     "vertebrae": 12
+    },
+    {
+     "sid": "s0168",
+     "shape": [
+      77,
+      84,
+      191
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 111674,
+     "organ_ml": 376.9,
+     "border_fraction": 0.3235,
+     "paper_subject": false,
+     "vertebrae": 11
+    },
+    {
+     "sid": "s0950",
+     "shape": [
+      85,
+      89,
+      308
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 204567,
+     "organ_ml": 690.4,
+     "border_fraction": 0.3183,
+     "paper_subject": false,
+     "vertebrae": 19
+    },
+    {
+     "sid": "s0369",
+     "shape": [
+      80,
+      98,
+      347
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 217935,
+     "organ_ml": 735.5,
+     "border_fraction": 0.3259,
+     "paper_subject": false,
+     "vertebrae": 20
+    },
+    {
+     "sid": "s0398",
+     "shape": [
+      68,
+      87,
+      217
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 138605,
+     "organ_ml": 467.8,
+     "border_fraction": 0.3262,
+     "paper_subject": false,
+     "vertebrae": 14
+    },
+    {
+     "sid": "s1134",
+     "shape": [
+      54,
+      50,
+      167
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 52399,
+     "organ_ml": 176.8,
+     "border_fraction": 0.3251,
+     "paper_subject": false,
+     "vertebrae": 11
+    },
+    {
+     "sid": "s0914",
+     "shape": [
+      70,
+      100,
+      211
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 90208,
+     "organ_ml": 304.5,
+     "border_fraction": 0.3956,
+     "paper_subject": false,
+     "vertebrae": 16
+    },
+    {
+     "sid": "s0908",
+     "shape": [
+      72,
+      110,
+      196
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 123657,
+     "organ_ml": 417.3,
+     "border_fraction": 0.3411,
+     "paper_subject": false,
+     "vertebrae": 16
+    },
+    {
+     "sid": "s0138",
+     "shape": [
+      75,
+      97,
+      231
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 127733,
+     "organ_ml": 431.1,
+     "border_fraction": 0.3382,
+     "paper_subject": false,
+     "vertebrae": 16
+    },
+    {
+     "sid": "s0653",
+     "shape": [
+      63,
+      81,
+      123
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 54778,
+     "organ_ml": 184.9,
+     "border_fraction": 0.3752,
+     "paper_subject": false,
+     "vertebrae": 10
+    },
+    {
+     "sid": "s1369",
+     "shape": [
+      79,
+      114,
+      377
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 210412,
+     "organ_ml": 710.1,
+     "border_fraction": 0.3554,
+     "paper_subject": false,
+     "vertebrae": 25
+    },
+    {
+     "sid": "s0698",
+     "shape": [
+      73,
+      122,
+      201
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 129543,
+     "organ_ml": 437.2,
+     "border_fraction": 0.3148,
+     "paper_subject": false,
+     "vertebrae": 16
+    },
+    {
+     "sid": "s0428",
+     "shape": [
+      73,
+      92,
+      225
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 121984,
+     "organ_ml": 411.7,
+     "border_fraction": 0.3248,
+     "paper_subject": false,
+     "vertebrae": 13
+    },
+    {
+     "sid": "s1330",
+     "shape": [
+      84,
+      109,
+      247
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 199282,
+     "organ_ml": 672.6,
+     "border_fraction": 0.3124,
+     "paper_subject": false,
+     "vertebrae": 17
+    },
+    {
+     "sid": "s0466",
+     "shape": [
+      66,
+      102,
+      136
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 46828,
+     "organ_ml": 158.0,
+     "border_fraction": 0.4202,
+     "paper_subject": false,
+     "vertebrae": 12
+    },
+    {
+     "sid": "s0480",
+     "shape": [
+      87,
+      97,
+      214
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 183263,
+     "organ_ml": 618.5,
+     "border_fraction": 0.3,
+     "paper_subject": false,
+     "vertebrae": 11
+    },
+    {
+     "sid": "s0598",
+     "shape": [
+      79,
+      132,
+      250
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 183497,
+     "organ_ml": 619.3,
+     "border_fraction": 0.303,
+     "paper_subject": false,
+     "vertebrae": 17
+    },
+    {
+     "sid": "s0865",
+     "shape": [
+      63,
+      102,
+      147
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 53202,
+     "organ_ml": 179.6,
+     "border_fraction": 0.4307,
+     "paper_subject": false,
+     "vertebrae": 14
+    },
+    {
+     "sid": "s0080",
+     "shape": [
+      70,
+      93,
+      249
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 170677,
+     "organ_ml": 576.0,
+     "border_fraction": 0.3218,
+     "paper_subject": false,
+     "vertebrae": 15
+    },
+    {
+     "sid": "s0376",
+     "shape": [
+      66,
+      65,
+      183
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 107444,
+     "organ_ml": 362.6,
+     "border_fraction": 0.3112,
+     "paper_subject": false,
+     "vertebrae": 11
+    },
+    {
+     "sid": "s1110",
+     "shape": [
+      84,
+      105,
+      257
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 170807,
+     "organ_ml": 576.5,
+     "border_fraction": 0.3376,
+     "paper_subject": false,
+     "vertebrae": 18
+    },
+    {
+     "sid": "s0339",
+     "shape": [
+      90,
+      89,
+      189
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 124714,
+     "organ_ml": 420.9,
+     "border_fraction": 0.3246,
+     "paper_subject": false,
+     "vertebrae": 12
+    },
+    {
+     "sid": "s1404",
+     "shape": [
+      81,
+      101,
+      335
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 180366,
+     "organ_ml": 608.7,
+     "border_fraction": 0.3435,
+     "paper_subject": false,
+     "vertebrae": 21
+    },
+    {
+     "sid": "s0549",
+     "shape": [
+      86,
+      104,
+      361
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 298074,
+     "organ_ml": 1006.0,
+     "border_fraction": 0.2955,
+     "paper_subject": false,
+     "vertebrae": 21
+    }
+   ],
+   "skipped": {
+    "s0955": "only 4 vertebrae",
+    "s1194": "only 5 vertebrae",
+    "s1104": "only 0 vertebrae",
+    "s0573": "only 4 vertebrae",
+    "s1426": "only 9 vertebrae",
+    "s0744": "only 5 vertebrae",
+    "s0117": "only 9 vertebrae",
+    "s0843": "only 0 vertebrae"
+   }
+  },
+  "brain": {
+   "used": [
+    {
+     "sid": "s1206",
+     "shape": [
+      114,
+      106,
+      125
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 447074,
+     "organ_ml": 1508.9,
+     "border_fraction": 0.0604,
+     "paper_subject": true
+    },
+    {
+     "sid": "s1194",
+     "shape": [
+      102,
+      123,
+      105
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 382518,
+     "organ_ml": 1291.0,
+     "border_fraction": 0.0616,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1369",
+     "shape": [
+      109,
+      119,
+      104
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 387091,
+     "organ_ml": 1306.4,
+     "border_fraction": 0.0618,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1171",
+     "shape": [
+      105,
+      120,
+      116
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 424587,
+     "organ_ml": 1433.0,
+     "border_fraction": 0.0629,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0588",
+     "shape": [
+      103,
+      117,
+      113
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 404738,
+     "organ_ml": 1366.0,
+     "border_fraction": 0.0605,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0713",
+     "shape": [
+      99,
+      121,
+      81
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 265186,
+     "organ_ml": 895.0,
+     "border_fraction": 0.0756,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0727",
+     "shape": [
+      100,
+      127,
+      89
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 330886,
+     "organ_ml": 1116.7,
+     "border_fraction": 0.0804,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0622",
+     "shape": [
+      103,
+      112,
+      122
+     ],
+     "spacing_mm": [
+      1.4999998807907104,
+      1.5,
+      1.4999998807907104
+     ],
+     "organ_voxels": 390203,
+     "organ_ml": 1316.9,
+     "border_fraction": 0.063,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1154",
+     "shape": [
+      98,
+      118,
+      108
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 367561,
+     "organ_ml": 1240.5,
+     "border_fraction": 0.0641,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0933",
+     "shape": [
+      101,
+      128,
+      108
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 382463,
+     "organ_ml": 1290.8,
+     "border_fraction": 0.0621,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1184",
+     "shape": [
+      104,
+      128,
+      103
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 407597,
+     "organ_ml": 1375.6,
+     "border_fraction": 0.0624,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1113",
+     "shape": [
+      107,
+      125,
+      109
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 408990,
+     "organ_ml": 1380.3,
+     "border_fraction": 0.0611,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1300",
+     "shape": [
+      111,
+      131,
+      108
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 458287,
+     "organ_ml": 1546.7,
+     "border_fraction": 0.0589,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0820",
+     "shape": [
+      106,
+      122,
+      113
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 407736,
+     "organ_ml": 1376.1,
+     "border_fraction": 0.0628,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0754",
+     "shape": [
+      100,
+      129,
+      112
+     ],
+     "spacing_mm": [
+      1.5000001192092896,
+      1.4999998807907104,
+      1.5
+     ],
+     "organ_voxels": 368847,
+     "organ_ml": 1244.9,
+     "border_fraction": 0.064,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0152",
+     "shape": [
+      99,
+      129,
+      107
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 388266,
+     "organ_ml": 1310.4,
+     "border_fraction": 0.0624,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1150",
+     "shape": [
+      101,
+      125,
+      104
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 374222,
+     "organ_ml": 1263.0,
+     "border_fraction": 0.062,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0340",
+     "shape": [
+      103,
+      128,
+      110
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 449841,
+     "organ_ml": 1518.2,
+     "border_fraction": 0.0595,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1056",
+     "shape": [
+      110,
+      120,
+      108
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 409754,
+     "organ_ml": 1382.9,
+     "border_fraction": 0.0612,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1231",
+     "shape": [
+      94,
+      118,
+      103
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 297595,
+     "organ_ml": 1004.4,
+     "border_fraction": 0.0743,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1419",
+     "shape": [
+      99,
+      114,
+      102
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5000001192092896,
+      1.5
+     ],
+     "organ_voxels": 310009,
+     "organ_ml": 1046.3,
+     "border_fraction": 0.0664,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1416",
+     "shape": [
+      103,
+      121,
+      106
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 376008,
+     "organ_ml": 1269.0,
+     "border_fraction": 0.0604,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0352",
+     "shape": [
+      102,
+      117,
+      74
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.4999998807907104
+     ],
+     "organ_voxels": 274913,
+     "organ_ml": 927.8,
+     "border_fraction": 0.0808,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0474",
+     "shape": [
+      103,
+      122,
+      84
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 318341,
+     "organ_ml": 1074.4,
+     "border_fraction": 0.0739,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0986",
+     "shape": [
+      100,
+      114,
+      106
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 295156,
+     "organ_ml": 996.2,
+     "border_fraction": 0.097,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0974",
+     "shape": [
+      104,
+      129,
+      105
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 414718,
+     "organ_ml": 1399.7,
+     "border_fraction": 0.0595,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1397",
+     "shape": [
+      105,
+      129,
+      115
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 430642,
+     "organ_ml": 1453.4,
+     "border_fraction": 0.0748,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0514",
+     "shape": [
+      103,
+      127,
+      109
+     ],
+     "spacing_mm": [
+      1.5,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 402742,
+     "organ_ml": 1359.3,
+     "border_fraction": 0.0603,
+     "paper_subject": false
+    },
+    {
+     "sid": "s0949",
+     "shape": [
+      106,
+      125,
+      99
+     ],
+     "spacing_mm": [
+      1.4999998807907104,
+      1.5000001192092896,
+      1.5
+     ],
+     "organ_voxels": 383203,
+     "organ_ml": 1293.3,
+     "border_fraction": 0.0628,
+     "paper_subject": false
+    },
+    {
+     "sid": "s1417",
+     "shape": [
+      100,
+      115,
+      109
+     ],
+     "spacing_mm": [
+      1.4999998807907104,
+      1.5,
+      1.5
+     ],
+     "organ_voxels": 340138,
+     "organ_ml": 1148.0,
+     "border_fraction": 0.0639,
+     "paper_subject": false
+    }
+   ],
+   "skipped": {
+    "s1332": "empty mask",
+    "s0257": "empty mask",
+    "s0083": "empty mask",
+    "s1169": "empty mask",
+    "s1277": "empty mask",
+    "s0057": "empty mask",
+    "s0168": "empty mask",
+    "s0950": "empty mask",
+    "s0369": "empty mask",
+    "s0398": "empty mask",
+    "s1134": "empty mask",
+    "s0914": "empty mask",
+    "s0908": "empty mask",
+    "s0138": "empty mask",
+    "s0653": "empty mask",
+    "s0955": "empty mask",
+    "s1104": "empty mask",
+    "s0573": "empty mask",
+    "s0698": "empty mask",
+    "s0428": "empty mask",
+    "s1330": "empty mask",
+    "s0466": "empty mask",
+    "s0480": "empty mask",
+    "s0598": "empty mask",
+    "s1426": "empty mask",
+    "s0744": "organ truncated by the field of view",
+    "s0117": "empty mask",
+    "s0865": "partial brain (139 mL)",
+    "s0080": "empty mask",
+    "s0376": "empty mask",
+    "s1110": "empty mask",
+    "s0843": "empty mask",
+    "s0339": "empty mask",
+    "s1404": "empty mask",
+    "s0549": "empty mask",
+    "s0782": "empty mask",
+    "s1238": "empty mask",
+    "s0709": "empty mask",
+    "s0607": "empty mask",
+    "s0520": "empty mask",
+    "s0211": "empty mask",
+    "s0952": "empty mask",
+    "s0110": "partial brain (145 mL)",
+    "s0438": "empty mask",
+    "s1039": "empty mask",
+    "s0508": "empty mask",
+    "s1165": "empty mask",
+    "s1157": "empty mask",
+    "s0769": "organ truncated by the field of view",
+    "s0141": "empty mask",
+    "s0433": "empty mask",
+    "s1122": "empty mask",
+    "s0850": "empty mask",
+    "s0736": "empty mask",
+    "s0421": "empty mask",
+    "s0010": "empty mask",
+    "s0623": "empty mask",
+    "s0285": "empty mask",
+    "s0590": "empty mask",
+    "s0738": "empty mask",
+    "s1100": "empty mask",
+    "s0174": "empty mask",
+    "s0871": "empty mask",
+    "s0543": "empty mask",
+    "s0366": "empty mask",
+    "s1347": "empty mask",
+    "s0042": "empty mask",
+    "s0585": "empty mask",
+    "s0587": "empty mask",
+    "s0673": "empty mask",
+    "s0775": "empty mask",
+    "s1412": "empty mask",
+    "s0991": "empty mask",
+    "s0158": "empty mask",
+    "s1368": "empty mask",
+    "s0637": "empty mask",
+    "s0682": "empty mask",
+    "s0248": "empty mask",
+    "s0824": "empty mask",
+    "s0899": "empty mask",
+    "s1333": "empty mask",
+    "s1071": "organ truncated by the field of view",
+    "s0488": "empty mask",
+    "s0627": "organ truncated by the field of view",
+    "s1212": "empty mask",
+    "s0982": "empty mask",
+    "s1325": "organ truncated by the field of view",
+    "s0987": "empty mask",
+    "s0996": "empty mask",
+    "s0710": "empty mask",
+    "s0111": "empty mask",
+    "s0579": "empty mask",
+    "s0793": "empty mask",
+    "s0305": "empty mask",
+    "s1023": "empty mask",
+    "s1375": "empty mask",
+    "s1035": "empty mask",
+    "s0550": "empty mask",
+    "s0639": "empty mask",
+    "s0807": "empty mask",
+    "s1275": "empty mask",
+    "s1317": "empty mask",
+    "s1008": "empty mask",
+    "s0059": "empty mask",
+    "s0875": "organ truncated by the field of view",
+    "s0003": "partial brain (89 mL)",
+    "s0892": "empty mask",
+    "s1424": "empty mask",
+    "s0175": "empty mask",
+    "s0246": "empty mask",
+    "s1037": "empty mask",
+    "s0976": "empty mask",
+    "s0691": "organ truncated by the field of view",
+    "s0589": "empty mask",
+    "s0776": "empty mask",
+    "s0457": "organ truncated by the field of view",
+    "s0626": "empty mask",
+    "s0953": "organ truncated by the field of view",
+    "s0450": "empty mask",
+    "s0419": "empty mask",
+    "s0730": "empty mask",
+    "s0189": "empty mask",
+    "s0509": "empty mask",
+    "s0848": "empty mask",
+    "s1041": "empty mask",
+    "s0608": "empty mask",
+    "s0537": "organ truncated by the field of view",
+    "s0684": "empty mask",
+    "s0764": "empty mask",
+    "s0581": "empty mask",
+    "s0063": "partial brain (301 mL)",
+    "s1066": "empty mask",
+    "s0217": "empty mask",
+    "s0437": "empty mask",
+    "s0798": "empty mask",
+    "s0829": "empty mask",
+    "s0526": "organ truncated by the field of view",
+    "s0936": "empty mask",
+    "s1222": "empty mask",
+    "s0800": "empty mask",
+    "s0353": "empty mask",
+    "s1387": "empty mask",
+    "s1005": "empty mask",
+    "s1286": "empty mask",
+    "s0392": "empty mask",
+    "s1268": "empty mask",
+    "s0787": "empty mask",
+    "s1201": "empty mask",
+    "s0443": "empty mask",
+    "s1133": "empty mask",
+    "s0555": "empty mask",
+    "s0723": "empty mask",
+    "s0242": "empty mask",
+    "s0707": "empty mask",
+    "s0629": "empty mask",
+    "s0107": "empty mask",
+    "s0436": "empty mask",
+    "s0354": "empty mask",
+    "s0344": "empty mask",
+    "s0670": "empty mask",
+    "s0604": "empty mask",
+    "s0883": "empty mask",
+    "s1339": "empty mask",
+    "s0956": "empty mask",
+    "s1026": "empty mask",
+    "s0699": "empty mask",
+    "s0182": "empty mask",
+    "s0954": "empty mask",
+    "s1085": "empty mask",
+    "s1234": "empty mask",
+    "s0147": "empty mask",
+    "s0078": "empty mask",
+    "s0231": "empty mask",
+    "s1295": "organ truncated by the field of view",
+    "s0416": "empty mask",
+    "s0322": "empty mask",
+    "s0394": "empty mask",
+    "s0216": "empty mask",
+    "s0241": "empty mask",
+    "s0452": "empty mask",
+    "s0863": "empty mask",
+    "s0686": "empty mask",
+    "s0535": "organ truncated by the field of view",
+    "s0785": "empty mask",
+    "s0658": "empty mask",
+    "s0220": "empty mask",
+    "s0765": "empty mask",
+    "s0683": "empty mask",
+    "s0669": "empty mask",
+    "s0455": "empty mask",
+    "s1084": "empty mask",
+    "s0808": "empty mask",
+    "s0773": "empty mask",
+    "s0881": "empty mask",
+    "s0151": "empty mask",
+    "s0931": "empty mask",
+    "s0229": "empty mask",
+    "s0945": "empty mask",
+    "s1352": "organ truncated by the field of view",
+    "s0965": "empty mask",
+    "s0625": "empty mask",
+    "s1094": "empty mask",
+    "s1164": "empty mask",
+    "s0105": "empty mask",
+    "s0095": "empty mask",
+    "s0652": "empty mask",
+    "s0355": "empty mask",
+    "s0702": "empty mask",
+    "s0731": "empty mask",
+    "s0934": "empty mask",
+    "s0044": "partial brain (54 mL)",
+    "s1357": "empty mask",
+    "s1057": "empty mask",
+    "s1287": "empty mask",
+    "s0365": "empty mask",
+    "s1257": "empty mask",
+    "s1291": "empty mask",
+    "s1058": "empty mask",
+    "s1406": "organ truncated by the field of view",
+    "s1228": "empty mask",
+    "s1421": "empty mask",
+    "s0370": "empty mask",
+    "s0898": "empty mask",
+    "s0025": "partial brain (8 mL)",
+    "s0167": "organ truncated by the field of view",
+    "s0473": "empty mask",
+    "s0315": "empty mask",
+    "s0109": "empty mask",
+    "s0104": "empty mask",
+    "s0435": "empty mask",
+    "s0680": "empty mask",
+    "s1067": "empty mask",
+    "s0422": "empty mask",
+    "s0783": "empty mask",
+    "s1422": "empty mask",
+    "s1363": "empty mask",
+    "s1191": "empty mask",
+    "s0423": "empty mask",
+    "s0185": "empty mask",
+    "s0108": "empty mask",
+    "s1221": "empty mask",
+    "s0378": "empty mask",
+    "s0100": "organ truncated by the field of view",
+    "s1256": "empty mask",
+    "s0341": "empty mask",
+    "s1021": "empty mask",
+    "s0045": "empty mask",
+    "s0810": "organ truncated by the field of view",
+    "s1096": "empty mask",
+    "s0901": "empty mask",
+    "s0022": "empty mask",
+    "s0364": "empty mask",
+    "s0049": "empty mask",
+    "s1331": "empty mask",
+    "s1111": "empty mask",
+    "s0074": "empty mask",
+    "s0675": "empty mask",
+    "s1121": "empty mask",
+    "s0715": "empty mask",
+    "s0909": "empty mask",
+    "s0277": "partial brain (201 mL)",
+    "s0470": "empty mask",
+    "s1348": "empty mask",
+    "s0029": "empty mask",
+    "s0532": "empty mask",
+    "s1288": "empty mask",
+    "s0091": "empty mask",
+    "s0756": "organ truncated by the field of view",
+    "s0728": "empty mask",
+    "s0668": "empty mask",
+    "s0647": "empty mask",
+    "s0282": "organ truncated by the field of view",
+    "s0461": "empty mask",
+    "s0978": "empty mask",
+    "s1036": "partial brain (46 mL)",
+    "s1143": "empty mask",
+    "s1183": "empty mask",
+    "s1025": "empty mask",
+    "s0708": "empty mask",
+    "s0962": "empty mask",
+    "s0685": "empty mask",
+    "s0219": "empty mask",
+    "s0523": "empty mask",
+    "s0270": "empty mask",
+    "s0131": "empty mask",
+    "s1370": "empty mask",
+    "s1049": "empty mask",
+    "s0594": "empty mask",
+    "s0781": "empty mask",
+    "s0563": "empty mask",
+    "s1318": "empty mask",
+    "s0663": "empty mask",
+    "s1405": "empty mask",
+    "s0797": "empty mask",
+    "s0943": "empty mask",
+    "s0082": "empty mask",
+    "s0894": "empty mask",
+    "s0294": "empty mask",
+    "s0937": "empty mask",
+    "s0903": "empty mask",
+    "s0583": "empty mask",
+    "s0228": "empty mask",
+    "s0444": "empty mask",
+    "s1170": "empty mask",
+    "s1240": "empty mask",
+    "s1305": "empty mask",
+    "s0930": "empty mask",
+    "s1323": "empty mask",
+    "s0992": "empty mask",
+    "s0603": "empty mask",
+    "s0695": "empty mask",
+    "s0806": "empty mask",
+    "s0360": "empty mask",
+    "s0615": "empty mask",
+    "s1316": "empty mask",
+    "s0621": "empty mask",
+    "s0192": "empty mask",
+    "s1031": "empty mask",
+    "s0491": "organ truncated by the field of view",
+    "s0852": "empty mask",
+    "s0402": "empty mask",
+    "s0972": "empty mask",
+    "s0687": "empty mask",
+    "s1322": "empty mask",
+    "s0545": "empty mask",
+    "s0705": "empty mask",
+    "s0261": "empty mask",
+    "s1205": "empty mask",
+    "s1055": "organ truncated by the field of view",
+    "s1365": "empty mask",
+    "s1145": "empty mask",
+    "s0612": "empty mask",
+    "s1099": "empty mask",
+    "s0191": "partial brain (0 mL)"
+   }
+  }
+ }
+}
