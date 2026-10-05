@@ -1,0 +1,280 @@
+{
+ "settings": {
+  "ckpts": "epoch300",
+  "trained_on": 140,
+  "n_fit": 250,
+  "n_cal": 250,
+  "n_test": 0,
+  "n_lesion": 30,
+  "n_paper": 30,
+  "per_subject": 30000,
+  "sigma": 4.0,
+  "denoise": 2.0,
+  "q": 0.05,
+  "alpha": 0.05
+ },
+ "n": {
+  "fit": 250,
+  "cal": 250,
+  "test": 226
+ },
+ "ckpt": {
+  "epoch300": {
+   "fit_median_Q": {
+    "raw": 0.0894550234079361,
+    "dn": 0.236831933259964
+   },
+   "threshold": {
+    "Q-raw": 153.0,
+    "Q-dn": 0.0,
+    "D-dn": 0.0,
+    "Q-dn-global": 0.0
+   },
+   "cal_max_median": {
+    "Q-raw": 0.0,
+    "Q-dn": 0.0,
+    "D-dn": 0.0,
+    "Q-dn-global": 0.0
+   },
+   "fwer": {
+    "Q-raw": 0.05309734513274336,
+    "Q-dn": 0.03982300884955752,
+    "D-dn": 0.0,
+    "Q-dn-global": 0.0,
+    "paper-null": 1.0
+   },
+   "fwer_n": {
+    "paper-null": 30,
+    "others": 226
+   },
+   "paper_null_flagged_frac": 0.9999952687497603,
+   "lesions": {
+    "r6_d-0.1": {
+     "n": 29,
+     "reproduced": 0.0005517776610196475,
+     "dpsnr": 0.00011069199134563578,
+     "Q-raw": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": 4.147410358565737
+     },
+     "Q-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "D-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "Q-dn-global": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     }
+    },
+    "r6_d-0.2": {
+     "n": 29,
+     "reproduced": 0.0005005963268621568,
+     "dpsnr": 5.1662839692214436e-05,
+     "Q-raw": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": 4.139442231075697
+     },
+     "Q-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "D-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "Q-dn-global": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     }
+    },
+    "r6_d-0.3": {
+     "n": 29,
+     "reproduced": 0.0005064335386248723,
+     "dpsnr": -0.00014393905113483299,
+     "Q-raw": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": 4.131474103585657
+     },
+     "Q-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "D-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "Q-dn-global": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     }
+    },
+    "r10_d-0.1": {
+     "n": 29,
+     "reproduced": 0.0038327991827953093,
+     "dpsnr": 0.0010193134176320043,
+     "Q-raw": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": 1.019588638589618
+     },
+     "Q-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "D-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "Q-dn-global": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     }
+    },
+    "r10_d-0.2": {
+     "n": 29,
+     "reproduced": 0.0038136428075035683,
+     "dpsnr": 0.0014826347087991648,
+     "Q-raw": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": 1.0264446620959844
+     },
+     "Q-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "D-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "Q-dn-global": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     }
+    },
+    "r10_d-0.3": {
+     "n": 29,
+     "reproduced": 0.0037041444834201307,
+     "dpsnr": 0.0011124775327485182,
+     "Q-raw": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": 1.0381978452497551
+     },
+     "Q-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "D-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "Q-dn-global": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     }
+    },
+    "r15_d-0.1": {
+     "n": 27,
+     "reproduced": 0.011415095870486565,
+     "dpsnr": 0.0027941597832573783,
+     "Q-raw": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": 0.2937918974060041
+     },
+     "Q-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "D-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "Q-dn-global": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     }
+    },
+    "r15_d-0.2": {
+     "n": 27,
+     "reproduced": 0.010915199812087748,
+     "dpsnr": 0.0033459839997468173,
+     "Q-raw": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": 0.29408335762168464
+     },
+     "Q-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "D-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "Q-dn-global": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     }
+    },
+    "r15_d-0.3": {
+     "n": 27,
+     "reproduced": 0.010101397780494558,
+     "dpsnr": 0.0012938181559244792,
+     "Q-raw": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": 0.2704750801515593
+     },
+     "Q-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "D-dn": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     },
+     "Q-dn-global": {
+      "detected": 0.0,
+      "dice": 0.0,
+      "ratio": NaN
+     }
+    }
+   }
+  }
+ }
+}
