@@ -1,0 +1,17 @@
+\section{Conclusion}
+
+We presented \Qs, a voxel-wise quality map for 3D medical image synthesis
+that reports an explicit anomaly set with a stated error level. A window in
+millimetres restricted to the organ, deformation-tolerant matching, and a
+Monte-Carlo null calibrated by leave-one-out empirical p-values and
+permutation cluster-extent inference give a finite-sample bound on the
+probability of reporting any false cluster, which held at
+\CluFwerRange{} on 90 organs where the parametric calibration it replaces
+reached \PubFwerRange. For real synthesis output, \QG{} learns its null from
+the generator's errors on unseen patients and keeps a patient-level
+guarantee where a corruption-model null flags all tissue. We regard the
+calibration apparatus, rather than the similarity measure, as the
+transferable contribution: any voxel-wise fidelity statistic can be
+equipped with it, and every coloured voxel then carries a stated error rate.
+Code, data splits, trained weights and every result are available from the
+authors' repository.
