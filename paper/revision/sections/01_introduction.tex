@@ -1,0 +1,74 @@
+\section{Introduction}
+
+\IEEEPARstart{T}{hree-dimensional} medical images underpin organ
+classification, lesion segmentation and anomaly detection, yet their
+availability is limited by privacy regulation and acquisition cost.
+Generative models that synthesize additional volumes are a natural response:
+3D-native adversarial networks such as HA-GAN~\cite{sun2022hagan} and
+3D-DGGAN~\cite{kim2024dggan} model volumetric structure directly, and latent
+and wavelet diffusion models~\cite{zhu2023makeavolume,wang2024meddiffusion,guo2025maisi,friedrich2024wdm}
+now reach higher resolution still.
+
+How such models are judged has changed far less. 3D-DGGAN, for instance, is
+evaluated with Maximum Mean Discrepancy (MMD)~\cite{gretton2012mmd}, Fr\'echet
+Inception Distance (FID)~\cite{heusel2017fid}, LPIPS~\cite{zhang2018lpips} and
+PSNR, each of which reduces fidelity to one number per model or per volume.
+These metrics are increasingly questioned for medical data: no-reference
+metrics correlate poorly with downstream suitability~\cite{deo2025metrics},
+and FID inherits natural-image features and class
+biases~\cite{kynkaanniemi2023imagenet,stein2023flaws}. Above all, a scalar
+cannot localize: a volume with a high PSNR may still contain a small,
+clinically relevant region that is poorly synthesized.
+
+A voxel-wise similarity map, such as a sliding-window SSIM~\cite{wang2004ssim}
+map between a generated volume and a reference, is the natural remedy, and
+it has three defects. It is \emph{uncalibrated}: the map has no reference
+distribution, so no level separates a finding from ordinary local variation,
+and the map is rendered as colour over the whole organ. It \emph{presumes
+alignment}: a generated volume is not in voxel correspondence with any real
+one, so a sub-millimetre displacement is reported as a fidelity failure. And
+it \emph{ignores geometry}: a cubic window in voxels is anisotropic whenever
+the scan is, and at the organ surface it averages tissue from outside the
+organ into the estimate.
+
+Statistical maps in neuroimaging have long been thresholded with explicit
+error control, by false-discovery-rate selection~\cite{benjamini1995fdr,genovese2002fdr}
+and by cluster-extent inference with random-field~\cite{worsley1996rft} or
+permutation~\cite{nichols2002permutation,hayasaka2003cluster} thresholds.
+That experience also carries a warning: cluster inference that leans on
+parametric assumptions can inflate false positives far beyond the nominal
+level~\cite{eklund2016cluster}. We find the same failure here. Referring
+standardized similarity scores to a normal distribution, or setting the
+cluster threshold from a handful of null maps, reports false clusters in a
+large fraction of volumes that contain no anomaly at all.
+
+This paper makes voxel-wise quality mapping both calibrated and usable on
+real synthesis output. Its contributions are:
+\begin{itemize}
+\item \textbf{\Qs}, which combines a mask-restricted window in millimetres,
+deformation-tolerant matching that removes the alignment requirement and
+returns a displacement field, and a Monte-Carlo null with leave-one-out
+empirical p-values and permutation cluster-extent inference. The probability
+of reporting any false cluster is at most $\alpha$ in finite samples
+(Proposition~\ref{prop:fwer}); a two-stage detector then resolves the extent
+of each detected cluster at a finer scale (Section~\ref{sec:method}).
+\item \textbf{\QG}, a null learned from a trained generator's own errors on
+patients it never saw, calibrated by split conformal
+inference~\cite{vovk2005alrw,lei2018conformal}, which makes \Qs{} applicable
+to real synthesis output, where any hand-made corruption null fails.
+\item A \textbf{multi-organ validation} on 90 CT organs (30 livers, spines and
+brains) with exact ground truth: false-cluster rates on lesion-free volumes,
+detection and extent over lesion size and contrast, robustness to elastic
+misalignment, and comparisons with parametric, voxel-level and
+intensity-difference alternatives, all with confidence intervals
+(Sections~\ref{sec:setup} and~\ref{sec:results}).
+\item An \textbf{application to trained generators}: a 3D-DGGAN
+reimplementation trained on TotalSegmentator CT, evaluated on held-out
+patients and analysed with \QG, which quantifies the smallest synthesis
+failure each generator allows to be localized.
+\item Two \textbf{negative results} with practical consequences: a
+finite-sample confidence bound on local SSIM, though well motivated, cannot
+change a per-voxel standardized score (Proposition~\ref{prop:m4}); and raw
+local SSIM has a noise ceiling on CT that makes pre-smoothing necessary when
+the reference is a real scan.
+\end{itemize}
