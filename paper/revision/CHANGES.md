@@ -20,11 +20,12 @@ their studies finish.
    range 0.9–11.6%), so one subject's rate can be well above 5% while the
    average holds. The brain estimate from one null set per subject (8.0%) is
    what prompted a replication on every organ: four more independent null sets
-   per subject (1,500 volumes per organ). Over five sets, brain: Q\* 4.7%
-   [3.6, 5.9], published rule 11.6%; spine: Q\* 4.1% [3.0, 5.3], published
-   rule 12.7%. The false clusters per null set follow the beta-binomial law
-   (χ² p = 0.78 brain, 0.27 spine) and subjects differ no more than
-   reshuffled null sets (permutation p = 0.49, 0.47). Liver *pending*.
+   per subject (1,500 volumes per organ). Over five sets, Q\* reported a
+   false cluster in 5.1% [3.7, 6.4] (liver), 4.1% [3.0, 5.2] (spine) and
+   4.7% [3.6, 5.8] (brain) of volumes; the published rule in 9.8%, 12.7% and
+   11.6%. The false clusters per null set follow the beta-binomial law
+   (χ² p = 0.37, 0.27, 0.78) and subjects differ no more than reshuffled
+   null sets (permutation p = 0.21, 0.46, 0.50).
 3. **Clusters are formed at a fixed level.** BH-formed clusters made the
    extent threshold 0 under the null (median over 30 livers), and with a
    lesion present they reported false clusters away from it in 57–83% of
