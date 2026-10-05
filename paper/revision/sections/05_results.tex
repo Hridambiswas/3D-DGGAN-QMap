@@ -120,9 +120,12 @@ did not improve Dice over \Qs{} at 2.5\,mm. For these lesions, which only
 offset intensity, local SSIM was the weaker statistic: \Qs{} at 4\,mm
 detected \QDetAll{} of them with mean Dice \QDiceAll, the local difference
 $S_\Delta$ \DiffDetAll{} with \DiffDiceAll, and their calibrated combination
-\CombDetAll{} with \CombDiceAll. On anomaly-free volumes, $S_\Delta$ and
-the combination reported a false cluster in \DiffFwerRange{} and
-\CombFwerRange{} of volumes.
+\CombDetAll{} with \CombDiceAll. The combination detected more lesions and
+delineated them better than SSIM alone on every organ (Wilcoxon \CombVsQP{}
+on per-subject detection and Dice), and as many as $S_\Delta$ alone, at a
+cost in Dice only on spine (median \CombDiceCostSpine). On anomaly-free
+volumes, $S_\Delta$ and the combination reported a false cluster in
+\DiffFwerRange{} and \CombFwerRange{} of volumes.
 
 \begin{table*}[t]
 \caption{Detection over nine lesion configurations ($r\in\{4,6,10\}$\,mm,
