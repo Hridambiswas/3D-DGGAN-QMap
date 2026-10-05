@@ -1,0 +1,31 @@
+\begin{abstract}
+Scalar fidelity metrics such as MMD, FID, LPIPS and PSNR rank generative
+models of 3D medical images but cannot say where a synthetic volume fails.
+Voxel-wise similarity maps can, but they carry no error control, presume a
+voxel correspondence that generated volumes do not have, and mix tissue
+across organ boundaries. We present \Qs, a quality-mapping framework that
+reports an explicit anomaly set with a stated error level. \Qs{} computes a
+local structural similarity in a Gaussian window defined in millimetres and
+restricted to the organ, maximizes it over displacements below a physical
+tolerance, and calibrates it against a Monte-Carlo null using leave-one-out
+empirical p-values and permutation cluster-extent inference, which bounds
+the probability of reporting any false cluster at $\alpha$ in finite samples.
+A two-stage detector localizes at a coarse scale and resolves extent at a
+fine one. For real synthesis output we add \QG, a null learned from the
+generator's own errors on unseen patients and calibrated by split conformal
+inference. On 90 organs from TotalSegmentator CT (30 livers, spines and
+brains), the parametric calibration used by earlier voxel-wise maps reported
+a false cluster in \PubFwerRange{} of lesion-free volumes, whereas \Qs{} held
+\CluFwerRange{} at a nominal 5\%. \Qs{} detected \TsDetAll{} of synthetic
+lesions with mean Dice \TsDiceAll{}, recovered lesions under a 2\,mm elastic
+warp that defeats alignment-dependent maps, and recovered the applied
+displacement field (median error \DispAngle{}$^\circ$). On a 3D-DGGAN
+reimplementation trained on TotalSegmentator, a corruption-model null
+flagged \PubFlagged{} of tissue on lesion-free reconstructions, while \QG{}
+kept a patient-level false-cluster rate of \QgFwer{} and quantified the
+smallest failure each generator allows to be localized.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Generative models, medical image synthesis, image quality assessment, anomaly localization, false discovery rate, permutation inference, conformal inference, structural similarity.
+\end{IEEEkeywords}
