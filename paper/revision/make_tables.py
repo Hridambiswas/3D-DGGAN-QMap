@@ -213,7 +213,8 @@ def table_generators():
 
 GEN_STUDIES = [("r2_liver_adam", "Liver, Adam (783 vol.)"), ("v1_liver", "Liver, first run (140 vol.)"),
                ("r2_spine_adam", "Spine, Adam (600 vol.)"), ("r2_brain_rmsprop_half", "Brain, RMSprop (52 vol.)")]
-QG_METHOD = "S-sym"
+QG_METHOD = "D-gen"        # omission test (generator context)
+QG_COMMISSION = "D-ref"    # commission test (reference context)
 
 
 def generator_studies():
@@ -236,21 +237,23 @@ def table_qstarg(G):
     for tag, (label, r) in G.items():
         pts = r["patients"]
         n = len(pts)
-        k = sum(p["null"][QG_METHOD]["any"] for p in pts)
+        cells = [str(n)]
+        for m in (QG_METHOD, QG_COMMISSION):
+            k = sum(p["null"][m]["any"] for p in pts)
+            cells.append(f"{pct(k / n, 1)} {ci(cp(k, n))}")
         pub = [p["null"]["published"] for p in pts if "published" in p["null"]]
-        cells = [str(n), f"{pct(k / n, 1)} {ci(cp(k, n))}",
-                 (f"{pct(np.mean([x['any'] for x in pub]))} ({pct(np.mean([x['frac'] for x in pub]))})"
-                  if pub else "--")]
-        for kind in ("omission_r15_d0.3", "omission_r15_d0.5", "commission_r15_d0.5",
-                     "commission_r15_d0.8", "flattening_r20"):
-            d, m = detection_rate(pts, kind, QG_METHOD)
-            cells.append("--" if not m else pct(d))
+        cells.append(f"{pct(np.mean([x['frac'] for x in pub]))}" if pub else "--")
+        for kind, m in (("omission_r10_d0.5", QG_METHOD), ("omission_r15_d0.3", QG_METHOD),
+                        ("omission_r15_d0.5", QG_METHOD), ("commission_r15_d0.5", QG_COMMISSION),
+                        ("commission_r15_d0.8", QG_COMMISSION)):
+            d, k_ = detection_rate(pts, kind, m)
+            cells.append("--" if not k_ else pct(d))
         rows.append(f"{label} & " + " & ".join(cells) + r" \\")
     write("qstarg", "\n".join([
-        r"\begin{tabular}{@{}lccccccccc@{}}", r"\toprule",
-        r" & unseen & false cluster, & published & \multicolumn{2}{c}{omission (\%)} & \multicolumn{2}{c}{commission (\%)} & flat. (\%) \\",
-        r"\cmidrule(lr){5-6}\cmidrule(lr){7-8}\cmidrule(l){9-9}",
-        r"generator & patients & \QG{} (\%) & null (\% tissue) & 0.3 & 0.5 & 0.5 & 0.8 & 20\,mm \\",
+        r"\begin{tabular}{@{}lcccccccccc@{}}", r"\toprule",
+        r" & & \multicolumn{2}{c}{false cluster (\%)} & published & \multicolumn{3}{c}{omission found (\%)} & \multicolumn{2}{c}{commission (\%)} \\",
+        r"\cmidrule(lr){3-4}\cmidrule(lr){6-8}\cmidrule(l){9-10}",
+        r"generator & $n$ & omission & commission & null (\% R) & 10/0.5 & 15/0.3 & 15/0.5 & 15/0.5 & 15/0.8 \\",
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
