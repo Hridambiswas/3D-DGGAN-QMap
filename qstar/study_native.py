@@ -159,11 +159,13 @@ class LooNull:
     leave-one-out maps, and the p-value rules built on them."""
 
     def __init__(self, maps, mask, strata=None, smooth_vox=2.0):
+        """maps: full volumes, or their organ voxels (v[mask]), which keeps
+        large crops within GPU memory."""
         self.mask = mask
         m = mask.float()
         self.sv = smooth_vox
         self.den = blur(m, smooth_vox, (1, 1, 1)).clamp_min(1e-12)
-        Y = torch.stack([v[mask] for v in maps])
+        Y = torch.stack([v[mask] if v.dim() == 3 else v for v in maps])
         self.N = N = len(Y)
         self.mu = Y.mean(0)
         self.sd = self._smooth(Y.var(0, unbiased=True)).sqrt().clamp_min(1e-8)
@@ -186,7 +188,8 @@ class LooNull:
         return (blur(vol, self.sv, (1, 1, 1)) / self.den)[self.mask]
 
     def z(self, smap):
-        return (smap[self.mask] - self.mu) / self.sd
+        v = smap[self.mask] if smap.dim() == 3 else smap
+        return (v - self.mu) / self.sd
 
     @staticmethod
     def _rank_p(z, sorted_null):
@@ -643,8 +646,8 @@ def study_combined(a):
         S, Sd = [], []
         for _ in range(N_NULL):
             v = draw(ref, sp, gen)
-            S.append(-win.q(v))
-            Sd.append((win.avg(v) - win.mr).abs())
+            S.append(-win.q(v)[mask])
+            Sd.append((win.avg(v) - win.mr).abs()[mask])
         null, nulld = LooNull(S, mask), LooNull(Sd, mask)
         rq, rd = Rules(null, cl, need=("clu",)), Rules(nulld, cl, need=("clu",))
         mx = MaxRule((null, nulld), cl)
@@ -726,8 +729,8 @@ def study_structure(a):
         for _ in range(N_NULL):
             v = draw(ref, sp, gen)
             for s in SIGMAS:
-                S[s].append(-wins[s].q(v))
-            Sd.append((wins[4.0].avg(v) - wins[4.0].mr).abs())
+                S[s].append(-wins[s].q(v)[mask])
+            Sd.append((wins[4.0].avg(v) - wins[4.0].mr).abs()[mask])
         nulls = {s: LooNull(S[s], mask) for s in SIGMAS}
         rules = {s: Rules(nulls[s], cl, need=("clu",)) for s in SIGMAS}
         nulld = LooNull(Sd, mask)
@@ -790,8 +793,8 @@ def study_replication(a):
             S, S4 = [], []
             for _ in range(N_NULL + a.tests):
                 q = win.q_tau(draw(ref, sp, gen), 0.0)[0]
-                S.append(-q)
-                S4.append(-win.upper(q))
+                S.append(-q[mask])
+                S4.append(-win.upper(q)[mask])
             null, null4 = LooNull(S[:N_NULL], mask), LooNull(S4[:N_NULL], mask)
             ru, ru4 = Rules(null, cl, need=("clu", "max")), Rules(null4, cl, need=("pub",))
             hits = {"cluster": [], "maxstat": [], "published": []}
