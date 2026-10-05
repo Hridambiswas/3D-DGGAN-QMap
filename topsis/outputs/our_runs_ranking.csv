@@ -1,0 +1,7 @@
+organ,run,held-out SSIM,in-body MAE,PSNR,train-val gap,sample hist W1,closeness,rank
+liver,first run (v1),0.1433,0.2088,12.7112,5.5107,0.0144,0.0,3
+liver,r2 RMSprop,0.2071,0.1827,13.9782,3.472,0.0128,0.6697,2
+liver,r2 Adam,0.2249,0.1779,14.0126,4.3546,0.0094,0.7728,1
+brain,first run (v1),0.3748,0.0867,22.4128,4.0951,0.0074,0.377,2
+brain,r2 Adam,0.4013,0.0879,22.6246,5.075,0.0064,0.3142,3
+brain,r2 RMSprop,0.4066,0.0828,23.0704,3.6369,0.0052,1.0,1
