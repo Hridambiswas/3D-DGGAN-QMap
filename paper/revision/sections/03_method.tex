@@ -182,8 +182,10 @@ construction over window widths gives a calibrated scale-space maximum.
 \subsection{\QG: A Null for Real Generator Output}\label{sec:qg}
 A corruption model is a stand-in for imperfect synthesis; a trained
 generator's normal errors are neither smoothing, noise nor warping. For a
-reference $x$ and its reconstruction $r=G(E(x))$, \QG{} therefore learns the
-null from the generator itself, on patients it never saw. Both volumes are
+reference $x$ and the generator's output $\hat x$ for it (a reconstruction
+$G(E(x))$, or a volume generated from $x$'s anatomy), \QG{} therefore learns
+the null from the generator itself, on patients outside its training set
+where that can be ensured. Both volumes are
 first smoothed at 2\,mm, because no generator reproduces a scan's noise
 realization (Section~\ref{sec:res-generators}). The score is the log
 absolute difference of local means, $D(x)=\log|\mu_r(x)-\mu_g(x)|$, which
