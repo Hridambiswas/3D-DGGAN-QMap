@@ -184,22 +184,14 @@ def supp_qstarg():
         label += f", {r[1:]}\\,mm" + (f", {d[0][1:]}" if d else "")
         cells = []
         for tag, (_, res) in G.items():
-            pts = [p for p in res["patients"] if kind in p["failures"]]
-            if not pts:
-                cells += ["--"] * 3
-                continue
-            f = [p["failures"][kind] for p in pts]
+            f = [p["failures"][kind] for p in res["patients"] if kind in p["failures"]]
             m = mt.QG_COMMISSION if k == "commission" else mt.QG_METHOD
-            dp = float(np.mean([x["dpsnr"] for x in f]))
-            cells += [pct(np.mean([x[m]["det"] for x in f])), pct(np.mean([x["Q-dn"]["det"] for x in f])),
-                      "0.000" if abs(dp) < 5e-4 else f"{dp:+.3f}"]
+            cells.append(pct(np.mean([x[m]["det"] for x in f])) if f else "--")
         rows.append(f"{label} & " + " & ".join(cells) + r" \\")
-    names = [lab for lab, _ in G.values()]
+    names = [lab.replace(", ", r"\\") for lab, _ in G.values()]
     write("supp_qstarg", "\n".join([
-        r"\begin{tabular}{@{}l" + "ccc" * len(G) + "@{}}", r"\toprule",
-        " & " + " & ".join(rf"\multicolumn{{3}}{{c}}{{{n}}}" for n in names) + r" \\",
-        "".join(rf"\cmidrule(lr){{{2 + 3 * i}-{4 + 3 * i}}}" for i in range(len(G))),
-        "failure & " + " & ".join([r"test\,\% & $Q$\,\% & $\Delta$PSNR"] * len(G)) + r" \\",
+        r"\begin{tabular}{@{}l" + "c" * len(G) + "@{}}", r"\toprule",
+        "failure & " + " & ".join(rf"\makecell{{{n}}}" for n in names) + r" \\",
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
