@@ -189,10 +189,9 @@ On the liver generator's reconstructions of unseen patients, the
 corruption-model null flagged \PubFlagged{} of the analysed tissue in every
 patient (Table~\ref{tab:qstarg}). \QG's omission and
 commission tests reported a false cluster for \QgFwer{} and \QgFwerRef{} of
-lesion-free patients. Each test's threshold depends on its calibration set,
-so one assignment of patients to fit, calibration and test gives a noisy
-rate; over 20 random assignments the two tests averaged \QgRepFwerAdam{} and
-\QgRepFwerRefAdam. The generator kept almost none of an inserted lesion
+lesion-free patients in this assignment of patients to fit, calibration and
+test, and \QgRepFwerAdam{} and \QgRepFwerRefAdam{} averaged over 20 random
+assignments. The generator kept almost none of an inserted lesion
 (\QgKept{} of its contrast for a 15\,mm lesion), and erasing it moved PSNR by
 \QgDpsnr\,dB. The omission test localized \QgOmit{} of 15\,mm erasures at the
 strongest contrast and \QgOmitThree{} at 96\,HU; the commission test found
@@ -216,8 +215,10 @@ the tests localized \QgOmitMaisiA{} of 15\,mm and \QgOmitTenMaisiA{} of
 10\,mm omissions at the strongest contrast (our liver generator: \QgOmit{}
 and \QgOmitTenAdam) and \QgCommitTenMaisiA{} of 10\,mm commissions
 (\QgCommitTenAdam); 6\,mm failures stayed within its normal error
-(\QgOmitSixMaisiA). Across all generators and both tests, the false-cluster
-rate averaged over random assignments lay between \QgRepRange.
+(\QgOmitSixMaisiA). Generated from the patients' labels instead, MAISI's
+output departs from the scan everywhere (liver error \MaisiGenMae{} against
+\MaisiAeMae\,HU), and no injected failure stood out. Over random
+assignments, every test of every generator averaged \QgRepRange.
 
 \begin{table*}[t]
 \caption{\QG{} on unseen patients: share of lesion-free patients with a
