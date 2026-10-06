@@ -43,7 +43,9 @@ bounded by the generator: localizing a failure requires the failure to stand
 out from the generator's normal error, which for our liver generator is
 \GenLiverMae\,HU in-body; with MAISI's autoencoder, whose error is several
 times smaller, the same tests localized 10\,mm failures and nearly twice as
-many 15\,mm ones. \QG{} makes that bound
+many 15\,mm ones. The reference must be what the output is meant to
+reproduce: MAISI generating from labels follows the patient's anatomy but
+not its scan, and against the scan no failure stood out. \QG{} makes that bound
 explicit, as the smallest failure each generator allows to be localized, and
 it shows how little a global metric reacts: erasing a 15\,mm lesion moved
 PSNR by \QgDpsnr\,dB.
