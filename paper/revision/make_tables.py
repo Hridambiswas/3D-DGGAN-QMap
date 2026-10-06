@@ -75,7 +75,7 @@ def table_geometry(S, noise):
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
-RULES = [("published", r"published (param.\ $p$)"),
+RULES = [("published", r"parametric rule"),
          ("corrected", r"BH clusters, corrected"),
          ("bh_only", r"BH only"),
          ("maxstat", r"voxel max-statistic"),
@@ -159,7 +159,7 @@ def table_exceedance(S):
 
 DETECTORS = [("q*_2.5mm", r"\Qs, $\sigma=2.5$\,mm"), ("q*_4mm", r"\Qs, $\sigma=4$\,mm"),
              ("q*_6mm", r"\Qs, $\sigma=6$\,mm"), ("scale_space_max", "scale-space maximum"),
-             ("two_stage", "coarse-to-fine (6/2.5\\,mm)"), ("published_4mm", "published rule, 4\\,mm"),
+             ("two_stage", "coarse-to-fine (6/2.5\\,mm)"), ("published_4mm", "parametric rule, 4\\,mm"),
              ("bh_extent_4mm", "BH-formed clusters, 4\\,mm"), ("bh_only_4mm", "BH only, 4\\,mm"),
              ("maxstat_4mm", "voxel max-statistic, 4\\,mm"), ("difference_4mm", r"local difference $S_\Delta$, 4\,mm"),
              ("combined_4mm", r"\textbf{\Qs{} with $S_\Delta$, 4\,mm}")]
@@ -218,7 +218,7 @@ def table_structure(S):
         f"failure & {head} \\\\", r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
-MIS = [("published_warpfree_tau0", r"published, warp-free null, $\tau=0$"),
+MIS = [("published_warpfree_tau0", r"parametric, warp-free null, $\tau=0$"),
        ("warpfree_tau0", r"\Qs{} rule, warp-free null, $\tau=0$"),
        ("matched_tau0", r"\Qs{} rule, matched null, $\tau=0$"),
        ("matched_tau3", r"\textbf{\Qs, matched null, $\tau=3$\,mm}")]
@@ -314,7 +314,7 @@ def table_qstarg(G):
     write("qstarg", "\n".join([
         r"\setlength{\tabcolsep}{4pt}",
         r"\begin{tabular}{@{}lcccccccccc@{}}", r"\toprule",
-        r" & & \multicolumn{2}{c}{false cluster (\%)} & published & \multicolumn{3}{c}{omission found (\%)} & \multicolumn{2}{c}{commission (\%)} \\",
+        r" & & \multicolumn{2}{c}{false cluster (\%)} & corruption & \multicolumn{3}{c}{omission found (\%)} & \multicolumn{2}{c}{commission (\%)} \\",
         r"\cmidrule(lr){3-4}\cmidrule(lr){6-8}\cmidrule(l){9-10}",
         r"generator & $n$ & omission & commission & null (\% R) & 10/0.5 & 15/0.3 & 15/0.5 & 15/0.5 & 15/0.8 \\",
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
