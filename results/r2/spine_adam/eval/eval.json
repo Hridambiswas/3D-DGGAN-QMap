@@ -1,0 +1,200 @@
+{
+ "organ": "spine",
+ "run_dir": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\spine_adam",
+ "n_train": 600,
+ "n_val": 117,
+ "ckpt": {
+  "ep50": {
+   "epoch": 50,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\spine_adam\\spine_epoch50.pt",
+   "val": {
+    "mae": 0.03362399712204933,
+    "mae_fg": 0.07086838036775589,
+    "psnr": 23.353052139282227,
+    "ssim_fg": 0.3463054597377777
+   },
+   "val_sd": {
+    "mae": 0.014687947928905487,
+    "mae_fg": 0.018008146435022354,
+    "psnr": 2.679253339767456,
+    "ssim_fg": 0.07198882848024368
+   },
+   "train": {
+    "mae": 0.022662291303277016,
+    "mae_fg": 0.05170233175158501,
+    "psnr": 25.771963119506836,
+    "ssim_fg": 0.5053093433380127
+   }
+  },
+  "ep100": {
+   "epoch": 100,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\spine_adam\\spine_epoch100.pt",
+   "val": {
+    "mae": 0.03378850221633911,
+    "mae_fg": 0.07115825265645981,
+    "psnr": 23.297666549682617,
+    "ssim_fg": 0.3495578467845917
+   },
+   "val_sd": {
+    "mae": 0.01468560378998518,
+    "mae_fg": 0.018040748313069344,
+    "psnr": 2.666246175765991,
+    "ssim_fg": 0.073915496468544
+   },
+   "train": {
+    "mae": 0.02028702385723591,
+    "mae_fg": 0.047108739614486694,
+    "psnr": 26.572303771972656,
+    "ssim_fg": 0.5679006576538086
+   }
+  },
+  "ep150": {
+   "epoch": 150,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\spine_adam\\spine_epoch150.pt",
+   "val": {
+    "mae": 0.03392772376537323,
+    "mae_fg": 0.07144000381231308,
+    "psnr": 23.247821807861328,
+    "ssim_fg": 0.3495320975780487
+   },
+   "val_sd": {
+    "mae": 0.014619903638958931,
+    "mae_fg": 0.0179511196911335,
+    "psnr": 2.642418384552002,
+    "ssim_fg": 0.07477597147226334
+   },
+   "train": {
+    "mae": 0.019111784175038338,
+    "mae_fg": 0.04483545199036598,
+    "psnr": 26.98453712463379,
+    "ssim_fg": 0.5984993577003479
+   }
+  },
+  "ep200": {
+   "epoch": 200,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\spine_adam\\spine_epoch200.pt",
+   "val": {
+    "mae": 0.03407733887434006,
+    "mae_fg": 0.07169680297374725,
+    "psnr": 23.21019172668457,
+    "ssim_fg": 0.3489401042461395
+   },
+   "val_sd": {
+    "mae": 0.014632738195359707,
+    "mae_fg": 0.017926307395100594,
+    "psnr": 2.6297755241394043,
+    "ssim_fg": 0.07554962486028671
+   },
+   "train": {
+    "mae": 0.01845056377351284,
+    "mae_fg": 0.0435849130153656,
+    "psnr": 27.22991943359375,
+    "ssim_fg": 0.6165189743041992
+   }
+  },
+  "ep250": {
+   "epoch": 250,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\spine_adam\\spine_epoch250.pt",
+   "val": {
+    "mae": 0.034200865775346756,
+    "mae_fg": 0.07192406058311462,
+    "psnr": 23.1816349029541,
+    "ssim_fg": 0.348328173160553
+   },
+   "val_sd": {
+    "mae": 0.01470778789371252,
+    "mae_fg": 0.017945341765880585,
+    "psnr": 2.628385543823242,
+    "ssim_fg": 0.0761243999004364
+   },
+   "train": {
+    "mae": 0.017999138683080673,
+    "mae_fg": 0.04269509017467499,
+    "psnr": 27.402307510375977,
+    "ssim_fg": 0.6275177597999573
+   }
+  },
+  "best": {
+   "epoch": 81,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\spine_adam\\spine_best.pt",
+   "val": {
+    "mae": 0.03422292321920395,
+    "mae_fg": 0.07072879374027252,
+    "psnr": 23.26850700378418,
+    "ssim_fg": 0.35477590560913086
+   },
+   "val_sd": {
+    "mae": 0.01448822021484375,
+    "mae_fg": 0.017649635672569275,
+    "psnr": 2.603609323501587,
+    "ssim_fg": 0.07388726621866226
+   },
+   "train": {
+    "mae": 0.022040007635951042,
+    "mae_fg": 0.04964631423354149,
+    "psnr": 26.115041732788086,
+    "ssim_fg": 0.5426755547523499
+   }
+  },
+  "latest": {
+   "epoch": 250,
+   "path": "C:\\Users\\KIIT\\Desktop\\QStar_DGGAN_Training\\QStar_DGGAN_Training\\runs_r2\\spine_adam\\spine_latest.pt",
+   "val": {
+    "mae": 0.034200865775346756,
+    "mae_fg": 0.07192406058311462,
+    "psnr": 23.1816349029541,
+    "ssim_fg": 0.348328173160553
+   },
+   "val_sd": {
+    "mae": 0.014707786962389946,
+    "mae_fg": 0.017945339903235435,
+    "psnr": 2.628385543823242,
+    "ssim_fg": 0.076124407351017
+   },
+   "train": {
+    "mae": 0.017999138683080673,
+    "mae_fg": 0.04269509017467499,
+    "psnr": 27.402307510375977,
+    "ssim_fg": 0.6275177597999573
+   }
+  }
+ },
+ "baseline_mean": {
+  "mae": 0.05918807536363602,
+  "mae_fg": 0.08076167106628418,
+  "psnr": 21.402040481567383,
+  "ssim_fg": 0.27660515904426575
+ },
+ "baseline_nn": {
+  "mae": 0.04109038785099983,
+  "mae_fg": 0.08699451386928558,
+  "psnr": 21.525480270385742,
+  "ssim_fg": 0.2490663379430771
+ },
+ "selected": "best",
+ "frac_beats_nn": {
+  "mae_fg": 0.9658119658119658,
+  "ssim_fg": 0.9743589743589743
+ },
+ "frac_beats_mean": {
+  "mae_fg": 0.8034188034188035,
+  "ssim_fg": 0.9487179487179487
+ },
+ "samples": {
+  "generated": {
+   "hist_w1": 0.011022377759218216,
+   "mmd2_vs_val": 0.010234713554382324,
+   "diversity": 0.06895796301954936,
+   "nn_train_mean": 0.0376155124977231
+  },
+  "real_train_reference": {
+   "hist_w1": 0.004894421901553869,
+   "mmd2_vs_val": -0.0002397298812866211,
+   "diversity": 0.0724995760772858
+  },
+  "real_val": {
+   "diversity": 0.07191883957374,
+   "nn_train_mean": 0.04109038465903101
+  }
+ }
+}
