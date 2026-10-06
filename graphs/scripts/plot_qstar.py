@@ -31,7 +31,7 @@ NATIVE = os.path.join(ROOT, "qstar", "results", "native")
 OUT = os.path.join(ROOT, "graphs", "qstar")
 RULES = [("cluster", "Q* (cluster rule)"), ("maxstat", "voxel max-statistic"),
          ("corrected", "BH-formed, corrected"), ("bh_only", "BH only"),
-         ("published", "published (6 maps)")]
+         ("published", "parametric (6 maps)")]
 
 
 def summary():
@@ -119,7 +119,7 @@ def fig_subjects():
     xt, xl = [], []
     for j, (o, subj) in enumerate(data.items()):
         n_sets = len(next(iter(subj.values())))
-        for k, (key, color, name) in enumerate((("published", DEEMPH, "published"),
+        for k, (key, color, name) in enumerate((("published", DEEMPH, "parametric"),
                                                 ("cluster", BLUE, "Q*"))):
             v = np.array([np.mean([f for s in sets for f in s[key]]) for sets in subj.values()])
             x = j * 2.6 + k
@@ -138,7 +138,7 @@ def fig_subjects():
     ax.set_ylabel("false-cluster rate per subject")
     ax.yaxis.set_major_formatter(plt.FuncFormatter(lambda v, _: f"{v:.0%}"))
     h, l = ax.get_legend_handles_labels()
-    order = [l.index(n) for n in ("published", "Q*", "exact 5% rule, 90% range", "5% target")]
+    order = [l.index(n) for n in ("parametric", "Q*", "exact 5% rule, 90% range", "5% target")]
     ax.legend([h[i] for i in order], [l[i] for i in order], loc="lower left", bbox_to_anchor=(0, 1.0),
               ncol=2, fontsize=6.5, handletextpad=0.3, columnspacing=1.0, borderaxespad=0.2)
     ax.grid(axis="x", visible=False)
@@ -147,7 +147,7 @@ def fig_subjects():
 
 
 DET = [("q*_4mm", "Q* (SSIM), 4 mm", BLUE), ("difference_4mm", "local difference, 4 mm", ORANGE),
-       ("combined_4mm", "both, calibrated maximum", AQUA), ("published_4mm", "published, 4 mm", DEEMPH)]
+       ("combined_4mm", "both, calibrated maximum", AQUA), ("published_4mm", "parametric, 4 mm", DEEMPH)]
 
 
 def fig_detection(S, metrics=("detection", "dice"), name="detection_by_contrast", paper=False):
@@ -221,7 +221,7 @@ def fig_structure(S):
     save(fig, "structure", OUT)
 
 
-MIS = [("published_warpfree_tau0", "published,\nwarp-free null"), ("warpfree_tau0", "Q* rule,\nwarp-free null"),
+MIS = [("published_warpfree_tau0", "parametric,\nwarp-free null"), ("warpfree_tau0", "Q* rule,\nwarp-free null"),
        ("matched_tau0", "matched null,\nτ = 0"), ("matched_tau3", "matched null,\nτ = 3 mm")]
 
 
