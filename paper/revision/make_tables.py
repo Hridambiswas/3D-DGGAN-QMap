@@ -274,7 +274,8 @@ def table_generators():
 
 
 GEN_STUDIES = [("r2_liver_adam", "Liver, Adam (783 vol.)"), ("v1_liver", "Liver, first run (140 vol.)"),
-               ("r2_spine_adam", "Spine, Adam (600 vol.)"), ("r2_brain_rmsprop_half", "Brain, RMSprop (52 vol.)")]
+               ("r2_spine_adam", "Spine, Adam (600 vol.)"), ("r2_brain_rmsprop_half", "Brain, RMSprop (52 vol.)"),
+               ("maisi_ae", "Liver, MAISI autoencoder"), ("maisi_gen", "Liver, MAISI from labels")]
 QG_METHOD = "D-gen"        # omission test (generator context)
 QG_COMMISSION = "D-ref"    # commission test (reference context)
 
@@ -484,11 +485,16 @@ def more_numbers(N, S, G):
         for k in ("MisWarpfreeRatio", "MisTauDice", "DispWithin", "DispBinds", "MisTauZeroDetRange",
                   "MisTauDetRange", "MisWarpfreeFc", "DispAngleSpine", "DispWithinSpine"):
             N[k] = q
-    for name, folder in (("GenLiverVone", "v1/liver"), ("GenLiverAdam", "r2/liver_adam")):
+    for name, folder in (("GenLiverVone", "v1/liver"), ("GenLiverAdam", "r2/liver_adam"),
+                         ("GenSpineVone", "v1/spine"), ("GenSpineAdam", "r2/spine_adam")):
         e = load(os.path.join(ROOT, "results", *folder.split("/"), "eval", "eval.json"))
         N[name] = f"{e['ckpt'][e['selected']]['val']['ssim_fg']:.3f}" if e else q
-        if e and name == "GenLiverAdam":
-            N["GenLiverBase"] = f"{e['baseline_mean']['ssim_fg']:.3f}"
+        if e and name == "GenSpineVone":
+            N["GenSpineVoneBase"] = f"{e['baseline_mean']['ssim_fg']:.3f}"
+        if e and name in ("GenLiverAdam", "GenSpineAdam"):
+            organ = "Liver" if "Liver" in name else "Spine"
+            N[f"Gen{organ}Base"] = f"{e['baseline_mean']['ssim_fg']:.3f}"
+            N[f"Gen{organ}Mae"] = f"{e['ckpt'][e['selected']]['val']['mae_fg'] * HU[organ.lower()]:.0f}"
     if "r2_liver_adam" in G:
         pts = G["r2_liver_adam"][1]["patients"]
         k = sum(p["null"][QG_COMMISSION]["any"] for p in pts)
@@ -502,19 +508,29 @@ def more_numbers(N, S, G):
     else:
         for k in ("QgFwerRef", "QgOmit", "QgOmitThree", "QgCommit", "QgDpsnr", "QgKept"):
             N[k] = q
-    # the other generators: same tests, for the comparison across generators
-    for tag, name in (("v1_liver", "Vone"), ("r2_brain_rmsprop_half", "Brain"), ("r2_spine_adam", "Spine")):
-        if tag in G:
-            pts = G[tag][1]["patients"]
-            f = lambda kind: [p["failures"][kind] for p in pts if kind in p["failures"]]
-            N[f"QgN{name}"] = str(len(pts))
-            N[f"QgFwer{name}"] = f"{pct(np.mean([p['null'][QG_METHOD]['any'] for p in pts]), 1)}\\%"
-            N[f"QgFwerRef{name}"] = f"{pct(np.mean([p['null'][QG_COMMISSION]['any'] for p in pts]), 1)}\\%"
-            N[f"QgOmit{name}"] = f"{pct(np.mean([r[QG_METHOD]['det'] for r in f('omission_r15_d0.5')]))}\\%"
-            N[f"QgCommit{name}"] = f"{pct(np.mean([r[QG_COMMISSION]['det'] for r in f('commission_r15_d0.8')]))}\\%"
-        else:
-            for k in ("QgN", "QgFwer", "QgFwerRef", "QgOmit", "QgCommit"):
+    # every generator: same tests, for the comparison across generators
+    for tag, name in (("r2_liver_adam", "Adam"), ("v1_liver", "Vone"), ("r2_brain_rmsprop_half", "Brain"),
+                      ("r2_spine_adam", "Spine"), ("maisi_ae", "MaisiA"), ("maisi_gen", "MaisiB")):
+        keys = ("QgN", "QgFwer", "QgFwerRef", "QgOmit", "QgOmitTen", "QgOmitSix", "QgOmitSixThree",
+                "QgCommit", "QgCommitTen", "QgPsnr")
+        if tag not in G:
+            for k in keys:
                 N[f"{k}{name}"] = q
+            continue
+        pts = G[tag][1]["patients"]
+        f = lambda kind: [p["failures"][kind] for p in pts if kind in p["failures"]]
+        det = lambda kind, m: f"{pct(np.mean([r[m]['det'] for r in f(kind)]))}\\%"
+        N[f"QgN{name}"] = str(len(pts))
+        N[f"QgFwer{name}"] = f"{pct(np.mean([p['null'][QG_METHOD]['any'] for p in pts]), 1)}\\%"
+        N[f"QgFwerRef{name}"] = f"{pct(np.mean([p['null'][QG_COMMISSION]['any'] for p in pts]), 1)}\\%"
+        N[f"QgOmit{name}"] = det("omission_r15_d0.5", QG_METHOD)
+        N[f"QgOmitTen{name}"] = det("omission_r10_d0.5", QG_METHOD)
+        N[f"QgOmitSix{name}"] = det("omission_r6_d0.5", QG_METHOD)
+        N[f"QgOmitSixThree{name}"] = det("omission_r6_d0.3", QG_METHOD)
+        N[f"QgCommit{name}"] = det("commission_r15_d0.8", QG_COMMISSION)
+        N[f"QgCommitTen{name}"] = det("commission_r10_d0.5", QG_COMMISSION)
+        N[f"QgPsnr{name}"] = f"{np.median([p['psnr'] for p in pts]):.1f}"
+    N["MaisiN"] = N.get("QgNMaisiA", q)
     for o in ORGANS:
         for k in (f"Pub{TITLE[o]}", f"Clu{TITLE[o]}", f"Surf{TITLE[o]}", f"Neff{TITLE[o]}",
                   f"CluRep{TITLE[o]}", f"PubRep{TITLE[o]}", f"MaxRep{TITLE[o]}"):
