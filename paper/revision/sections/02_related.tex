@@ -2,7 +2,7 @@
 
 \subsection{3D Medical Image Generation}
 Early synthesis applied 2D GANs slice by slice, which struggles with
-inter-slice continuity. 3D-native models followed: 3D-GAN~\cite{wu2016shapes},
+inter-slice continuity. 3D-native models followed:
 $\alpha$-GAN-based brain MRI synthesis~\cite{kwon2019alphagan},
 3D-StyleGAN~\cite{hong2021stylegan3d} and the hierarchical
 HA-GAN~\cite{sun2022hagan}. CT-SGAN~\cite{pesaranghader2021ctsgan} introduced
@@ -31,8 +31,7 @@ Unsupervised anomaly localization compares an image with a learned model of
 normal anatomy to find disease: constrained adversarial
 auto-encoders~\cite{chen2018constrained}, residuals in a GAN latent
 space~\cite{schlegl2019fanogan}, auto-encoder variants~\cite{baur2021autoencoders},
-the MOOD benchmark~\cite{zimmerer2022mood}, and an image-quality-assessment
-view of brain MRI anomaly detection~\cite{pan2024iqa}. Our problem differs
+and the MOOD benchmark~\cite{zimmerer2022mood}. Our problem differs
 in its reference: we compare a generated volume with a reference volume to
 find where \emph{synthesis} failed, and we require an explicit error rate for
 every reported region, which those methods do not provide.
@@ -53,7 +52,7 @@ subjects, and we compute p-values that are never zero~\cite{phipson2010permutati
 \subsection{Conformal Inference}
 Conformal methods turn exchangeable calibration data into finite-sample
 guarantees without distributional
-assumptions~\cite{vovk2005alrw,lei2018conformal,angelopoulos2023gentle};
+assumptions~\cite{vovk2005alrw,lei2018conformal};
 conformal p-values have been used to test for outliers with error
 control~\cite{bates2023outliers}. \QG{} applies split conformal calibration
 at the level of whole patients, so that the guarantee concerns the
