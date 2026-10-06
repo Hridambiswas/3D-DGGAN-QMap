@@ -311,6 +311,23 @@ best checkpoint by validation:
 
 ---
 
+## 2026-10-06 — spine r2 finished; MAISI as an external generator
+
+- Spine r2 (Adam, 600 volumes, 250 epochs) finished overnight in 11.4 h
+  once the GPU was free. Held-out SSIM 0.355 at epoch 81 against 0.277 for
+  the mean training volume (the first run, 0.272, never beat it); in-body
+  MAE 99 HU; beats nearest-volume retrieval on 97% of 117 held-out spines.
+  The validation curve peaks early and the train-val gap grows from 2.8 dB
+  at the best checkpoint to 4.2 dB at epoch 250: selection by validation
+  matters more here than on liver.
+- No further training is planned. NVIDIA's MAISI (released weights) serves
+  as the strong external generator for Q\*-G (`qstar/maisi_pairs.py`); its
+  diffusion and ControlNet weights need the MONAI 1.4 networks, kept in a
+  separate `pip --target` folder so the training environment's numpy and
+  torch stay untouched.
+
+---
+
 ## How to change something mid-run without losing progress
 
 `train_local.py` checkpoints model **and** optimiser state to
