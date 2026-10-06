@@ -4,9 +4,9 @@
 reference distribution, the Benjamini--Hochberg cluster-forming step and a
 threshold learned from six null maps each look principled, and together they
 reported a false cluster in \PubFwerRange{} of anomaly-free volumes, with
-single subjects far above that. None of the three components is exotic; each
-has a well-known finite-sample defect that a single-subject evaluation does
-not reveal. The leave-one-out construction costs nothing at inference time
+single subjects far above that. Each component has a well-known
+finite-sample defect that a single-subject evaluation does not reveal. The
+leave-one-out construction costs nothing at inference time
 beyond the null realizations the method needs anyway, and turns the claim
 ``statistically calibrated'' into a statement with a proof
 (Proposition~\ref{prop:fwer}) and a measured rate (\CluFwerRange). This
@@ -14,14 +14,12 @@ mirrors the experience of functional neuroimaging, where parametric cluster
 inference was found to inflate false positives and permutation inference did
 not~\cite{eklund2016cluster}.
 
-\emph{What the cluster step buys.} Under the complete null, BH alone already
-reports nothing in most volumes, so a cluster threshold learned from
-BH-formed null clusters is zero and does nothing. The cluster step matters
-once something is present: a strong lesion lowers the BH cut-off everywhere
-and lets small clusters through far from it. Forming clusters at a fixed,
-calibrated level removes that coupling, and the extent threshold learned from
-leave-one-out maps then has a definite meaning: the size a null cluster
-reaches with probability $\alpha$.
+\emph{What the cluster step buys.} Under the complete null BH alone rarely
+selects anything, so an extent threshold learned from BH-formed null
+clusters is zero; with a lesion present, BH lowers its cut-off everywhere and
+admits small clusters far from it. Forming clusters at a fixed, calibrated
+level removes that coupling and gives the extent threshold a definite
+meaning: the size a null cluster reaches with probability $\alpha$.
 
 \emph{Which statistic to calibrate.} A uniform intensity offset changes SSIM
 mostly through its structure term at the lesion boundary, because the
@@ -29,14 +27,12 @@ luminance term is relative; the anomaly set therefore outlines a homogeneous
 lesion rather than filling it (Fig.~\ref{fig:example}), and a local
 intensity difference detects and delineates such lesions better
 (Table~\ref{tab:detection}). The converse holds for failures that keep the
-local mean, among them the over-smoothing and checkerboard artefacts typical
-of generators (Table~\ref{tab:structure}). Neither statistic suffices, and
-choosing one after seeing the data would void the error control. The
-calibrated maximum resolves this without a multiplicity correction, because
-the leave-one-out maps are combined exactly as the assessed map is. Which
-statistics to combine is a modelling choice; the calibration that makes any
-of them, or any combination, carry a stated error rate is the transferable
-contribution.
+local mean, such as the over-smoothing and checkerboard artefacts typical of
+generators (Table~\ref{tab:structure}). Neither statistic suffices, and
+choosing one after seeing the data would void the error control; the
+calibrated maximum combines them without a multiplicity correction, because
+the leave-one-out maps are combined exactly as the assessed map is. The
+calibration, not the choice of statistic, is the transferable contribution.
 
 \emph{Real synthesis output.} A corruption model is useful for validating a
 detector against exact ground truth, but it is not a model of any
