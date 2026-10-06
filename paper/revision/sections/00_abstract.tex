@@ -1,26 +1,27 @@
 \begin{abstract}
 \emph{Objective:} Scalar fidelity scores rank generative models of
 three-dimensional medical images but cannot show where a synthetic volume
-fails, and voxel-wise similarity maps, which could, carry no error control.
+fails; voxel-wise similarity maps can, but carry no error control.
 \emph{Methods:} We present \Qs, a quality map that reports an explicit set of
-anomalous voxels at a guaranteed error rate. Local similarity is computed in a
-window defined in millimetres and restricted to the organ, maximized over
-small physical displacements, and calibrated against simulated anomaly-free
-volumes by leave-one-out permutation inference, which bounds the probability
-of reporting any false cluster in finite samples. The same calibration
+anomalous voxels at a guaranteed error rate. Local similarity, computed in a
+window defined in millimetres, restricted to the organ and maximized over
+small displacements, is calibrated against simulated anomaly-free volumes by
+leave-one-out permutation inference, which bounds the probability of any
+false cluster in finite samples. The same calibration
 combines structural similarity with a local intensity difference, and \QG{}
 learns the reference distribution from a trained generator's errors on
 patients it never saw.
-\emph{Results:} On 90 organs from computed tomography (30 livers, spines and
-brains), a parametric calibration built from standard components reported a false
-cluster in \PubFwerRange{} of anomaly-free volumes at a nominal 5\%, whereas
-\Qs{} reported one in \CluFwerRange. The combined map detected \CombDetAll{}
+\emph{Results:} On 90 computed tomography organs (30 livers, spines and
+brains), a standard parametric calibration reported false clusters in
+\PubFwerRange{} of anomaly-free volumes at a nominal 5\%, and \Qs{} in
+\CluFwerRange. The combined map detected \CombDetAll{}
 of synthetic lesions and \StructCombChk{} of strong checkerboard artefacts,
 which an intensity difference alone never detected, and tolerated elastic
-misalignment. On
-reconstructions by a retrained generative adversarial network, a simulated
-reference flagged \PubFlagged{} of tissue, while \QG{} kept a patient-level
-false-cluster rate of \QgFwer{} and localized erased lesions of 15\,mm.
+misalignment. On real generator output a simulated reference flagged
+\PubFlagged{} of tissue, while \QG{} kept patient-level false-cluster rates
+near the nominal level and localized erased lesions of 15\,mm with a
+retrained adversarial network and of 6\,mm with the autoencoder of a public
+diffusion model.
 \emph{Conclusion:} Calibration turns voxel-wise similarity into failure maps
 with a stated error rate.
 \emph{Significance:} Generative models of medical images can be audited
