@@ -51,7 +51,8 @@ their studies finish.
    autoencoder in the paper, its label-conditioned generation in the
    supplement). Its power grows with the generator's quality: 15 mm erased
    lesions are localized in 48% of patients with our liver generator and 83%
-   with MAISI's autoencoder, which also gets 6 mm lesions. The false-cluster
+   with MAISI's autoencoder, which also localizes 10 mm ones (46%, against
+   25%); 6 mm failures stay within every generator's normal error. The false-cluster
    rate is reported for the one assignment of patients to roles used for the
    failure analysis and averaged over 20 random assignments, because one
    calibration set's threshold is itself random.
