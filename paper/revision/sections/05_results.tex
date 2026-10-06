@@ -2,7 +2,7 @@
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.78\textwidth]{example_maps}
+\includegraphics[width=0.72\textwidth]{example_maps}
 \caption{The problem \Qs{} solves, on one scan (liver s0011, a lesion of
 radius 10\,mm and contrast 32\,HU, after the corruption model; axial and
 coronal planes through the lesion, radiological orientation; organ outlined
@@ -17,26 +17,15 @@ claim at a stated error level.}
 \end{figure*}
 
 \subsection{The Organs and the Noise Ceiling}
-Table~\ref{tab:geometry} characterizes the 90 organs. The spine is the
+Supplementary Table~S3 characterizes the 90 organs. The spine is the
 outlier: \SurfSpine{} of its voxels lie on its surface, against \SurfLiver{}
 for liver and \SurfBrain{} for brain, so its window is truncated far more
 often (median $n_\mathrm{eff}$ at 2.5\,mm \NeffSpine{} against \NeffLiver{}
-and \NeffBrain). The last three columns quantify the noise ceiling: two
-independent noise realizations of the same anatomy, at each scan's own noise
-level, score a median local SSIM of only \NoiseQrawLiver{} (liver),
-\NoiseQrawSpine{} (spine) and \NoiseQrawBrain{} (brain), and
-\NoiseQsmLiver--\NoiseQsmSpine{} once both are smoothed at 2\,mm.
-
-\begin{table*}[t]
-\caption{The 90 organs: volume (median and interquartile range), voxels on
-the surface, effective sample size of the 2.5\,mm window, share of the organ
-where it is truncated ($n_\mathrm{eff}$ below half its median), noise level,
-and the local SSIM an anatomically perfect generator would reach against the
-scan, raw and after 2\,mm smoothing (medians over subjects).}
-\label{tab:geometry}
-\centering\small
-\input{tables/geometry}
-\end{table*}
+and \NeffBrain). The noise ceiling is low: two independent noise
+realizations of the same anatomy, at each scan's own noise level, score a
+median local SSIM of only \NoiseQrawLiver{} (liver), \NoiseQrawSpine{}
+(spine) and \NoiseQrawBrain{} (brain), and \NoiseQsmLiver--\NoiseQsmSpine{}
+once both are smoothed at 2\,mm.
 
 \subsection{Calibration}\label{sec:res-calibration}
 Table~\ref{tab:calibration} reports the share of anomaly-free volumes in
@@ -83,7 +72,7 @@ order statistic of 39 null maps.}
 \label{fig:subjects}
 \end{figure}
 
-At the voxel level (supplementary Table~S3), normal-theory p-values were
+At the voxel level (supplementary Table~S4), normal-theory p-values were
 anti-conservative on every organ, \ExcPhiRange{} the nominal rate at
 $p<10^{-3}$, consistent with the finite-sample argument of
 Section~\ref{sec:null}; empirical p-values were within \ExcLooRange. Pooled
@@ -129,12 +118,12 @@ and share of volumes with a false cluster more than 15\,mm from the lesion
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{detection_rate}
+\includegraphics[width=0.75\textwidth]{detection_rate}
 \caption{Detection rate against lesion contrast, averaged over the three
 radii, 30 subjects per organ: local SSIM (\Qs), the local intensity
 difference, both combined by a calibrated maximum, and the parametric rule;
 the local difference and the combination nearly coincide. Per-lesion rates
-and Dice are in supplementary Tables S4--S6.}
+and Dice are in supplementary Tables S5--S7.}
 \label{fig:detection}
 \end{figure*}
 
@@ -161,7 +150,7 @@ detected (\%) by local SSIM (\Qs), the local intensity difference
 \end{table*}
 
 \subsection{Misalignment and the Displacement Field}\label{sec:res-misalignment}
-Under a 2\,mm elastic warp (supplementary Table~S8), a warp-free null
+Under a 2\,mm elastic warp (supplementary Table~S9), a warp-free null
 reported a region a median \MisWarpfreeRatio{} times the lesion's volume,
 with false clusters away from it in \MisWarpfreeFc{} of volumes. A null
 matched to the warp removed that flood; at $\tau=0$ it detected
@@ -207,22 +196,15 @@ rate; over 20 random assignments the two tests averaged \QgRepFwerAdam{} and
 (\QgKept{} of its contrast for a 15\,mm lesion), and erasing it moved PSNR by
 \QgDpsnr\,dB. The omission test localized \QgOmit{} of 15\,mm erasures at the
 strongest contrast and \QgOmitThree{} at 96\,HU; the commission test found
-\QgCommit{} of strong 15\,mm additions. Smaller and weaker failures were
-within this generator's normal error and were not localized. The first
-liver generator, whose held-out error is larger, kept its false-cluster
-rates (\QgFwerVone{} and \QgFwerRefVone) but localized the same erasures in
-only \QgOmitVone{} of patients: the failures \QG{} can localize are bounded
-by the generator's normal error and grow with its quality. On the
-half-data brain generator (\QgNBrain{} unseen patients) the two tests
-reported a false cluster for \QgFwerBrain{} and \QgFwerRefBrain{} of
-patients and localized \QgOmitBrain{} of 15\,mm omissions and
-\QgCommitBrain{} of strong commissions. On the spine generator
-(\QgNSpine{} unseen patients) the rates were \QgFwerSpine{} and
-\QgFwerRefSpine, and the commission test found \QgCommitSpine{} of strong
-15\,mm additions, but only \QgOmitSpine{} of 15\,mm omissions were
-localized: in the wide bone window, hypodense lesions placed in soft tissue
-are clipped at the window floor, which leaves them within this generator's
-normal in-body error (\GenSpineMae\,HU).
+\QgCommit{} of strong 15\,mm additions; smaller and weaker failures were
+within this generator's normal error. The first liver generator, whose
+held-out error is larger, localized the same erasures in only \QgOmitVone{}
+of patients: the failures \QG{} can localize are bounded by the generator's
+normal error. The brain and spine generators kept their false-cluster rates
+near the nominal level (Table~\ref{tab:qstarg}); on spine, omissions were
+rarely localized (\QgOmitSpine) because in the wide bone window hypodense
+lesions placed in soft tissue are clipped at the window floor, within the
+generator's normal in-body error (\GenSpineMae\,HU).
 
 MAISI's autoencoder shows the other end of the range. It reconstructed the
 \MaisiN{} livers at a median PSNR of \QgPsnrMaisiA\,dB on the liver cube,
@@ -244,7 +226,7 @@ tissue the corruption-model null flags, and the share of patients in which
 an omission (lesion erased by the generator) or a commission (blob added to
 its output) is localized (radius in mm / contrast in window units: liver
 $\times 320$, brain $\times 200$\,HU). All failures in supplementary
-Table~S9.}
+Table~S10.}
 \label{tab:qstarg}
 \centering\footnotesize
 \input{tables/qstarg}
