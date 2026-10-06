@@ -67,9 +67,7 @@ calibration sets; for brain this required a generator trained on half the
 data. Our generators are reimplementations evaluated on TotalSegmentator
 CT, not comparable with the base method's published scores on CT-ORG and
 HCP MRI. MAISI was probably trained on data that include TotalSegmentator,
-and its generation from TotalSegmentator's labels was markedly noisier than
-from its own label maps (supplementary material), so the main text reports
-its autoencoder. Calibrating threshold-free cluster
+so its patients cannot be guaranteed unseen. Calibrating threshold-free cluster
 enhancement~\cite{smith2009tfce} in the same framework, extending \QG{} to
 MRI and to generators without a reference scan, and validating $d^*$ as a
 label of displaced versus malformed structure are the natural next steps.
