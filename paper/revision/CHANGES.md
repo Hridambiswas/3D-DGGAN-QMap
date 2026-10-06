@@ -45,8 +45,16 @@ their studies finish.
    z; measured correlation of z with and without it 0.99998.
 7. **Q\*-G added**: a null learned from the generator on unseen patients,
    calibrated by split conformal inference, with separate omission and
-   commission tests. The corruption null flags 100% of tissue on real
-   reconstructions.
+   commission tests. The corruption null flags 89–100% of tissue on real
+   reconstructions. Applied to five generators: our liver (two), spine and
+   half-data brain reimplementations, and NVIDIA's public MAISI (its
+   autoencoder in the paper, its label-conditioned generation in the
+   supplement). Its power grows with the generator's quality: 15 mm erased
+   lesions are localized in 48% of patients with our liver generator and 83%
+   with MAISI's autoencoder, which also gets 6 mm lesions. The false-cluster
+   rate is reported for the one assignment of patients to roles used for the
+   failure analysis and averaged over 20 random assignments, because one
+   calibration set's threshold is itself random.
 
 ## Evaluation
 
@@ -68,7 +76,8 @@ their studies finish.
     2 mm smoothing.
 13. **Generators retrained** (round r2): axial slicing, all training data,
     held-out model selection, Adam vs RMSprop compared; liver held-out SSIM
-    0.143 → 0.225.
+    0.143 → 0.225; spine 0.272 → 0.355, now above the mean training volume
+    (0.277).
 
 ## Text
 
@@ -77,4 +86,9 @@ their studies finish.
 15. The account of the superseded surface rendering (Sec. VI-A1, Fig. 7) is
     removed: it describes a bug in an earlier implementation, not a result.
 16. Length cut towards a journal paper; per-configuration tables move to
-    supplementary material.
+    supplementary material; main text and supplement together within J-BHI's
+    14 pages.
+17. The baseline is called the parametric rule, built from standard
+    components, not a "published" rule: it is the draft's own construction.
+18. New title without the generator's name; authors, affiliation and funding
+    statement added; abstract in J-BHI's structured form.
