@@ -147,10 +147,11 @@ generator's patients are omitted.}
 
 \section{MAISI}
 Table~\ref{tab:s-maisi} compares the liver in MAISI's two outputs with the
-scan (median [interquartile range] over the patients). Generated from
-TotalSegmentator's labels, MAISI's liver is far more textured than the scan,
-and than MAISI's generation from its own example label map; we therefore
-report its autoencoder in the paper and its generation here.
+scan (median [interquartile range] over the patients). The autoencoder
+reproduces the scan's texture. Generated from TotalSegmentator's labels,
+MAISI's liver is more textured than the scan, about as much as when MAISI
+generates from its own example label map, and departs further from the
+scan; a few outputs were much noisier.
 
 \begin{table}[H]
 \caption{MAISI on TotalSegmentator livers: texture and error inside the
