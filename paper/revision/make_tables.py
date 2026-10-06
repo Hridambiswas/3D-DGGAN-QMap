@@ -531,6 +531,21 @@ def more_numbers(N, S, G):
         N[f"QgCommitTen{name}"] = det("commission_r10_d0.5", QG_COMMISSION)
         N[f"QgPsnr{name}"] = f"{np.median([p['psnr'] for p in pts]):.1f}"
     N["MaisiN"] = N.get("QgNMaisiA", q)
+    # false-cluster rates averaged over many random role assignments
+    means = []
+    for tag, name in (("r2_liver_adam", "Adam"), ("r2_brain_rmsprop_half", "Brain"), ("r2_spine_adam", "Spine"),
+                      ("maisi_ae", "MaisiA"), ("maisi_gen", "MaisiB")):
+        r = load(os.path.join(ROOT, "qstar", "results", "generator", f"{tag}_null.json"))
+        if not r:
+            N[f"QgRepFwer{name}"] = N[f"QgRepFwerRef{name}"] = N[f"QgRepN{name}"] = q
+            continue
+        n = sum(x["n"] for x in r["repeats"])
+        for m, key in ((QG_METHOD, "QgRepFwer"), (QG_COMMISSION, "QgRepFwerRef")):
+            rate = sum(x[m] for x in r["repeats"]) / n
+            N[f"{key}{name}"] = f"{pct(rate, 1)}\\%"
+            means.append(rate)
+        N[f"QgRepN{name}"] = str(len(r["repeats"]))
+    N["QgRepRange"] = (f"{pct(min(means), 1)}--{pct(max(means), 1)}\\%" if means else q)
     for o in ORGANS:
         for k in (f"Pub{TITLE[o]}", f"Clu{TITLE[o]}", f"Surf{TITLE[o]}", f"Neff{TITLE[o]}",
                   f"CluRep{TITLE[o]}", f"PubRep{TITLE[o]}", f"MaxRep{TITLE[o]}"):
