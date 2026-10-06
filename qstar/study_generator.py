@@ -153,6 +153,75 @@ class Patient:
         self.s, self.f, self.qmean = scores(self.x, self.r, self.mask, self.sp)
 
 
+def context_nulls(fit_patients):
+    """One context null per (score, context), fitted on the fit set."""
+    fs = {ctx: [] for ctx in ("gen", "ref")}
+    ss = {k: [] for k in ("Q-dn", "D-dn")}
+    for p in fit_patients:
+        k = torch.randperm(len(p.s["Q-dn"]), device=DEV)[:PER_SUBJECT]
+        for ctx in fs:
+            fs[ctx].append(p.f[ctx][k])
+        for key in ss:
+            ss[key].append(p.s[key][k])
+    fs = {ctx: torch.cat(v) for ctx, v in fs.items()}
+    ss = {key: torch.cat(v) for key, v in ss.items()}
+    return {(key, ctx): ContextNull(fs[ctx], ss[key], NBINS) for key in ss for ctx in fs}
+
+
+def pvalue(nulls, m, s, f):
+    """Each context's z map is re-standardized by the patient's own median
+    and MAD: generators reconstruct some patients uniformly worse than
+    others, and a failure is a LOCAL deviation from the patient's own
+    quality. Contexts combine by maximum, p-values by Bonferroni; the
+    conformal threshold keeps the result valid."""
+    key, ctxs, two = METHODS[m]
+    zs = []
+    for ctx in ctxs:
+        z = nulls[(key, ctx)].z(f[ctx], s[key]).float()
+        med = z.median()
+        mad = (z - med).abs().median().clamp_min(1e-6) * 1.4826
+        z = (z - med) / mad
+        zs.append(z.abs() if two else z)
+    z = torch.stack(zs).amax(0)
+    return (torch.special.ndtr(-z) * len(zs) * (2 if two else 1)).clamp(max=1.0)
+
+
+def null_repeats(a, unseen, patient):
+    """The patient-level false-cluster rate over many random assignments of
+    the unseen patients to fit, calibration and test sets (no failures
+    injected): the guarantee is marginal over these assignments, and one
+    assignment's rate varies with its calibration set."""
+    out = {"tag": a.tag, "organ": a.organ, "n_unseen": len(unseen), "folds": a.folds, "repeats": []}
+    t0 = time.time()
+    for rep in range(a.null_repeats):
+        rng = np.random.default_rng(seed_for(a.tag, "null-repeat", rep))
+        hits, n = {m: 0 for m in METHODS}, 0
+        for test, fit, cal in fold_roles(len(unseen), a.folds, rng):
+            nulls = context_nulls(patient(i) for i in fit)
+            cmax = {m: [] for m in METHODS}
+            for i in cal:
+                p = patient(i)
+                cl = Clusters(p.mask_np)
+                for m in METHODS:
+                    cmax[m].append(cl.max_size(pvalue(nulls, m, p.s, p.f) < P_CF))
+            c = {m: order_threshold(v) for m, v in cmax.items()}
+            for i in test:
+                p = patient(i)
+                cl = Clusters(p.mask_np)
+                for m in METHODS:
+                    hits[m] += bool(cl.keep(pvalue(nulls, m, p.s, p.f) < P_CF, c[m], "gt").any())
+                n += 1
+            del nulls
+            torch.cuda.empty_cache()
+        out["repeats"].append({"n": n, **hits})
+        print(f"[null repeat {rep + 1}/{a.null_repeats}] " + ", ".join(f"{m} {hits[m]}/{n}" for m in METHODS)
+              + f"  [{time.time() - t0:.0f}s]", flush=True)
+    path = os.path.join(HERE, "results", "generator", f"{a.tag}_null.json")
+    json.dump(out, open(path, "w"), indent=1)
+    tot = {m: sum(r[m] for r in out["repeats"]) / sum(r["n"] for r in out["repeats"]) for m in METHODS}
+    print(f"mean false-cluster rate over {a.null_repeats} assignments: {tot} -> {path}")
+
+
 def fold_roles(n_items, folds, rng):
     order = rng.permutation(n_items)
     parts = np.array_split(order, folds)
@@ -196,42 +265,19 @@ def main(a):
     def patient(i):
         return Patient(unseen[i], a.organ, mm(unseen[i]), G, E)
 
+    if a.null_repeats:
+        return null_repeats(a, unseen, patient)
+
     out = {"tag": a.tag, "organ": a.organ,
            "weights": os.path.basename(a.weights) if a.weights else os.path.abspath(a.pairs),
            "n_unseen": len(unseen), "folds": [], "patients": []}
     sign = OMISSION_SIGN[a.organ]
     for fi, (test, fit, cal) in enumerate(roles):
         # 1. context nulls on the fit set, one per (score, context)
-        fs = {ctx: [] for ctx in ("gen", "ref")}
-        ss = {k: [] for k in ("Q-dn", "D-dn")}
-        for i in fit:
-            p = patient(i)
-            k = torch.randperm(len(p.s["Q-dn"]), device=DEV)[:PER_SUBJECT]
-            for ctx in fs:
-                fs[ctx].append(p.f[ctx][k])
-            for key in ss:
-                ss[key].append(p.s[key][k])
-        fs = {ctx: torch.cat(v) for ctx, v in fs.items()}
-        ss = {key: torch.cat(v) for key, v in ss.items()}
-        nulls = {(key, ctx): ContextNull(fs[ctx], ss[key], NBINS) for key in ss for ctx in fs}
-        del fs, ss
+        nulls = context_nulls(patient(i) for i in fit)
 
         def pval(m, s, f):
-            """Each context's z map is re-standardized by the patient's own
-            median and MAD: generators reconstruct some patients uniformly
-            worse than others, and a failure is a LOCAL deviation from the
-            patient's own quality. Contexts combine by maximum, p-values by
-            Bonferroni; the conformal threshold keeps the result valid."""
-            key, ctxs, two = METHODS[m]
-            zs = []
-            for ctx in ctxs:
-                z = nulls[(key, ctx)].z(f[ctx], s[key]).float()
-                med = z.median()
-                mad = (z - med).abs().median().clamp_min(1e-6) * 1.4826
-                z = (z - med) / mad
-                zs.append(z.abs() if two else z)
-            z = torch.stack(zs).amax(0)
-            return (torch.special.ndtr(-z) * len(zs) * (2 if two else 1)).clamp(max=1.0)
+            return pvalue(nulls, m, s, f)
 
         # 2. split-conformal extent threshold on the calibration set
         cmax = {m: [] for m in METHODS}
@@ -347,4 +393,6 @@ if __name__ == "__main__":
     p.add_argument("--n_published", type=int, default=20,
                    help="test patients that also get the draft's corruption null")
     p.add_argument("--max_test", type=int, default=0, help="cap on test patients per fold (smoke tests)")
+    p.add_argument("--null_repeats", type=int, default=0,
+                   help="only the false-cluster rate, over this many random role assignments")
     main(p.parse_args())
