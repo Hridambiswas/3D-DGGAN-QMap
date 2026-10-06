@@ -54,7 +54,7 @@ subjects (150 per organ) with a 2\,mm warp applied to null and assessed
 volumes alike and $\tau=3$\,mm. A replication draws four further
 independent null sets per subject, each with its own 10 test volumes, so
 that the rate without misalignment is averaged over five null sets per
-subject (1500 volumes per organ) for \Qs, the published rule and the
+subject (1500 volumes per organ) for \Qs, the parametric rule and the
 maximum statistic. Detection uses one corrupted volume per lesion
 configuration per subject (270 per organ), followed by 10 anomaly-free
 volumes per subject that measure the false-cluster rate of the local
@@ -64,8 +64,8 @@ subject (180 per organ), and misalignment one warped volume with a 10\,mm
 lesion per contrast $\Delta\in\{0.10,0.20\}$ per subject.
 
 \subsection{Rules, Detectors and Baselines}
-We compare, on the same null realizations, the parametric rule of earlier
-voxel-wise quality maps (``published'': $p=1-\Phi(z)$ with $z$ computed from
+We compare, on the same null realizations, a parametric rule built from
+standard components (``parametric'': $p=1-\Phi(z)$ with $z$ computed from
 the finite-sample bound $Q^+$, BH at $q=0.05$ as the cluster-forming step,
 and an extent threshold equal to the 95th percentile of the largest
 BH-formed cluster in six leave-one-out null maps, clusters of at least that
