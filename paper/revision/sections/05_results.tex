@@ -179,7 +179,10 @@ Table~\ref{tab:generators} scores held-out reconstruction. Retraining with
 axial slicing, all training volumes and held-out model selection raised the
 liver generator's held-out SSIM from \GenLiverVone{} to \GenLiverAdam{}
 (mean training volume: \GenLiverBase); every retrained model beat retrieval
-of the nearest training volume on every held-out liver. Adam was better on
+of the nearest training volume on every held-out liver. The first spine
+generator did not beat the mean of its training volumes (\GenSpineVone{}
+against \GenSpineVoneBase); retrained on 600 volumes, it reached
+\GenSpineAdam{} (mean training volume: \GenSpineBase). Adam was better on
 liver and RMSprop marginally better on brain.
 
 \begin{table}[t]
@@ -210,7 +213,13 @@ by the generator's normal error and grow with its quality. On the
 half-data brain generator (\QgNBrain{} unseen patients) the two tests
 reported a false cluster for \QgFwerBrain{} and \QgFwerRefBrain{} of
 patients and localized \QgOmitBrain{} of 15\,mm omissions and
-\QgCommitBrain{} of strong commissions.
+\QgCommitBrain{} of strong commissions. On the spine generator
+(\QgNSpine{} unseen patients) the rates were \QgFwerSpine{} and
+\QgFwerRefSpine, and the commission test found \QgCommitSpine{} of strong
+15\,mm additions, but only \QgOmitSpine{} of 15\,mm omissions were
+localized: in the wide bone window, hypodense lesions placed in soft tissue
+are clipped at the window floor, which leaves them within this generator's
+normal in-body error (\GenSpineMae\,HU).
 
 \begin{table*}[t]
 \caption{\QG{} on unseen patients: share of lesion-free patients with a
