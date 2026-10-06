@@ -1,0 +1,38 @@
+{
+ "tag": "r2_spine_adam",
+ "organ": "spine",
+ "n_unseen": 536,
+ "folds": 3,
+ "repeats": [
+  {
+   "n": 536,
+   "D-gen": 28,
+   "D-ref": 22,
+   "Q-dn": 35
+  },
+  {
+   "n": 536,
+   "D-gen": 37,
+   "D-ref": 28,
+   "Q-dn": 28
+  },
+  {
+   "n": 536,
+   "D-gen": 28,
+   "D-ref": 21,
+   "Q-dn": 29
+  },
+  {
+   "n": 536,
+   "D-gen": 24,
+   "D-ref": 28,
+   "Q-dn": 28
+  },
+  {
+   "n": 536,
+   "D-gen": 22,
+   "D-ref": 28,
+   "Q-dn": 22
+  }
+ ]
+}
