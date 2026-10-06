@@ -44,10 +44,12 @@ generator's errors, and applied to real reconstructions it flags essentially
 all tissue. \QG{} replaces it with the generator's own behaviour on unseen
 patients and keeps a finite-sample, patient-level guarantee. Its power is
 bounded by the generator: localizing a failure requires the failure to stand
-out from the generator's normal error, which for our liver generator is about
-57\,HU in-body. \QG{} makes that bound explicit, as the smallest failure each
-generator allows to be localized, and it shows how little a global metric
-reacts: erasing a 15\,mm lesion moved PSNR by \QgDpsnr\,dB.
+out from the generator's normal error, which for our liver generator is
+\GenLiverMae\,HU in-body; with MAISI's autoencoder, whose error is several
+times smaller, the same tests localized 6\,mm lesions. \QG{} makes that bound
+explicit, as the smallest failure each generator allows to be localized, and
+it shows how little a global metric reacts: erasing a 15\,mm lesion moved
+PSNR by \QgDpsnr\,dB.
 
 \emph{Negative results.} The finite-sample bound on local SSIM is inert under
 per-voxel standardization (Proposition~\ref{prop:m4}). And raw local SSIM
@@ -65,10 +67,12 @@ the corruption (Section~\ref{sec:res-misalignment}). \QG{} needs patients the
 generator never saw, at least $\lceil 1/\alpha\rceil-1$ for calibration, and
 with few of them its threshold, though valid, varies widely between
 calibration sets; for brain this required a generator trained on half the
-data. The generators are reimplementations evaluated on TotalSegmentator
+data. Our generators are reimplementations evaluated on TotalSegmentator
 CT, not comparable with the base method's published scores on CT-ORG and
-HCP MRI, and their normal error limits the failures \QG{} can localize.
-Calibrating threshold-free cluster enhancement~\cite{smith2009tfce} in the
-same framework, applying \QG{} to stronger public generators, including
-diffusion models, and validating $d^*$ as a label of displaced versus
-malformed structure are the natural next steps.
+HCP MRI. MAISI was probably trained on data that include TotalSegmentator,
+and its generation from TotalSegmentator's labels was markedly noisier than
+from its own label maps (supplementary material), so the main text reports
+its autoencoder. Calibrating threshold-free cluster
+enhancement~\cite{smith2009tfce} in the same framework, extending \QG{} to
+MRI and to generators without a reference scan, and validating $d^*$ as a
+label of displaced versus malformed structure are the natural next steps.
