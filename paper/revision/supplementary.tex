@@ -129,6 +129,21 @@ generator's patients are omitted.}
 \input{tables/supp_qstarg}
 \end{table}
 
+\section{MAISI}
+Table~\ref{tab:s-maisi} compares the liver in MAISI's two outputs with the
+scan (median [interquartile range] over the patients). Generated from
+TotalSegmentator's labels, MAISI's liver is far more textured than the scan,
+and than MAISI's generation from its own example label map; we therefore
+report its autoencoder in the paper and its generation here.
+
+\begin{table}[H]
+\caption{MAISI on TotalSegmentator livers: texture and error inside the
+liver label.}
+\label{tab:s-maisi}
+\centering\small
+\input{tables/supp_maisi}
+\end{table}
+
 \section{Reproduction}
 The repository contains the code, data splits, trained weights and every
 result file; \texttt{summarize\_native.py}, \texttt{make\_tables.py} and
