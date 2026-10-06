@@ -10,6 +10,7 @@
 \usepackage{booktabs}
 \usepackage{makecell}
 \usepackage{float}
+\usepackage[compact,small]{titlesec}
 \usepackage[hidelinks]{hyperref}
 \renewcommand{\thetable}{S\arabic{table}}
 \renewcommand{\thesection}{S\arabic{section}}
@@ -36,7 +37,7 @@ protocol and of \QG, read from the code that produced the results.
 \begin{table}[H]
 \caption{Constants of \Qs, the controlled protocol and \QG.}
 \label{tab:s-constants}
-\centering\small
+\centering\footnotesize
 \input{tables/supp_constants}
 \end{table}
 
@@ -138,10 +139,10 @@ commissions).
 
 \begin{table}[H]
 \caption{\QG{} on unseen patients, by failure (radius in mm, contrast in
-window units); failures that no test localized in at least 5\% of a
+window units); failures that no test localized in at least 10\% of a
 generator's patients are omitted.}
 \label{tab:s-qstarg}
-\centering\small
+\centering\scriptsize
 \input{tables/supp_qstarg}
 \end{table}
 
@@ -160,11 +161,5 @@ liver label.}
 \centering\small
 \input{tables/supp_maisi}
 \end{table}
-
-\section{Reproduction}
-The repository contains the code, data splits, trained weights and every
-result file; \texttt{summarize\_native.py}, \texttt{make\_tables.py} and
-\texttt{make\_supplementary.py} turn the result files into every table and
-number of the paper and of this supplement.
 
 \end{document}
