@@ -50,6 +50,13 @@ entropy weights: MMD 0.66, FID 0.20, LPIPS 0.03, PSNR 0.12
 | r2 RMSprop | 0.207 | 0.183 | 13.978 | 3.472 | 0.013 | 0.670 | 2 |
 | first run (v1) | 0.143 | 0.209 | 12.711 | 5.511 | 0.014 | 0.000 | 3 |
 
+### Spine
+
+| run | held-out SSIM | in-body MAE | PSNR | train-val gap | sample hist W1 | closeness | rank |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| r2 Adam | 0.355 | 0.071 | 23.269 | 2.847 | 0.011 | 1.000 | 1 |
+| first run (v1) | 0.272 | 0.082 | 22.405 | 3.788 | 0.012 | 0.000 | 2 |
+
 ### Brain
 
 | run | held-out SSIM | in-body MAE | PSNR | train-val gap | sample hist W1 | closeness | rank |
