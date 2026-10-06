@@ -6,38 +6,21 @@ against `main.pdf` and `supplementary.pdf`.
 
 | requirement | status |
 |---|---|
-| Regular paper ≤ 14 pages **including** supplementary material | main 11 + supplement 4 = 15: cut one page (see below) |
+| Regular paper ≤ 14 pages **including** supplementary material | check after the final compile (target: main 10 + supplement 4) |
 | Over-length charges | pages 9–10 at $250 each, 11 and above at $350 each (mandatory); pages 1–8 voluntary at $110 |
-| Abstract ≤ 250 words; no abbreviations, footnotes, references or equations; objective, methods, results, conclusion, one-sentence significance | done (245 words, structured) |
+| Abstract ≤ 250 words; no abbreviations, footnotes, references or equations; objective, methods, results, conclusion, one-sentence significance | done (structured, under 250 words) |
 | IEEE reference style, numbered in brackets | done (IEEEtran) |
-| Public data cited with source | done (TotalSegmentator, CC BY 4.0, cited; ethics sentence in Sec. IV-A) |
-| Cover letter: innovation, significance, originality | draft in `cover_letter.md`; fill names, funding, reviewers |
-| Figures embedded in the text, legible | done; all vector PDF except the CT example (raster by nature) |
-| Authors, affiliations, ORCID, corresponding author | **open**: `main.tex` still has placeholders |
-| Funding and conflict-of-interest statements | **open** |
-| Code and data availability | **open**: the repository is private; make it public or give reviewers access, and add the link |
+| Public data cited with source | done (TotalSegmentator, CC BY 4.0; MAISI weights cited; ethics sentence in Sec. IV-A) |
+| Authors, affiliation, corresponding author | done: Anjan Bandyopadhyay (corresponding), Hridam Biswas, Krishna Pratap Singh; School of Computer Engineering, KIIT, Bhubaneswar |
+| Funding statement | done: no external funding |
+| Cover letter: innovation, significance, originality | done (`cover_letter.md`); add the date before submitting |
+| Code and data availability | link in the conclusion; **make the repository public at submission** (`gh repo edit Hridambiswas/3D-DGGAN-QMap --visibility public --accept-visibility-change-consequences`) |
+| Conflict of interest | declare in the submission form (the cover letter states none) |
+| ORCID iDs | optional; entered in the submission system |
 
-## Content still running
+## Before pressing submit
 
-- Spine generator, round r2 (Adam, 600 volumes, 250 epochs): its row in the
-  generator table and its Q\*-G column fill in automatically
-  (`make_tables.py`) once `results/r2/spine_adam` and
-  `qstar/results/generator/r2_spine_adam.json` exist.
-
-## Cutting one page
-
-In order of least loss:
-
-1. Fig. 6 (Q\*-G curves): its numbers are in Table VIII; the figure stays in
-   the repository.
-2. Fig. 5 (held-out SSIM by epoch): the table carries the selected scores.
-3. Table III (voxel-level exceedance) to the supplement, keeping its two
-   numbers in the text.
-
-## Before submitting
-
-- Read the compiled PDF end to end; every number is generated, so check
-  that the text's claims still match them (`numbers.tex`).
-- Consider a generator-agnostic title: the method does not depend on
-  3D-DGGAN.
-- Run a language edit.
+- Read `main.pdf` and `supplementary.pdf` once more end to end.
+- Confirm the affiliation wording (School of Computer Engineering, KIIT) and
+  the corresponding author.
+- Make the repository public (command above), then submit.
