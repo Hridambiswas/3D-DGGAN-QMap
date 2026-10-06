@@ -1,7 +1,7 @@
-# Cover letter (draft)
+# Cover letter
 
-*Fill in the bracketed fields; numbers are those of the submitted
-manuscript.*
+*Numbers are those of the submitted manuscript. Add the date, and
+optionally suggested reviewers, before submitting.*
 
 ---
 
@@ -12,8 +12,11 @@ IEEE Journal of Biomedical and Health Informatics
 
 Dear Editor,
 
-We submit the manuscript **"[Title]"** for consideration as a Regular Paper
-in the IEEE Journal of Biomedical and Health Informatics.
+We submit the manuscript **"Calibrated, Alignment-Tolerant Voxel-Wise
+Quality Maps for Localizing Failures in 3D Medical Image Synthesis"** by
+Anjan Bandyopadhyay, Hridam Biswas and Krishna Pratap Singh for
+consideration as a Regular Paper in the IEEE Journal of Biomedical and
+Health Informatics.
 
 **Problem.** Generative models of three-dimensional medical images are
 evaluated with scalar scores (FID, MMD, LPIPS, PSNR) that rank models but
@@ -39,26 +42,26 @@ in 10–13% of anomaly-free volumes at a nominal 5%; Q\* held 4.1–5.1% over
 1,500 volumes per organ, and its per-null-set behaviour matches the
 distribution its proof predicts. Combined with an intensity difference it
 detects intensity lesions and losses of texture that either statistic alone
-misses, and it tolerates elastic misalignment. On real reconstructions by a
-retrained 3D generative adversarial network, a corruption-model null flags
-all tissue, whereas Q\*-G keeps a 4.8% patient-level false-cluster rate.
+misses, and it tolerates elastic misalignment. On real reconstructions by
+retrained 3D generative adversarial networks, a corruption-model null flags
+all tissue, whereas Q\*-G keeps a patient-level false-cluster rate near the
+nominal level.
 
 **Relevance to J-BHI.** The work addresses the trustworthy evaluation of
 synthetic medical data, a prerequisite for using generative models in data
 augmentation, privacy-preserving data sharing and simulation. Code, data
-splits, trained weights and every result file are available, and every
-number in the manuscript is generated from the result files.
+splits, trained weights and every result file are public at
+<https://github.com/Hridambiswas/3D-DGGAN-QMap>, and every number in the
+manuscript is generated from the result files.
 
 **Originality.** The manuscript is original, has not been published, and is
-not under consideration elsewhere. All authors have approved the submission
-and declare no conflict of interest. [Funding statement.] The study uses
-only public, de-identified data (TotalSegmentator, CC BY 4.0).
-
-**Suggested reviewers.** [Optional: names, affiliations, e-mails; experts in
-medical image synthesis evaluation and in permutation or conformal
-inference, with no conflict of interest.]
+not under consideration elsewhere. All authors have approved the
+submission. This work received no external funding. The study uses only
+public, de-identified data (TotalSegmentator, CC BY 4.0).
 
 Sincerely,
 
-[Corresponding author], on behalf of all authors
-[Affiliation, address, e-mail, ORCID]
+Anjan Bandyopadhyay (corresponding author), on behalf of all authors
+School of Computer Engineering, Kalinga Institute of Industrial Technology,
+Bhubaneswar 751024, India
+anjan.bandyopadhyayfcs@kiit.ac.in
