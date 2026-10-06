@@ -16,8 +16,7 @@ Biomedical and Health Informatics in [`paper/revision`](paper/revision)
 [`SUBMISSION_CHECKLIST.md`](paper/revision/SUBMISSION_CHECKLIST.md)). The draft
 that started the revision is in [`paper/manuscript`](paper/manuscript), the
 review that drove it in [`qstar/FINDINGS.md`](qstar/FINDINGS.md), and every
-change in [`CHANGES.md`](paper/revision/CHANGES.md). The spine generator is
-still being retrained.
+change in [`CHANGES.md`](paper/revision/CHANGES.md).
 
 ## Repository layout
 
@@ -85,15 +84,17 @@ training volume, and retrieving the closest training volume.
 | liver | **r2 Adam** (783 volumes, axial) | **0.225** | **0.178 (57 HU)** | **14.01** |
 | spine | mean training volume | 0.273 | 0.081 (113 HU) | 21.26 |
 | spine | first run (128 volumes, sagittal) | 0.272 | 0.082 (115 HU) | 22.40 |
+| spine | **r2 Adam** (600 volumes, axial) | **0.355** | **0.071 (99 HU)** | **23.27** |
 | brain | mean training volume | 0.327 | 0.100 (20 HU) | 20.90 |
 | brain | first run (105 volumes, sagittal) | 0.375 | 0.087 (17 HU) | 22.41 |
 | brain | r2 Adam | 0.401 | 0.088 (18 HU) | 22.62 |
 | brain | **r2 RMSprop** | **0.407** | **0.083 (17 HU)** | **23.07** |
 | brain | r2 RMSprop, 52 volumes (for Q\*-G) | 0.379 | 0.089 (18 HU) | 22.68 |
 
-The first spine generator does not beat the mean volume; spine is being
-retrained with the r2 settings. Brain checkpoints were selected on the same
-11 held-out brains they are scored on, so the brain rows are optimistic.
+The first spine generator does not beat the mean volume; retrained with the
+r2 settings it does (0.355 against 0.277 for the mean of its 600 training
+volumes). Brain checkpoints were selected on the same 11 held-out brains
+they are scored on, so the brain rows are optimistic.
 
 ## Data
 
