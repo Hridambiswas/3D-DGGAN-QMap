@@ -1,0 +1,25 @@
+maisi_ae: 150 unseen liver patients, 3 fold(s); weights epoch 0
+[fold 0] fit 50 cal 50 test 50  c = {'D-gen': 81.0, 'D-ref': 1590.0, 'Q-dn': 1930.0}  [31s]
+  [fold 0] 1/50 s0408  [43s]
+  [fold 0] 11/50 s0952  [167s]
+  [fold 0] 21/50 s0620  [292s]
+  [fold 0] 31/50 s0076  [399s]
+  [fold 0] 41/50 s0651  [509s]
+[fold 1] fit 50 cal 50 test 50  c = {'D-gen': 77.0, 'D-ref': 124.0, 'Q-dn': 4942.0}  [632s]
+  [fold 1] 1/50 s0975  [644s]
+  [fold 1] 11/50 s0840  [762s]
+  [fold 1] 21/50 s1251  [894s]
+  [fold 1] 31/50 s0924  [1006s]
+  [fold 1] 41/50 s1161  [1116s]
+[fold 2] fit 50 cal 50 test 50  c = {'D-gen': 1072.0, 'D-ref': 525.0, 'Q-dn': 3818.0}  [1239s]
+  [fold 2] 1/50 s0536  [1252s]
+  [fold 2] 11/50 s0592  [1380s]
+  [fold 2] 21/50 s0197  [1502s]
+  [fold 2] 31/50 s1208  [1608s]
+  [fold 2] 41/50 s0704  [1718s]
+false-cluster rate on 150 lesion-free unseen patients: {'D-gen': 0.08666666666666667, 'D-ref': 0.06, 'Q-dn': 0.02666666666666667, 'published': 1.0}; the published rule flags 93% of R
+  omission_r15_d0.5      D-gen det 0.83  D-ref det 0.58  Q-dn det 0.83  dPSNR -0.191 dB
+  commission_r10_d0.5    D-gen det 0.34  D-ref det 0.31  Q-dn det 0.63  dPSNR -0.048 dB
+  commission_r15_d0.8    D-gen det 0.70  D-ref det 0.65  Q-dn det 0.89  dPSNR -0.220 dB
+  flattening_r20         D-gen det 0.03  D-ref det 0.01  Q-dn det 0.02  dPSNR -0.000 dB
+wrote C:\Users\KIIT\Desktop\3D-DGGAN-QMap\qstar\results\generator\maisi_ae.json  [1819s]
