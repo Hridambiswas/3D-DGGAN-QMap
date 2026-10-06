@@ -70,9 +70,11 @@ def supp_constants():
         (r"\QG: commission contrasts", fmt(g["COMMISSION_DELTAS"])),
         (r"\QG: flattening radii (mm)", fmt(g["FLAT_RADII"])),
     ]
+    half = (len(rows) + 1) // 2
+    pairs = [(rows[i], rows[half + i] if half + i < len(rows) else ("", "")) for i in range(half)]
     write("supp_constants", "\n".join([
-        r"\begin{tabular}{@{}ll@{}}", r"\toprule", r"quantity & value \\", r"\midrule",
-        *[f"{a} & {b} \\\\" for a, b in rows], r"\bottomrule", r"\end{tabular}"]))
+        r"\begin{tabular}{@{}ll@{\hspace{2em}}ll@{}}", r"\toprule", r"quantity & value & quantity & value \\",
+        r"\midrule", *[f"{a} & {b} & {c} & {d} \\\\" for (a, b), (c, d) in pairs], r"\bottomrule", r"\end{tabular}"]))
 
 
 CONFIG_COLS = [("volumes", "vol."), ("slice_axis", "axis"), ("optim", "optim."), ("lr_g", r"$\eta_G$"),
@@ -168,12 +170,12 @@ def supp_qstarg():
     if not G:
         return
     kinds = list(next(iter(G.values()))[1]["patients"][0]["failures"])
-    # failures that no test localized in at least 5% of some generator's
+    # failures that no test localized in at least 10% of some generator's
     # patients carry little information
     def localized(kind):
         for _, res in G.values():
             f = [p["failures"][kind] for p in res["patients"] if kind in p["failures"]]
-            if f and max(np.mean([x[m]["det"] for x in f]) for m in (mt.QG_METHOD, mt.QG_COMMISSION, "Q-dn")) >= 0.05:
+            if f and max(np.mean([x[m]["det"] for x in f]) for m in (mt.QG_METHOD, mt.QG_COMMISSION, "Q-dn")) >= 0.10:
                 return True
         return False
     kinds = [k for k in kinds if localized(k)]
