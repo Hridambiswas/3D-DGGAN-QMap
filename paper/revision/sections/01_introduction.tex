@@ -56,7 +56,8 @@ failures, without weakening the guarantee (Section~\ref{sec:method}).
 \item \textbf{\QG}, a null learned from a trained generator's own errors on
 patients it never saw, calibrated by split conformal
 inference~\cite{vovk2005alrw,lei2018conformal}, which makes \Qs{} applicable
-to real synthesis output, where any hand-made corruption null fails.
+to real synthesis output, where a hand-made corruption null flags nearly all
+tissue.
 \item A \textbf{multi-organ validation} on 90 CT organs (30 livers, spines and
 brains) with exact ground truth: false-cluster rates on lesion-free volumes,
 detection and extent over lesion size and contrast, failures of structure
@@ -64,10 +65,10 @@ that keep the local intensity, robustness to elastic misalignment, and
 comparisons with parametric, voxel-level and intensity-difference
 alternatives, all with confidence intervals (Sections~\ref{sec:setup}
 and~\ref{sec:results}).
-\item An \textbf{application to trained generators}: a 3D-DGGAN
-reimplementation trained on TotalSegmentator CT, evaluated on held-out
-patients and analysed with \QG, which quantifies the smallest synthesis
-failure each generator allows to be localized.
+\item An \textbf{application to real generators}: 3D-DGGAN reimplementations
+trained on TotalSegmentator liver, spine and brain CT, and NVIDIA's public
+MAISI latent-diffusion model, analysed with \QG, which quantifies the
+smallest synthesis failure each generator allows to be localized.
 \item Two \textbf{negative results} with practical consequences: a
 finite-sample confidence bound on local SSIM, though well motivated, cannot
 change a per-voxel standardized score (Proposition~\ref{prop:m4}); and raw
