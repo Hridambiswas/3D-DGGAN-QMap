@@ -41,7 +41,7 @@ scan, raw and after 2\,mm smoothing (medians over subjects).}
 \subsection{Calibration}\label{sec:res-calibration}
 Table~\ref{tab:calibration} reports the share of anomaly-free volumes in
 which each rule reported at least one cluster. With one null set per
-subject, the rule of earlier voxel-wise maps exceeded the nominal 5\% on
+subject, the parametric rule exceeded the nominal 5\% on
 every organ (liver \PubLiver, spine \PubSpine, brain \PubBrain), and \Qs{}
 reported a false cluster in \CluLiver, \CluSpine{} and \CluBrain{} of
 volumes. The test volumes of a subject share its threshold, so these
@@ -50,12 +50,12 @@ estimates carry the spread of the conditional rate
 repeated the study on every organ with four further independent null sets
 per subject (\RepVols{} volumes per organ in all). Over the five null sets,
 \Qs{} reported a false cluster in \CluRepLiver, \CluRepSpine{} and
-\CluRepBrain{} of volumes and the published rule in \PubRepLiver,
+\CluRepBrain{} of volumes and the parametric rule in \PubRepLiver,
 \PubRepSpine{} and \PubRepBrain. The number of false clusters per null set
 followed the beta-binomial law that exchangeability implies (goodness of
 fit $p\geq\RepGofMin$), and subjects differed no more than reshuffling null
 sets among them produces (permutation $p\geq\RepSubjPMin$): no anatomy was
-systematically miscalibrated (Fig.~\ref{fig:subjects}). The published
+systematically miscalibrated (Fig.~\ref{fig:subjects}). The parametric
 rule's rate reached \PubSubjMax{} in individual subjects. Voxel-level
 maximum-statistic control was also valid; BH alone, which under the
 complete null controls the same error at $q$, reported clusters at about
@@ -77,7 +77,7 @@ under the warp. Nominal level 5\%.}
 \centering
 \includegraphics[width=\columnwidth]{calibration_subjects}
 \caption{False-cluster rate of each subject over its five null sets
-(50 anomaly-free volumes), for the published rule and for \Qs. Grey: the
+(50 anomaly-free volumes), for the parametric rule and for \Qs. Grey: the
 range of 90\% of subjects for a rule exactly at 5\% whose threshold is the
 order statistic of 39 null maps.}
 \label{fig:subjects}
@@ -103,7 +103,7 @@ with a false cluster over the nine lesion configurations;
 Fig.~\ref{fig:detection} shows the dependence on contrast. With a lesion
 present, \Qs{} at 4\,mm reported a false cluster away from it in
 \FcCluAll{} of volumes, whereas BH-formed clusters did so in \FcPubAll{}
-(published rule) and \FcBhAll{} (corrected p-values): a strong lesion lowers
+(parametric rule) and \FcBhAll{} (corrected p-values): a strong lesion lowers
 the BH cut-off for every voxel. The coarse-to-fine variant inherits that
 defect in its second stage (false clusters in \TsFcRange{} of volumes) and
 did not improve Dice over \Qs{} at 2.5\,mm. For these lesions, which only
@@ -132,7 +132,7 @@ and share of volumes with a false cluster more than 15\,mm from the lesion
 \includegraphics[width=0.85\textwidth]{detection_rate}
 \caption{Detection rate against lesion contrast, averaged over the three
 radii, 30 subjects per organ: local SSIM (\Qs), the local intensity
-difference, both combined by a calibrated maximum, and the published rule;
+difference, both combined by a calibrated maximum, and the parametric rule;
 the local difference and the combination nearly coincide. Per-lesion rates
 and Dice are in supplementary Tables S4--S6.}
 \label{fig:detection}
