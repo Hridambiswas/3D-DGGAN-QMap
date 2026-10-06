@@ -531,6 +531,10 @@ def more_numbers(N, S, G):
         N[f"QgCommitTen{name}"] = det("commission_r10_d0.5", QG_COMMISSION)
         N[f"QgPsnr{name}"] = f"{np.median([p['psnr'] for p in pts]):.1f}"
     N["MaisiN"] = N.get("QgNMaisiA", q)
+    ms = load(os.path.join(ROOT, "qstar", "results", "generator", "maisi_stats.json"))
+    for key, name in (("recon_mae", "MaisiAeMae"), ("gen_mae", "MaisiGenMae")):
+        v = [r[key] for r in ms["patients"] if key in r] if ms else []
+        N[name] = f"{np.median(v):.0f}" if v else q
     # false-cluster rates averaged over many random role assignments
     means = []
     for tag, name in (("r2_liver_adam", "Adam"), ("r2_brain_rmsprop_half", "Brain"), ("r2_spine_adam", "Spine"),
