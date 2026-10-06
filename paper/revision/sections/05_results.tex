@@ -200,7 +200,10 @@ On the liver generator's reconstructions of unseen patients, the
 corruption-model null flagged \PubFlagged{} of the analysed tissue in every
 patient (Table~\ref{tab:qstarg}). \QG's omission and
 commission tests reported a false cluster for \QgFwer{} and \QgFwerRef{} of
-lesion-free patients. The generator kept almost none of an inserted lesion
+lesion-free patients. Each test's threshold depends on its calibration set,
+so one assignment of patients to fit, calibration and test gives a noisy
+rate; over 20 random assignments the two tests averaged \QgRepFwerAdam{} and
+\QgRepFwerRefAdam. The generator kept almost none of an inserted lesion
 (\QgKept{} of its contrast for a 15\,mm lesion), and erasing it moved PSNR by
 \QgDpsnr\,dB. The omission test localized \QgOmit{} of 15\,mm erasures at the
 strongest contrast and \QgOmitThree{} at 96\,HU; the commission test found
@@ -223,12 +226,15 @@ normal in-body error (\GenSpineMae\,HU).
 
 MAISI's autoencoder shows the other end of the range. It reconstructed the
 \MaisiN{} livers at a median PSNR of \QgPsnrMaisiA\,dB on the liver cube,
-against \QgPsnrAdam\,dB for our liver generator; \QG's tests stayed
-calibrated (\QgFwerMaisiA{} and \QgFwerRefMaisiA) and, with a normal error
-this small, localized \QgOmitSixMaisiA{} of 6\,mm and \QgOmitTenMaisiA{} of
+against \QgPsnrAdam\,dB for our liver generator. In the reported
+assignment the tests' false-cluster rates were \QgFwerMaisiA{} and
+\QgFwerRefMaisiA; over 20 random assignments they averaged
+\QgRepFwerMaisiA{} and \QgRepFwerRefMaisiA. With a normal error this small,
+the tests localized \QgOmitSixMaisiA{} of 6\,mm and \QgOmitTenMaisiA{} of
 10\,mm omissions at the strongest contrast (our liver generator:
 \QgOmitSixAdam{} and \QgOmitTenAdam), and \QgOmitSixThreeMaisiA{} of 6\,mm
-omissions at 96\,HU.
+omissions at 96\,HU. Across all generators and both tests, the false-cluster
+rate averaged over random assignments lay between \QgRepRange.
 
 \begin{table*}[t]
 \caption{\QG{} on unseen patients: share of lesion-free patients with a
