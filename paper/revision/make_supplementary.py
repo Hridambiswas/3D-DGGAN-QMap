@@ -195,6 +195,25 @@ def supp_qstarg():
         r"\midrule", *rows, r"\bottomrule", r"\end{tabular}"]))
 
 
+def supp_maisi():
+    """Liver texture and error of MAISI's two outputs against the scan."""
+    s = mt.load(os.path.join(ROOT, "qstar", "results", "generator", "maisi_stats.json"))
+    if not s:
+        return
+    rows = s["patients"]
+    iq = lambda k: (lambda v: f"{np.median(v):.0f} [{np.percentile(v, 25):.0f}, {np.percentile(v, 75):.0f}]")(
+        [r[k] for r in rows if k in r]) if any(k in r for r in rows) else "--"
+    body = [f"scan & {iq('scan_sd')} & -- \\\\",
+            f"MAISI autoencoder (A) & {iq('recon_sd')} & {iq('recon_mae')} \\\\",
+            f"MAISI from TotalSegmentator labels (B) & {iq('gen_sd')} & {iq('gen_mae')} \\\\"]
+    if "example_mask_gen_liver_sd" in s:
+        body.append(f"MAISI from its own example labels & {s['example_mask_gen_liver_sd']:.0f} & -- \\\\")
+    write("supp_maisi", "\n".join([
+        r"\begin{tabular}{@{}lcc@{}}", r"\toprule",
+        r"volume & liver SD (HU) & liver MAE to scan (HU) \\", r"\midrule", *body,
+        r"\bottomrule", r"\end{tabular}"]))
+
+
 def main():
     S = mt.load(os.path.join(ROOT, "qstar", "results", "native", "summary.json")) or {}
     supp_constants()
@@ -203,6 +222,7 @@ def main():
     supp_structure(S)
     supp_misalignment(S)
     supp_qstarg()
+    supp_maisi()
     print("wrote", len(glob.glob(os.path.join(mt.TAB, "supp_*.tex"))), "supplementary tables")
 
 
