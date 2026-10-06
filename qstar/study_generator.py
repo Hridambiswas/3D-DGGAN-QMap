@@ -33,6 +33,7 @@ is applied to the same reconstructions for contrast.
     python study_generator.py --organ liver --tag r2_liver_adam \
         --weights ../weights/r2_liver_adam_best.pt --split ../data/splits/r2_liver_adam.json \
         --data_root <folder holding liver/{train,val}> --folds 3
+    python study_generator.py --organ liver --tag maisi_gen --pairs <maisi work>/pairs_gen --folds 3
 """
 import argparse
 import glob
@@ -132,14 +133,23 @@ def site(mask_np, sp, r_mm, rng):
 
 
 class Patient:
+    """A reference x and the generator's output r: G(E(x)) for our
+    generators, or a precomputed pair (x, r, mm) from an external generator
+    (--pairs, e.g. maisi_pairs.py)."""
+
     def __init__(self, path, organ, mm, G, E):
-        self.sid = os.path.basename(path)[:-4]
-        x_np = np.load(path).astype(np.float32)
+        if path.endswith(".npz"):
+            d = np.load(path)
+            self.sid = os.path.basename(path)[:-4]
+            x_np, r_np, mm = d["x"].astype(np.float32), d["r"].astype(np.float32), float(d["mm"])
+        else:
+            self.sid = os.path.basename(path)[:-4]
+            x_np, r_np = np.load(path).astype(np.float32), None
         self.sp = (mm, mm, mm)
         self.mask_np = region_mask(x_np, organ)
         self.mask = torch.from_numpy(self.mask_np).to(DEV)
         self.x = torch.from_numpy(x_np).to(DEV)
-        self.r = reconstruct(G, E, self.x)
+        self.r = reconstruct(G, E, self.x) if r_np is None else torch.from_numpy(r_np).to(DEV)
         self.s, self.f, self.qmean = scores(self.x, self.r, self.mask, self.sp)
 
 
@@ -155,15 +165,23 @@ def fold_roles(n_items, folds, rng):
 def main(a):
     torch.backends.cudnn.benchmark = True
     meta = json.load(open(os.path.join(ROOT, "data", "metadata", "dataset_v2.json")))
-    mm = lambda f: meta[os.path.basename(f)[:-4]]["organs"][a.organ]["mm_per_voxel"]
-    tr = sorted(glob.glob(os.path.join(a.data_root, a.organ, "train", "*.npy")))
-    va = sorted(glob.glob(os.path.join(a.data_root, a.organ, "val", "*.npy")))
-    if a.split:
-        seen = set(json.load(open(a.split))["train"])
-        unseen = [f for f in tr if os.path.basename(f)[:-4] not in seen] + va
+    mm = lambda f: meta[os.path.basename(f)[:-4]]["organs"][a.organ]["mm_per_voxel"] if f.endswith(".npy") else 0
+    if a.pairs:
+        # an external generator: its outputs are given, so an omission is a
+        # lesion in the scan that the output lacks by construction (MAISI
+        # generates from anatomy labels, which do not contain the lesion)
+        unseen = sorted(glob.glob(os.path.join(a.pairs, "*.npz")))
+        G = E = None
+        ck = {"epoch": -1}
     else:
-        unseen = tr[a.trained_on:] + va
-    G, E, ck = load_generator(a.weights, DEV)
+        tr = sorted(glob.glob(os.path.join(a.data_root, a.organ, "train", "*.npy")))
+        va = sorted(glob.glob(os.path.join(a.data_root, a.organ, "val", "*.npy")))
+        if a.split:
+            seen = set(json.load(open(a.split))["train"])
+            unseen = [f for f in tr if os.path.basename(f)[:-4] not in seen] + va
+        else:
+            unseen = tr[a.trained_on:] + va
+        G, E, ck = load_generator(a.weights, DEV)
     rng = np.random.default_rng(seed_for(a.tag, "roles"))
     if a.folds > 1:
         roles = list(fold_roles(len(unseen), a.folds, rng))
@@ -178,7 +196,8 @@ def main(a):
     def patient(i):
         return Patient(unseen[i], a.organ, mm(unseen[i]), G, E)
 
-    out = {"tag": a.tag, "organ": a.organ, "weights": os.path.basename(a.weights),
+    out = {"tag": a.tag, "organ": a.organ,
+           "weights": os.path.basename(a.weights) if a.weights else os.path.abspath(a.pairs),
            "n_unseen": len(unseen), "folds": [], "patients": []}
     sign = OMISSION_SIGN[a.organ]
     for fi, (test, fit, cal) in enumerate(roles):
@@ -257,9 +276,9 @@ def main(a):
                     T_np = T.cpu().numpy() & p.mask_np
                     near = near_lesion(T_np, p.sp)
                     x2 = (p.x + off).clamp(0, 1)
-                    r2 = reconstruct(G, E, x2)
+                    r2 = p.r if G is None else reconstruct(G, E, x2)
                     s2, f2, q2 = scores(x2, r2, p.mask, p.sp)
-                    kept = float((r2 - p.r)[T].mean() / (x2 - p.x)[T].mean())
+                    kept = 0.0 if G is None else float((r2 - p.r)[T].mean() / (x2 - p.x)[T].mean())
                     fails[f"omission_r{r_mm:g}_d{d:g}"] = {
                         "kept": kept, "dpsnr": psnr(x2, r2) - row["psnr"], "dq": q2 - p.qmean,
                         **{m: detection_metrics(anomaly(p, s2, f2, m, cl), T_np, near, p.sp)
@@ -315,7 +334,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--organ", required=True, choices=("liver", "spine", "brain"))
     p.add_argument("--tag", required=True)
-    p.add_argument("--weights", required=True)
+    p.add_argument("--weights", default=None, help="one of our generators (G and E)")
+    p.add_argument("--pairs", default=None,
+                   help="or a folder of precomputed <sid>.npz pairs (x, r, mm) from an external generator")
     p.add_argument("--split", default=None, help="the run's <organ>_split.json (preferred)")
     p.add_argument("--trained_on", type=int, default=0,
                    help="without --split: the run trained on the first N sorted volumes")
