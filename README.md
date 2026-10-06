@@ -60,10 +60,13 @@ generator's errors on unseen patients and a split-conformal threshold.
   the intensity difference is blind; SSIM and the combination see them.
 - With a lesion present, BH-formed clusters report false clusters far from
   it in 60–67% of volumes; Q\* in 4%.
-- Real reconstructions: the draft's corruption null flags 99–100% of tissue;
-  Q\*-G reports a false cluster for 4.8% of 83 unseen livers and 4.7% of 64
-  unseen brains, and localizes erased 15 mm lesions in 48% (liver) and 55%
-  (brain) of patients.
+- Real generator output: the draft's corruption null flags 89–100% of
+  tissue. Q\*-G's false-cluster rate, averaged over random assignments of
+  patients to fit, calibration and test, stays near 5% for every generator
+  (our liver, spine and brain generators and NVIDIA's MAISI). Erased 15 mm
+  lesions are localized in 48% of patients with our liver generator and 83%
+  with MAISI's autoencoder; MAISI generating from labels departs from the
+  scan everywhere, and no injected failure stands out from that.
 
 Every number of the manuscript is generated from the result files by
 `paper/revision/make_tables.py`.
