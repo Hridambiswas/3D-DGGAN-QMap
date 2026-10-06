@@ -54,10 +54,26 @@ with the adversarial term normalized by its running mean).
 \input{tables/supp_training}
 \end{table}
 
+\section{The Organs}
+Table~\ref{tab:s-geometry} characterizes the 90 organs of the controlled
+studies. (The paper cites the tables of this supplement by number: S3
+organs, S4 voxel-level calibration, S5--S7 detection, S9 misalignment, S10
+\QG.)
+
+\begin{table}[H]
+\caption{The 90 organs: volume (median and interquartile range), voxels on
+the surface, effective sample size of the 2.5\,mm window, share of the organ
+where it is truncated ($n_\mathrm{eff}$ below half its median), noise level,
+and the local SSIM an anatomically perfect generator would reach against the
+scan, raw and after 2\,mm smoothing (medians over subjects).}
+\label{tab:s-geometry}
+\centering\footnotesize
+\input{tables/geometry}
+\end{table}
+
 \section{Voxel-Level Calibration}
 Table~\ref{tab:s-exceedance} gives the voxel-level calibration summarized in
-Section~V-B of the paper. (The paper cites the tables of this supplement by
-number: S3 here, S4--S6 detection, S8 misalignment, S9 \QG.)
+Section~V-B of the paper.
 
 \begin{table}[H]
 \caption{Voxel-level calibration: empirical over nominal exceedance at
