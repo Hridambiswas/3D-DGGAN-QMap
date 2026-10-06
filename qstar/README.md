@@ -7,7 +7,8 @@
 | `run_native_studies.py` | runs geometry, calibration, detection and misalignment for every organ, one process each, resumable |
 | `summarize_native.py` | aggregates per-subject records into `results/native/summary.json`: intervals that resample subjects, beta-binomial fit and subject permutation test for the replication, paired Wilcoxon tests, runtime |
 | `study_noise.py` | the noise ceiling of local SSIM on CT |
-| `study_generator.py` | Q\*-G: Q\* on real generator output with a split-conformal, generator-specific null |
+| `study_generator.py` | Q\*-G: Q\* on real generator output with a split-conformal, generator-specific null; `--pairs` takes an external generator's outputs, `--null_repeats` averages the false-cluster rate over random role assignments |
+| `maisi_pairs.py` | NVIDIA's MAISI as an external generator: TotalSegmentator scans and 132-class labels, its autoencoder (A) and label-conditioned generation (B), liver cubes for Q\*-G, output statistics |
 | `exp_calibration.py`, `exp_generator_null.py`, `exp_generator_null_brain.py` | the first experiments of 2026-10-02 (6 brain cubes, one liver generator) that motivated the revision |
 | `FINDINGS.md` | the review that drove the revision, with its later corrections |
 | `results/` | every result file quoted in the manuscript |
