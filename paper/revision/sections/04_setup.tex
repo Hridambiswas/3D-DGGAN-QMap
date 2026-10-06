@@ -112,6 +112,21 @@ brain (all 105). The spine generator was trained with Adam for 250 epochs on
 600 of 1019 volumes, and a second brain generator on 52 of 105 brains, so
 that enough patients remain unseen for \QG.
 
+\emph{A strong public generator.} MAISI~\cite{guo2025maisi}, NVIDIA's
+latent-diffusion CT model (MONAI bundle 1.0.2, released weights), is applied
+to \MaisiN{} TotalSegmentator livers resampled to 1.5\,mm and cut to $256^3$
+around the liver, in two ways: (A) its image autoencoder, through which
+every MAISI volume is decoded, reconstructs the central $192^3$ in one pass;
+(B) a new CT is generated from the patient's own anatomy labels
+(TotalSegmentator structures mapped to MAISI's label set, body tissue
+labelled as such; ControlNet, rectified flow, 30 steps). Each output is cut to
+the liver cube exactly as the training cubes are. MAISI was probably trained
+on data that include TotalSegmentator, so these patients are not guaranteed
+unseen; \QG's guarantee needs only that calibration and test patients be
+exchangeable, which holds. An omission is a lesion inserted into the scan
+alone: (B) generates from labels that do not contain it, and for (A) it
+simulates a decoder that drops it.
+
 \subsection{Metrics and Statistics}
 A lesion is detected if $\mathcal A\cap\mathcal T\neq\emptyset$; we also
 report Dice$(\mathcal A,\mathcal T)$, $|\mathcal A|/|\mathcal T|$, the voxel
