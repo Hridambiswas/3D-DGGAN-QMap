@@ -18,6 +18,7 @@ recommends at 1.5 mm, and the largest a 12 GB GPU generates).
     python maisi_pairs.py recon            # A
     python maisi_pairs.py generate         # B
     python maisi_pairs.py pairs            # 128^3 liver cubes for study_generator --pairs
+    python maisi_pairs.py stats            # liver texture and error of each output
 
 Every step resumes: a subject whose output exists is skipped.
 """
@@ -266,6 +267,40 @@ def generate(a):
         torch.cuda.reset_peak_memory_stats()
 
 
+# ---------------------------------------------------------------------- stats
+def stats(a):
+    """Per patient: the liver's texture (SD) and the error (MAE) of each
+    output against the scan, in HU, inside the liver label; and, for
+    reference, MAISI generating from its own example label map
+    (--example: an npz made like prep's, with the generated image under gen/)."""
+    rows = []
+    for f in subjects(a):
+        sid = os.path.basename(f)[:-4]
+        d = np.load(f)
+        liver = d["label"] == 1
+        x = d["ct"].astype(np.float32)[liver]
+        row = {"sid": sid, "scan_sd": float(x.std())}
+        for kind in ("recon", "gen"):
+            p = os.path.join(a.work, kind, f"{sid}.npz")
+            if os.path.exists(p):
+                g = np.load(p)["ct"].astype(np.float32)[liver]
+                row[f"{kind}_sd"] = float(g.std())
+                row[f"{kind}_mae"] = float(np.abs(g - x).mean())
+        rows.append(row)
+    out = {"patients": rows}
+    if a.example and os.path.exists(a.example):
+        lab = np.load(a.example)["label"]
+        g = np.load(os.path.join(os.path.dirname(os.path.dirname(a.example)), "gen",
+                                 os.path.basename(a.example)))["ct"].astype(np.float32)
+        out["example_mask_gen_liver_sd"] = float(g[lab == 1].std())
+    path = os.path.join(HERE, "results", "generator", "maisi_stats.json")
+    json.dump(out, open(path, "w"), indent=1)
+    med = lambda k: float(np.median([r[k] for r in rows if k in r])) if any(k in r for r in rows) else float("nan")
+    print(f"[stats] {len(rows)} patients: liver SD scan {med('scan_sd'):.0f}, autoencoder {med('recon_sd'):.0f}, "
+          f"generated {med('gen_sd'):.0f} HU; MAE autoencoder {med('recon_mae'):.0f}, generated "
+          f"{med('gen_mae'):.0f} HU -> {path}")
+
+
 # ---------------------------------------------------------------------- pairs
 def pairs(a):
     """The liver cube of each scan and of MAISI's output, made exactly as the
@@ -297,7 +332,8 @@ def pairs(a):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("step", choices=("prep", "recon", "generate", "pairs"))
+    p.add_argument("step", choices=("prep", "recon", "generate", "pairs", "stats"))
+    p.add_argument("--example", default=None, help="stats: MAISI's example label map, prepared like prep's")
     p.add_argument("--maisi", default=os.path.join(PKG, "maisi"), help="the MAISI bundle (configs, models, scripts)")
     p.add_argument("--work", default=os.path.join(PKG, "maisi", "work"))
     p.add_argument("--zip", default=os.path.join(PKG, "02_datasets", "raw", "Totalsegmentator_dataset_v201.zip"))
@@ -315,4 +351,4 @@ if __name__ == "__main__":
     a = p.parse_args()
     if a.monai_path and os.path.isdir(a.monai_path):
         sys.path.insert(0, a.monai_path)
-    {"prep": prep, "recon": recon, "generate": generate, "pairs": pairs}[a.step](a)
+    {"prep": prep, "recon": recon, "generate": generate, "pairs": pairs, "stats": stats}[a.step](a)
