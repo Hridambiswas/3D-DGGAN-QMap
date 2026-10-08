@@ -1,77 +1,77 @@
 \section{Introduction}
 
 \IEEEPARstart{T}{hree-dimensional} medical images underpin organ
-classification, lesion segmentation and anomaly detection, yet their
-availability is limited by privacy regulation and acquisition cost.
-Generative models that synthesize additional volumes are a natural response:
-3D-native adversarial networks such as HA-GAN~\cite{sun2022hagan} and
+classification, lesion segmentation and anomaly detection, but privacy
+regulation and acquisition cost limit how many are available. Generative
+models that synthesize additional volumes are an obvious response. 3D-native
+adversarial networks such as HA-GAN~\cite{sun2022hagan} and
 3D-DGGAN~\cite{kim2024dggan} model volumetric structure directly, and latent
 and wavelet diffusion models~\cite{zhu2023makeavolume,wang2024meddiffusion,guo2025maisi,friedrich2024wdm}
-now reach higher resolution still.
+now reach even higher resolution.
 
-How such models are judged has changed far less. 3D-DGGAN, for instance, is
-evaluated with Maximum Mean Discrepancy (MMD)~\cite{gretton2012mmd}, Fr\'echet
-Inception Distance (FID)~\cite{heusel2017fid}, LPIPS~\cite{zhang2018lpips} and
-PSNR, each of which reduces fidelity to one number per model or per volume.
-These metrics are increasingly questioned for medical data: no-reference
-metrics correlate poorly with downstream suitability~\cite{deo2025metrics},
-and FID inherits natural-image features and class
+How these models are judged has changed far less. 3D-DGGAN, for instance,
+is evaluated with Maximum Mean Discrepancy (MMD)~\cite{gretton2012mmd},
+Fr\'echet Inception Distance (FID)~\cite{heusel2017fid},
+LPIPS~\cite{zhang2018lpips} and PSNR, each of which reduces fidelity to one
+number per model or per volume. For medical data these metrics are
+increasingly questioned: no-reference metrics correlate poorly with
+downstream suitability~\cite{deo2025metrics}, and FID inherits
+natural-image features and class
 biases~\cite{kynkaanniemi2023imagenet,stein2023flaws}. Above all, a scalar
-cannot localize: a volume with a high PSNR may still contain a small,
-clinically relevant region that is poorly synthesized.
+cannot localize. A volume with a high PSNR may still contain a small,
+clinically relevant region that was poorly synthesized.
 
-A voxel-wise similarity map, such as a sliding-window SSIM~\cite{wang2004ssim}
-map between a generated volume and a reference, is the natural remedy, and
-it has three defects. It is \emph{uncalibrated}: the map has no reference
-distribution, so no level separates a finding from ordinary local variation,
-and the map is rendered as colour over the whole organ. It \emph{presumes
-alignment}: a generated volume is not in voxel correspondence with any real
-one, so a sub-millimetre displacement is reported as a fidelity failure. And
-it \emph{ignores geometry}: a cubic window in voxels is anisotropic whenever
-the scan is, and at the organ surface it averages tissue from outside the
-organ into the estimate.
+A voxel-wise similarity map, such as a sliding-window
+SSIM~\cite{wang2004ssim} map between a generated volume and a reference, is
+the natural remedy, but it has three defects. First, it is
+\emph{uncalibrated}. The map has no reference distribution, so no level
+separates a finding from ordinary local variation, and the whole organ ends
+up coloured. Second, it \emph{presumes alignment}. A generated volume is not
+in voxel correspondence with any real one, so a sub-millimetre displacement
+is reported as a fidelity failure. Third, it \emph{ignores geometry}: a
+cubic window in voxels is anisotropic whenever the scan is, and at the organ
+surface it averages in tissue from outside the organ.
 
-Statistical maps in neuroimaging have long been thresholded with explicit
-error control, by false-discovery-rate selection~\cite{benjamini1995fdr,genovese2002fdr}
-and by cluster-extent inference with random-field~\cite{worsley1996rft} or
+Neuroimaging has long thresholded statistical maps with explicit error
+control, by false-discovery-rate
+selection~\cite{benjamini1995fdr,genovese2002fdr} and by cluster-extent
+inference with random-field~\cite{worsley1996rft} or
 permutation~\cite{nichols2002permutation,hayasaka2003cluster} thresholds.
-That experience also carries a warning: cluster inference that leans on
-parametric assumptions can inflate false positives far beyond the nominal
-level~\cite{eklund2016cluster}. We find the same failure here. Referring
-standardized similarity scores to a normal distribution, or setting the
-cluster threshold from a handful of null maps, reports false clusters in a
-large fraction of volumes that contain no anomaly at all.
+That literature also carries a warning, because cluster inference that
+leans on parametric assumptions can inflate false positives far beyond the
+nominal level~\cite{eklund2016cluster}. We ran into the same failure. When
+standardized similarity scores are referred to a normal distribution, or
+the cluster threshold is set from a handful of null maps, false clusters
+appear in a large fraction of volumes that contain no anomaly at all.
 
 This paper makes voxel-wise quality mapping both calibrated and usable on
-real synthesis output. Its contributions are:
+real synthesis output. Our contributions are the following.
 \begin{itemize}
-\item \textbf{\Qs}, which combines a mask-restricted window in millimetres,
+\item \textbf{\Qs} combines a mask-restricted window in millimetres,
 deformation-tolerant matching that removes the alignment requirement and
 returns a displacement field, and a Monte-Carlo null with leave-one-out
-empirical p-values and permutation cluster-extent inference. The probability
-of reporting any false cluster is at most $\alpha$ in finite samples
-(Proposition~\ref{prop:fwer}), and the same calibration combines local SSIM
-with a local intensity difference, two statistics that see different
+empirical p-values and permutation cluster-extent inference. The
+probability of reporting any false cluster is at most $\alpha$ in finite
+samples (Proposition~\ref{prop:fwer}). The same calibration combines local
+SSIM with a local intensity difference, two statistics that see different
 failures, without weakening the guarantee (Section~\ref{sec:method}).
-\item \textbf{\QG}, a null learned from a trained generator's own errors on
-patients it never saw, calibrated by split conformal
-inference~\cite{vovk2005alrw,lei2018conformal}, which makes \Qs{} applicable
+\item \textbf{\QG} learns the null from a trained generator's own errors on
+patients it never saw and calibrates it by split conformal
+inference~\cite{vovk2005alrw,lei2018conformal}. This makes \Qs{} applicable
 to real synthesis output, where a hand-made corruption null flags nearly all
 tissue.
-\item A \textbf{multi-organ validation} on 90 CT organs (30 livers, spines and
-brains) with exact ground truth: false-cluster rates on lesion-free volumes,
-detection and extent over lesion size and contrast, failures of structure
-that keep the local intensity, robustness to elastic misalignment, and
-comparisons with parametric, voxel-level and intensity-difference
-alternatives, all with confidence intervals (Sections~\ref{sec:setup}
-and~\ref{sec:results}).
-\item An \textbf{application to real generators}: 3D-DGGAN reimplementations
-trained on TotalSegmentator liver, spine and brain CT, and NVIDIA's public
-MAISI latent-diffusion model, analysed with \QG, which quantifies the
-smallest synthesis failure each generator allows to be localized.
-\item Two \textbf{negative results} with practical consequences: a
+\item A \textbf{multi-organ validation} on 90 CT organs (30 livers, spines
+and brains) with exact ground truth, covering calibration, detection,
+structural failures and misalignment against parametric, voxel-level and
+intensity-difference alternatives, with confidence intervals throughout
+(Sections~\ref{sec:setup} and~\ref{sec:results}).
+\item An \textbf{application to real generators}: 3D-DGGAN
+reimplementations trained on TotalSegmentator liver, spine and brain CT,
+and NVIDIA's public MAISI latent-diffusion model. \QG{} quantifies the
+smallest synthesis failure that each of them allows to be localized.
+\item Two \textbf{negative results} with practical consequences. A
 finite-sample confidence bound on local SSIM, though well motivated, cannot
-change a per-voxel standardized score (Proposition~\ref{prop:m4}); and raw
-local SSIM has a noise ceiling on CT that makes pre-smoothing necessary when
-the reference is a real scan.
+change a per-voxel standardized score (Proposition~\ref{prop:m4}). And raw
+local SSIM has a noise ceiling on CT that makes pre-smoothing necessary
+when the reference is a real scan.
 \end{itemize}
