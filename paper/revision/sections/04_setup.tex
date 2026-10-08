@@ -1,29 +1,30 @@
 \section{Experimental Setup}\label{sec:setup}
 
 \subsection{Data}
-All data are from the TotalSegmentator v2.0.1
+All data come from the TotalSegmentator v2.0.1
 release~\cite{wasserthal2023totalsegmentator}: 1228 CT scans at 1.5\,mm
 isotropic spacing with expert-corrected organ masks (CC BY 4.0). We use the
 liver, the spine (the union of the vertebra masks) and the brain. The data
 are public and de-identified, so no ethical approval was required.
 
-\emph{Native-resolution crops for \Qs.} \Qs{} is defined in physical units,
-so its experiments run at the scans' own spacing on the organ's bounding box
-plus a 12\,mm margin. For each organ we take 30 subjects: first the subject
-of an earlier single-subject analysis (s0011 for liver and spine, s1206 for
-brain), then subjects in a fixed pseudo-random order, keeping only complete
-organs (livers and brains not truncated by the field of view, brains of at
-least 800\,mL, spines with at least ten vertebrae). Intensities are mapped to
-$[0,1]$ with one fixed window per organ, chosen from pooled in-mask
-percentiles: liver $-100$ to $220$\,HU, spine $-160$ to $1240$\,HU, brain
-$-50$ to $150$\,HU. Supplementary Table~S3 characterizes the 90 organs.
+\emph{Native-resolution crops for \Qs.} Since \Qs{} is defined in physical
+units, its experiments run at the scans' own spacing, on the organ's
+bounding box plus a 12\,mm margin. For each organ we take 30 subjects: first
+the subject of an earlier single-subject analysis (s0011 for liver and
+spine, s1206 for brain), then subjects in a fixed pseudo-random order,
+keeping only complete organs (livers and brains not truncated by the field
+of view, brains of at least 800\,mL, spines with at least ten vertebrae).
+Intensities are mapped to $[0,1]$ with one fixed window per organ, chosen
+from pooled in-mask percentiles: liver $-100$ to $220$\,HU, spine $-160$ to
+$1240$\,HU, brain $-50$ to $150$\,HU.
 
-\emph{Training volumes for the generators.} For generator training each organ
-is cropped to its bounding box, padded to a cube in millimetres so that
-proportions are preserved, windowed as above (brain voxels outside the brain
-mask set to background), and resampled to $128^3$. A deterministic hash of
-the subject identifier assigns 10\% of subjects to a held-out set that is
-never trained on: 783/83 livers, 1019/117 spines and 105/11 whole brains.
+\emph{Training volumes for the generators.} For generator training, each
+organ is cropped to its bounding box, padded to a cube in millimetres so
+that proportions are preserved, windowed as above (brain voxels outside the
+brain mask set to background) and resampled to $128^3$. A deterministic
+hash of the subject identifier assigns 10\% of subjects to a held-out set
+that is never trained on: 783/83 livers, 1019/117 spines and 105/11 whole
+brains.
 
 \subsection{Controlled Protocol}
 The corruption model $\mathcal C$ applies a Gaussian blur of 1.2\,mm
@@ -31,20 +32,21 @@ The corruption model $\mathcal C$ applies a Gaussian blur of 1.2\,mm
 standard deviation 0.02) and, where stated, a smooth random elastic warp
 with maximum displacement 2\,mm (displacements smoothed at 10\,mm). A
 synthetic lesion is a sphere of radius $r\in\{4,6,10\}$\,mm whose intensity
-is offset by $\Delta\in\{0.05,0.10,0.20\}$ with a 1\,mm tanh taper, inserted
-before corruption at a random interior location at least
-$\min(13\,\text{mm},\,0.8\,d_{\max})$ from the organ surface, where $d_{\max}$
-is the organ's largest depth. Its support within the organ is the ground
-truth $\mathcal T$. In HU, the contrasts are 16, 32 and 64\,HU in liver, 70,
-140 and 280\,HU in spine, and 10, 20 and 40\,HU in brain.
+is offset by $\Delta\in\{0.05,0.10,0.20\}$ with a 1\,mm tanh taper. It is
+inserted before corruption at a random interior location at least
+$\min(13\,\text{mm},\,0.8\,d_{\max})$ from the organ surface, where
+$d_{\max}$ is the organ's largest depth, and its support within the organ
+is the ground truth $\mathcal T$. In HU, the contrasts are 16, 32 and
+64\,HU in liver, 70, 140 and 280\,HU in spine, and 10, 20 and 40\,HU in
+brain.
 
 \emph{Structural failures} keep the local mean and are applied after
-corruption, as a generator would produce them: inside a sphere of radius
-$r\in\{6,10\}$\,mm (same taper and placement) the volume is either replaced
-by its own 2\,mm Gaussian smoothing, removing its texture as an
+corruption, as a generator would produce them. Inside a sphere of radius
+$r\in\{6,10\}$\,mm (same taper and placement), the volume is either replaced
+by its own 2\,mm Gaussian smoothing, which removes its texture as an
 over-smoothing generator does, or overlaid with a checkerboard of
-alternating sign on the voxel grid and amplitude $a\in\{0.02,0.05\}$ (6 and
-16\,HU in liver, 28 and 70\,HU in spine, 4 and 10\,HU in brain), the
+alternating sign on the voxel grid with amplitude $a\in\{0.02,0.05\}$ (6
+and 16\,HU in liver, 28 and 70\,HU in spine, 4 and 10\,HU in brain), the
 artefact of strided transposed convolutions.
 
 Every subject receives $N=39$ null realizations. Calibration is measured on
@@ -58,21 +60,21 @@ subject (1500 volumes per organ) for \Qs, the parametric rule and the
 maximum statistic. Detection uses one corrupted volume per lesion
 configuration per subject (270 per organ), followed by 10 anomaly-free
 volumes per subject that measure the false-cluster rate of the local
-difference and of the combination; structural failures use one volume per
-configuration per
-subject (180 per organ), and misalignment one warped volume with a 10\,mm
-lesion per contrast $\Delta\in\{0.10,0.20\}$ per subject.
+difference and of the combination. Structural failures use one volume per
+configuration per subject (180 per organ), and misalignment one warped
+volume with a 10\,mm lesion per contrast $\Delta\in\{0.10,0.20\}$ per
+subject. Supplementary Table~S1 lists every constant.
 
 \subsection{Rules, Detectors and Baselines}
-We compare, on the same null realizations, a parametric rule built from
-standard components (``parametric'': $p=1-\Phi(z)$ with $z$ computed from
-the finite-sample bound $Q^+$, BH at $q=0.05$ as the cluster-forming step,
-and an extent threshold equal to the 95th percentile of the largest
-BH-formed cluster in six leave-one-out null maps, clusters of at least that
-size kept) with \Qs's rule \eqref{eq:p}--\eqref{eq:extent}. As alternatives
-we evaluate BH-formed clusters with the corrected p-values and extent
-threshold, BH alone (false-discovery-rate control, no cluster step),
-voxel-level family-wise error control by the maximum
+On the same null realizations, we compare \Qs's rule
+\eqref{eq:p}--\eqref{eq:extent} with a parametric rule built from standard
+components (``parametric''): $p=1-\Phi(z)$ with $z$ computed from the
+finite-sample bound $Q^+$, BH at $q=0.05$ as the cluster-forming step, and
+an extent threshold equal to the 95th percentile of the largest BH-formed
+cluster in six leave-one-out null maps, keeping clusters of at least that
+size. As alternatives we evaluate BH-formed clusters with the corrected
+p-values and extent threshold, BH alone (false-discovery-rate control, no
+cluster step), voxel-level family-wise error control by the maximum
 statistic~\cite{nichols2002permutation}, and uncorrected $p<10^{-3}$. For
 detection we report \Qs{} at $\sigma\in\{2.5,4,6\}$\,mm, the calibrated
 scale-space maximum over these widths, a coarse-to-fine variant that
@@ -85,57 +87,42 @@ the same null realizations.
 The generator is our reimplementation of 3D-DGGAN~\cite{kim2024dggan},
 whose public code~\cite{kim2024dggancode} comes without trained weights or a
 license; we rebuilt it from the paper and trained it on the data above. An
-encoder $E$ (five strided 3D convolutions and a linear layer) maps a volume
-to a 200-dimensional code; the generator $G$ (a linear layer and five 3D
-transposed convolutions, $\tanh$ output) receives
-$Z=\lambda_n Z_\mathrm{noise}+\lambda_c E(V)$ with $\lambda_n=\lambda_c=0.5$
-for the critics and $E(V)$ alone for reconstruction. Three
-critics~\cite{gulrajani2017wgangp} see the whole volume (five 3D
-convolutions), slabs of $s$ adjacent axial slices as channels ($s=28$ for
-liver and spine, 18 for brain; four 2D convolutions and global pooling) and
-single axial slices with their two neighbours (four 2D convolutions). The
-gradient penalty ($\lambda=10$) is applied to all three critics on every
-critic step, with two critic steps per generator step. The generator loss is
-$w_\mathrm{adv}\,\mathcal L_\mathrm{adv}/\overline{|\mathcal L_\mathrm{adv}|}+\alpha\mathcal L_\mathrm{rec}$
-with $\alpha=3$, where the adversarial term is divided by a running mean of
-its own magnitude so that $\alpha$ keeps a fixed meaning as the critics
-sharpen; $\mathcal L_\mathrm{rec}$ is the unweighted sum of the $\ell_1$
-reconstruction error, one minus the 2D SSIM on every eighth axial slice, and
-the absolute difference of the mean inter-slice gradient magnitude of real
-and reconstructed volumes. Training uses batch 4, an exponential moving
-average of the weights (decay 0.999) and model selection by held-out 3D SSIM
-on 24 validation volumes every 500 steps. We compared Adam
-($\beta=(0,0.9)$, learning rates $10^{-4}$, $4\times10^{-4}$ and $10^{-5}$
-for $G$, critics and $E$) with RMSprop ($2\times10^{-5}$, $2\times10^{-5}$,
-$2\times10^{-6}$) for 400 epochs on liver (all 783 training volumes) and
-brain (all 105). The spine generator was trained with Adam for 250 epochs on
-600 of 1019 volumes, and a second brain generator on 52 of 105 brains, so
-that enough patients remain unseen for \QG.
+encoder maps a volume to a 200-dimensional code that guides the generator,
+and three gradient-penalized critics~\cite{gulrajani2017wgangp} see the
+whole volume, slabs of adjacent axial slices and single slices; the
+supplementary material gives the architecture, losses and optimizer
+settings. Every 500 steps, training keeps the checkpoint with the best 3D
+SSIM on 24 held-out volumes (all 11 for brain). We compared Adam with
+RMSprop for 400 epochs on liver (all 783 training volumes) and brain (all
+105). The spine generator was trained with Adam for 250 epochs on 600 of
+1019 volumes, and a second brain generator on 52 of 105 brains, so that
+enough patients remain unseen for \QG. Supplementary Table~S2 lists every
+run's configuration.
 
 \emph{A strong public generator.} MAISI~\cite{guo2025maisi}, NVIDIA's
 latent-diffusion CT model (MONAI bundle 1.0.2, released weights), is applied
 to \MaisiN{} TotalSegmentator livers resampled to 1.5\,mm and cut to $256^3$
-around the liver, in two ways: (A) its image autoencoder, through which
-every MAISI volume is decoded, reconstructs the central $192^3$ in one pass;
-(B) a new CT is generated from the patient's own anatomy labels
+around the liver, in two ways. (A) Its image autoencoder, through which
+every MAISI volume is decoded, reconstructs the central $192^3$ in one pass.
+(B) A new CT is generated from the patient's own anatomy labels
 (TotalSegmentator structures mapped to MAISI's label set, body tissue
-labelled as such; ControlNet, rectified flow, 30 steps). Each output is cut to
-the liver cube exactly as the training cubes are. MAISI was probably trained
-on data that include TotalSegmentator, so these patients are not guaranteed
-unseen; \QG's guarantee needs only that calibration and test patients be
-exchangeable, which holds. An omission is a lesion inserted into the scan
-alone: (B) generates from labels that do not contain it, and for (A) it
-simulates a decoder that drops it.
+labelled as such; ControlNet, rectified flow, 30 steps). Each output is cut
+to the liver cube exactly as the training cubes are. MAISI was probably
+trained on data that include TotalSegmentator, so these patients are not
+guaranteed unseen; \QG's guarantee only needs calibration and test patients
+to be exchangeable, which holds. An omission is a lesion inserted into the
+scan alone: (B) generates from labels that do not contain it, and for (A)
+it simulates a decoder that drops it.
 
 \subsection{Metrics and Statistics}
-A lesion is detected if $\mathcal A\cap\mathcal T\neq\emptyset$; we also
+A lesion is detected if $\mathcal A\cap\mathcal T\neq\emptyset$. We also
 report Dice$(\mathcal A,\mathcal T)$, $|\mathcal A|/|\mathcal T|$, the voxel
 AUC of $z$ (lesion voxels against organ voxels more than two voxels from the
 lesion), and false clusters, i.e., clusters of $\mathcal A$ more than
 15\,mm from $\mathcal T$, beyond the reach of the widest window. Subjects
-are the unit of independence: false-cluster rates, means and exceedance
-ratios carry 95\% intervals from 2000 bootstrap resamples of subjects
-(the test volumes of one null set share its threshold, so they are not
+are the unit of independence. False-cluster rates, means and exceedance
+ratios carry 95\% intervals from 2000 bootstrap resamples of subjects (the
+test volumes of one null set share its threshold, so they are not
 independent trials), and detection rates of a single configuration carry
 exact Clopper--Pearson intervals. The number of false clusters per null set
 is compared by a $\chi^2$ test with the beta-binomial distribution
@@ -143,8 +130,8 @@ $\mathrm{BetaBin}(10;\,2,\,38)$ that exchangeability implies for $N=39$
 (Section~\ref{sec:null}), and the spread of subjects' rates by a
 permutation test that reassigns null sets to subjects at random (10\,000
 permutations). Detectors are compared by Wilcoxon signed-rank tests on
-per-subject mean Dice. Held-out
-reconstruction is scored by 3D SSIM over the body, in-body mean absolute
-error and PSNR, against two baselines that need no training: the mean
-training volume and the nearest training volume. Experiments ran on one
-NVIDIA RTX A2000 (12\,GB).
+per-subject detection rates and mean Dice. Held-out reconstruction is
+scored by 3D SSIM over the body, in-body mean absolute error and PSNR,
+against two baselines that need no training: the mean training volume and
+the nearest training volume. Experiments ran on one NVIDIA RTX A2000
+(12\,GB).
