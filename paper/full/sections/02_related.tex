@@ -1,0 +1,58 @@
+\section{Related Work}
+
+\subsection{3D Medical Image Generation}
+Early work applied 2D GANs slice by slice, which struggles with inter-slice
+continuity. 3D-native models followed, among them $\alpha$-GAN-based brain
+MRI synthesis~\cite{kwon2019alphagan}, 3D-StyleGAN~\cite{hong2021stylegan3d}
+and the hierarchical HA-GAN~\cite{sun2022hagan}.
+CT-SGAN~\cite{pesaranghader2021ctsgan} introduced slab- and slice-level
+critics, and 3D-DGGAN~\cite{kim2024dggan} added a volume-level critic and an
+encoder whose code guides the generator. Diffusion models now dominate
+high-resolution 3D synthesis, from cross-modality brain
+MRI~\cite{zhu2023makeavolume} and controllable latent
+diffusion~\cite{wang2024meddiffusion} to whole-body CT~\cite{guo2025maisi},
+text-conditioned chest CT~\cite{hamamci2024generatect} and wavelet-space
+models~\cite{friedrich2024wdm}. These methods change how volumes are
+produced, not how they are judged, so the evaluation gap we address applies
+to all of them.
+
+\subsection{Evaluating Generative Models}
+Generated volumes are usually scored with distribution-level metrics such
+as FID~\cite{heusel2017fid} and MMD~\cite{gretton2012mmd}, perceptual
+metrics such as LPIPS~\cite{zhang2018lpips}, and signal metrics such as PSNR
+and SSIM~\cite{wang2004ssim}. All of them are computed per model or per
+volume, so none can localize a failure, and their adequacy is increasingly
+questioned~\cite{deo2025metrics,kynkaanniemi2023imagenet,stein2023flaws}.
+
+\subsection{Anomaly Detection and Localization}
+Unsupervised anomaly localization compares an image with a learned model of
+normal anatomy in order to find disease. Examples include constrained
+adversarial auto-encoders~\cite{chen2018constrained}, residuals in a GAN
+latent space~\cite{schlegl2019fanogan}, auto-encoder
+variants~\cite{baur2021autoencoders} and the MOOD
+benchmark~\cite{zimmerer2022mood}. Our problem differs in its reference. We
+compare a generated volume with a reference volume to find where
+\emph{synthesis} failed, and we require an explicit error rate for every
+reported region, which these methods do not provide.
+
+\subsection{Inference on Spatial Statistic Maps}
+Neuroimaging thresholds voxel-wise statistic maps with false-discovery-rate
+control~\cite{benjamini1995fdr,genovese2002fdr} or with cluster-extent
+inference, whose threshold comes from random-field
+theory~\cite{worsley1996rft} or from permutation~\cite{nichols2002permutation,hayasaka2003cluster}.
+Threshold-free cluster enhancement~\cite{smith2009tfce} removes the
+dependence on a cluster-forming threshold. Parametric cluster inference can
+fail badly when its assumptions do not hold~\cite{eklund2016cluster}, while
+permutation thresholds remain valid. We follow the permutation logic with
+one difference: our null realizations come from a corruption model, or from
+a generator applied to unseen patients, rather than from relabelled
+subjects. Our p-values are also never zero~\cite{phipson2010permutation}.
+
+\subsection{Conformal Inference}
+Conformal methods turn exchangeable calibration data into finite-sample
+guarantees without distributional
+assumptions~\cite{vovk2005alrw,lei2018conformal}, and conformal p-values
+have been used to test for outliers with error
+control~\cite{bates2023outliers}. \QG{} applies split conformal calibration
+to whole patients, so its guarantee concerns the probability that any false
+cluster is reported for a new patient.
