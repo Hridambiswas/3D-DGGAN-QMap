@@ -1,0 +1,18 @@
+\begin{tabular}{@{}ll@{\hspace{2em}}ll@{}}
+\toprule
+quantity & value & quantity & value \\
+\midrule
+null realizations $N$ & 39 & lesion taper (mm) & 1 \\
+cluster-level error $\alpha$ & 0.05 & false cluster: distance from the lesion (mm) & 15 \\
+cluster-forming level $p_\mathrm{cf}$ & 0.001 & border shell (voxels) & 4 \\
+BH level $q$ (parametric rule, BH baselines) & 0.05 & $n_\mathrm{eff}$ strata (fraction of maximum) & 0.5, 0.8, 0.95 \\
+null maps behind the parametric threshold & 6 & lost texture: smoothing (mm) & 2 \\
+window widths $\sigma$ (mm) & 2.5, 4, 6 & \QG: window $\sigma$ (mm) & 4 \\
+variance smoothing of $s_0$ (voxels) & 2 & \QG: smoothing before scoring (mm) & 2 \\
+corruption: blur (mm) & 1.2 & \QG: context bins ($n_\mathrm{eff}$, SD, mean) & 10, 10, 4 \\
+corruption: noise SD (window units) & 0.02 & \QG: failure radii (mm) & 6, 10, 15 \\
+corruption: noise smoothing (mm) & 0.75 & \QG: omission contrasts & 0.1, 0.2, 0.3, 0.5 \\
+lesion radii (mm) & 4, 6, 10 & \QG: commission contrasts & 0.1, 0.2, 0.3, 0.5, 0.8 \\
+lesion contrasts $\Delta$ (window units) & 0.05, 0.1, 0.2 & \QG: flattening radii (mm) & 10, 15, 20 \\
+\bottomrule
+\end{tabular}
