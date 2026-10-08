@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Liver} & \multicolumn{3}{c}{Spine} & \multicolumn{3}{c}{Brain} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+detector & det.\,\% & Dice & f.c.\,\% & det.\,\% & Dice & f.c.\,\% & det.\,\% & Dice & f.c.\,\% \\
+\midrule
+\Qs, $\sigma=2.5$\,mm & 57 & 0.24 & 7 & 80 & 0.34 & 4 & 63 & 0.25 & 6 \\
+\Qs, $\sigma=4$\,mm & 66 & 0.23 & 5 & 88 & 0.30 & 2 & 68 & 0.22 & 4 \\
+\Qs, $\sigma=6$\,mm & 64 & 0.15 & 7 & 89 & 0.20 & 5 & 68 & 0.15 & 5 \\
+scale-space maximum & 67 & 0.17 & 7 & 89 & 0.21 & 4 & 70 & 0.16 & 4 \\
+coarse-to-fine (6/2.5\,mm) & 61 & 0.23 & 16 & 84 & 0.33 & 18 & 64 & 0.23 & 22 \\
+parametric rule, 4\,mm & 68 & 0.23 & 57 & 88 & 0.27 & 66 & 72 & 0.23 & 57 \\
+BH-formed clusters, 4\,mm & 65 & 0.23 & 57 & 86 & 0.29 & 83 & 69 & 0.23 & 61 \\
+BH only, 4\,mm & 65 & 0.23 & 57 & 86 & 0.29 & 83 & 69 & 0.23 & 61 \\
+voxel max-statistic, 4\,mm & 65 & 0.25 & 6 & 85 & 0.34 & 5 & 69 & 0.25 & 7 \\
+local difference $S_\Delta$, 4\,mm & 94 & 0.30 & 3 & 97 & 0.43 & 4 & 96 & 0.29 & 4 \\
+\midrule
+\textbf{\Qs{} with $S_\Delta$, 4\,mm} & 94 & 0.29 & 4 & 98 & 0.34 & 3 & 96 & 0.29 & 4 \\
+\bottomrule
+\end{tabular}
