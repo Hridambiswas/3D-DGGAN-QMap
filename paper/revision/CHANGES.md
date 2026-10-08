@@ -93,3 +93,35 @@ their studies finish.
     components, not a "published" rule: it is the draft's own construction.
 18. New title without the generator's name; authors, affiliation and funding
     statement added; abstract in J-BHI's structured form.
+
+## Read-through of 2026-10-08
+
+19. **References verified.** Every entry checked against Crossref, Semantic
+    Scholar, OpenAlex or arXiv: full author lists, pages and DOIs; IEEE
+    abbreviations; more than six authors printed as "et al." (IEEE style).
+    3D MedDiffusion is now cited as published (IEEE TMI 2025). The 3D-DGGAN
+    code is cited by its repository handle, since the account gives no name.
+    CT-ORG and HCP, named in the limitations, are now cited.
+20. **Statements made exact.** The corruption null flagged 89–100% of tissue
+    across generators, not 100% (abstract and conclusion); the misalignment
+    numbers are for the stronger contrast and now say so; the brain's border
+    exceedance (1.22×) is reported with the spine's; the mean-training-volume
+    baselines are named by training set; Table IV states that checkpoints
+    were selected on 24 held-out volumes (all 11 for brain), so brain scores
+    are optimistic; the reconstruction weight is w_rec, no longer a second
+    α; a broken sentence on the tolerance bound and a wrong cross-reference
+    are fixed.
+21. **Q\*-G's local-SSIM variant is reported.** The method said it was;
+    it was not. Calibrated the same way it averages 3.1–5.3% false clusters
+    over random assignments, localizes nothing with our liver generator, and
+    more of MAISI's 10 mm failures than the intensity tests (Table S10 now
+    gives both). Flattening, which Q\*-G was also tested on, is never
+    localized (at most 3%); this is now a stated limitation.
+22. **Prose edited** for plain, natural sentences; the generator
+    architecture moved to the supplement and two repeated passages removed,
+    to stay at 10 + 4 pages. Supplement sections are unnumbered, so S-numbers
+    refer to tables only.
+23. **Overleaf projects** in `paper/overleaf/`: the JBHI version
+    (10 + 4 pages) and an extended version (`paper/full`, 28 pages, 34
+    figures including 3D renderings, every table), which is not for
+    submission to JBHI.
