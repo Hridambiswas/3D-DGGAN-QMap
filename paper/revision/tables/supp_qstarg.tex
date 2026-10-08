@@ -1,24 +1,24 @@
-\begin{tabular}{@{}lccccccccc@{}}
+\begin{tabular}{@{}lcccccc@{}}
 \toprule
- & \multicolumn{3}{c}{Liver, Adam (783 vol.)} & \multicolumn{3}{c}{Liver, first run (140 vol.)} & \multicolumn{3}{c}{Brain, RMSprop (52 vol.)} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
-failure & test\,\% & $Q$\,\% & $\Delta$PSNR & test\,\% & $Q$\,\% & $\Delta$PSNR & test\,\% & $Q$\,\% & $\Delta$PSNR \\
+failure & \makecell{Liver\\Adam (783 vol.)} & \makecell{Liver\\first run (140 vol.)} & \makecell{Spine\\Adam (600 vol.)} & \makecell{Brain\\RMSprop (52 vol.)} & \makecell{Liver\\MAISI autoencoder} & \makecell{Liver\\MAISI from labels} \\
 \midrule
-omission, 6\,mm, 0.5 & 0 & 0 & -0.002 & 0 & 0 & -0.001 & 12 & 11 & -0.022 \\
-commission, 6\,mm, 0.3 & 0 & 0 & 0.000 & 0 & 0 & 0.000 & 2 & 6 & -0.007 \\
-omission, 10\,mm, 0.2 & 0 & 0 & -0.001 & 0 & 0 & 0.000 & 9 & 6 & -0.019 \\
-omission, 10\,mm, 0.3 & 1 & 0 & -0.002 & 0 & 0 & -0.001 & 20 & 11 & -0.041 \\
-omission, 10\,mm, 0.5 & 25 & 0 & -0.008 & 0 & 1 & -0.004 & 28 & 20 & -0.109 \\
-commission, 10\,mm, 0.2 & 0 & 0 & -0.001 & 0 & 0 & -0.001 & 2 & 9 & -0.015 \\
-commission, 10\,mm, 0.3 & 0 & 0 & -0.002 & 0 & 0 & -0.002 & 2 & 14 & -0.034 \\
-commission, 10\,mm, 0.5 & 0 & 0 & -0.006 & 0 & 0 & -0.004 & 5 & 6 & -0.098 \\
-commission, 10\,mm, 0.8 & 0 & 0 & -0.007 & 0 & 0 & -0.005 & 11 & 3 & -0.153 \\
-omission, 15\,mm, 0.2 & 1 & 0 & -0.003 & 0 & 2 & 0.000 & 20 & 8 & -0.066 \\
-omission, 15\,mm, 0.3 & 22 & 0 & -0.008 & 0 & 3 & -0.003 & 34 & 14 & -0.144 \\
-omission, 15\,mm, 0.5 & 48 & 0 & -0.026 & 15 & 4 & -0.016 & 55 & 27 & -0.366 \\
-commission, 15\,mm, 0.2 & 0 & 0 & -0.004 & 0 & 0 & -0.003 & 5 & 22 & -0.052 \\
-commission, 15\,mm, 0.3 & 2 & 0 & -0.009 & 0 & 0 & -0.007 & 20 & 25 & -0.121 \\
-commission, 15\,mm, 0.5 & 14 & 0 & -0.020 & 4 & 0 & -0.015 & 27 & 5 & -0.334 \\
-commission, 15\,mm, 0.8 & 22 & 0 & -0.023 & 5 & 0 & -0.017 & 34 & 2 & -0.488 \\
+omission, 6\,mm, 0.5 & 0 & 0 & 0 & 12 & 3 & 0 \\
+commission, 6\,mm, 0.8 & 0 & 0 & 15 & 2 & 2 & 0 \\
+omission, 10\,mm, 0.2 & 0 & 0 & 0 & 9 & 3 & 0 \\
+omission, 10\,mm, 0.3 & 1 & 0 & 0 & 20 & 15 & 0 \\
+omission, 10\,mm, 0.5 & 25 & 0 & 0 & 28 & 46 & 0 \\
+commission, 10\,mm, 0.2 & 0 & 0 & 2 & 2 & 1 & 0 \\
+commission, 10\,mm, 0.3 & 0 & 0 & 11 & 2 & 5 & 0 \\
+commission, 10\,mm, 0.5 & 0 & 0 & 37 & 5 & 31 & 0 \\
+commission, 10\,mm, 0.8 & 0 & 0 & 55 & 11 & 36 & 0 \\
+omission, 15\,mm, 0.1 & 0 & 0 & 0 & 2 & 1 & 0 \\
+omission, 15\,mm, 0.2 & 1 & 0 & 1 & 20 & 13 & 0 \\
+omission, 15\,mm, 0.3 & 22 & 0 & 1 & 34 & 55 & 0 \\
+omission, 15\,mm, 0.5 & 48 & 15 & 1 & 55 & 83 & 1 \\
+commission, 15\,mm, 0.1 & 0 & 0 & 0 & 2 & 0 & 0 \\
+commission, 15\,mm, 0.2 & 0 & 0 & 8 & 5 & 16 & 0 \\
+commission, 15\,mm, 0.3 & 2 & 0 & 27 & 20 & 42 & 0 \\
+commission, 15\,mm, 0.5 & 14 & 4 & 58 & 27 & 60 & 0 \\
+commission, 15\,mm, 0.8 & 22 & 5 & 74 & 34 & 65 & 0 \\
 \bottomrule
 \end{tabular}
