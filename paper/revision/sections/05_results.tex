@@ -11,18 +11,17 @@ whole organ and offers no threshold. Middle: the \Qs{} anomaly set from local
 SSIM, coloured by $z$, outlines the lesion, because SSIM responds mainly to
 its boundary. Right: combined with the local intensity difference by the
 calibrated maximum, the set fills the lesion and extends about one window
-width beyond it. Every coloured voxel in the middle and right panels is a
-claim at a stated error level.}
+width beyond it.}
 \label{fig:example}
 \end{figure*}
 
-\subsection{The Organs and the Noise Ceiling}
+\subsection{The Organs and the Noise Ceiling}\label{sec:res-organs}
 Supplementary Table~S3 characterizes the 90 organs. The spine is the
 outlier: \SurfSpine{} of its voxels lie on its surface, against \SurfLiver{}
 for liver and \SurfBrain{} for brain, so its window is truncated far more
 often (median $n_\mathrm{eff}$ at 2.5\,mm \NeffSpine{} against \NeffLiver{}
-and \NeffBrain). The noise ceiling is low: two independent noise
-realizations of the same anatomy, at each scan's own noise level, score a
+and \NeffBrain). The noise ceiling is low. Two independent noise
+realizations of the same anatomy, at each scan's own noise level, reach a
 median local SSIM of only \NoiseQrawLiver{} (liver), \NoiseQrawSpine{}
 (spine) and \NoiseQrawBrain{} (brain), and \NoiseQsmLiver--\NoiseQsmSpine{}
 once both are smoothed at 2\,mm.
@@ -30,27 +29,26 @@ once both are smoothed at 2\,mm.
 \subsection{Calibration}\label{sec:res-calibration}
 Table~\ref{tab:calibration} reports the share of anomaly-free volumes in
 which each rule reported at least one cluster. With one null set per
-subject, the parametric rule exceeded the nominal 5\% on
-every organ (liver \PubLiver, spine \PubSpine, brain \PubBrain), and \Qs{}
-reported a false cluster in \CluLiver, \CluSpine{} and \CluBrain{} of
-volumes. The test volumes of a subject share its threshold, so these
-estimates carry the spread of the conditional rate
-(Section~\ref{sec:null}). Because the brain estimate exceeded 5\%, we
-repeated the study on every organ with four further independent null sets
-per subject (\RepVols{} volumes per organ in all). Over the five null sets,
-\Qs{} reported a false cluster in \CluRepLiver, \CluRepSpine{} and
-\CluRepBrain{} of volumes and the parametric rule in \PubRepLiver,
-\PubRepSpine{} and \PubRepBrain. The number of false clusters per null set
-followed the beta-binomial law that exchangeability implies (goodness of
-fit $p\geq\RepGofMin$), and subjects differed no more than reshuffling null
-sets among them produces (permutation $p\geq\RepSubjPMin$): no anatomy was
-systematically miscalibrated (Fig.~\ref{fig:subjects}). The parametric
-rule's rate reached \PubSubjMax{} in individual subjects. Voxel-level
-maximum-statistic control was also valid; BH alone, which under the
-complete null controls the same error at $q$, reported clusters at about
-that level, and uncorrected thresholding in nearly every volume. With a
-2\,mm warp and $\tau=3$\,mm, \Qs{} reported a false cluster in
-\CluWarpRange{} of volumes.
+subject, the parametric rule exceeded the nominal 5\% on every organ (liver
+\PubLiver, spine \PubSpine, brain \PubBrain), and \Qs{} reported a false
+cluster in \CluLiver, \CluSpine{} and \CluBrain{} of volumes. Because the
+test volumes of a subject share its threshold, these estimates carry the
+spread of the conditional rate (Section~\ref{sec:null}). The brain estimate
+exceeded 5\%, so we repeated the study on every organ with four further
+independent null sets per subject (\RepVols{} volumes per organ in all).
+Over the five null sets, \Qs{} reported a false cluster in \CluRepLiver,
+\CluRepSpine{} and \CluRepBrain{} of volumes, and the parametric rule in
+\PubRepLiver, \PubRepSpine{} and \PubRepBrain. The number of false clusters
+per null set followed the beta-binomial law that exchangeability implies
+(goodness of fit $p\geq\RepGofMin$), and subjects differed no more than
+reshuffling the null sets among them would produce (permutation
+$p\geq\RepSubjPMin$). No anatomy was systematically miscalibrated
+(Fig.~\ref{fig:subjects}), whereas the parametric rule's rate reached
+\PubSubjMax{} in individual subjects. Voxel-level maximum-statistic control
+was also valid. BH alone, which under the complete null controls the same
+error at $q$, reported clusters at or below that level, and uncorrected
+thresholding did so in nearly every volume. With a 2\,mm warp and
+$\tau=3$\,mm, \Qs{} reported a false cluster in \CluWarpRange{} of volumes.
 
 \begin{table}[t]
 \caption{Share of anomaly-free volumes with at least one reported cluster
@@ -73,38 +71,39 @@ order statistic of 39 null maps.}
 \end{figure}
 
 At the voxel level (supplementary Table~S4), normal-theory p-values were
-anti-conservative on every organ, \ExcPhiRange{} the nominal rate at
-$p<10^{-3}$, consistent with the finite-sample argument of
-Section~\ref{sec:null}; empirical p-values were within \ExcLooRange. Pooled
-over voxels, the empirical p-values are calibrated on average but not at
-every depth: in the thin spine they were conservative in the interior
-(\ExcLooIntSpine) and anti-conservative at the border (\ExcLooBordSpine).
-Stratifying the pooled null by $n_\mathrm{eff}$ removed the imbalance
-(\ExcStratIntSpine{} and \ExcStratBordSpine). Without the masked window the
-border became conservative on liver and brain, as averaging outside tissue
-into both volumes inflates their similarity, while the spine's interior
-became anti-conservative. The finite-sample bound did not change $z$:
-correlation \MFourCorr{} or higher between $z$ with and without it.
+anti-conservative on every organ, at \ExcPhiRange{} the nominal rate for
+$p<10^{-3}$, as the finite-sample argument of Section~\ref{sec:null}
+predicts; empirical p-values were within \ExcLooRange. Pooled over voxels,
+the empirical p-values are calibrated on average but not at every depth.
+They were anti-conservative at the border of brain (\ExcLooBordBrain) and
+spine (\ExcLooBordSpine) and conservative in the spine's interior
+(\ExcLooIntSpine). Stratifying the pooled null by $n_\mathrm{eff}$ brought
+the interior and border of every organ within \ExcStratRange. Without the
+masked window, the border became conservative on liver and brain, because
+averaging tissue from outside the organ into both volumes inflates their
+similarity, while the spine's interior became anti-conservative. The
+finite-sample bound did not change $z$: the correlation between $z$ with
+and without it was \MFourCorr{} or higher.
 
 \subsection{Detection and Extent}
 Table~\ref{tab:detection} averages detection, Dice and the share of volumes
-with a false cluster over the nine lesion configurations;
-Fig.~\ref{fig:detection} shows the dependence on contrast. With a lesion
-present, \Qs{} at 4\,mm reported a false cluster away from it in
-\FcCluAll{} of volumes, whereas BH-formed clusters did so in \FcPubAll{}
-(parametric rule) and \FcBhAll{} (corrected p-values): a strong lesion lowers
-the BH cut-off for every voxel. The coarse-to-fine variant inherits that
-defect in its second stage (false clusters in \TsFcRange{} of volumes) and
-did not improve Dice over \Qs{} at 2.5\,mm. For these lesions, which only
-offset intensity, local SSIM was the weaker statistic: \Qs{} at 4\,mm
-detected \QDetAll{} of them with mean Dice \QDiceAll, the local difference
-$S_\Delta$ \DiffDetAll{} with \DiffDiceAll, and their calibrated combination
-\CombDetAll{} with \CombDiceAll. The combination detected more lesions and
-delineated them better than SSIM alone on every organ (Wilcoxon \CombVsQP{}
-on per-subject detection and Dice), and as many as $S_\Delta$ alone, at a
-cost in Dice only on spine (median \CombDiceCostSpine). On anomaly-free
-volumes, $S_\Delta$ and the combination reported a false cluster in
-\DiffFwerRange{} and \CombFwerRange{} of volumes.
+with a false cluster over the nine lesion configurations, and
+Fig.~\ref{fig:detection} shows how detection depends on contrast. With a
+lesion present, \Qs{} at 4\,mm reported a false cluster away from it in
+\FcCluAll{} of volumes. BH-formed clusters did so in \FcPubAll{}
+(parametric rule) and \FcBhAll{} (corrected p-values), because a strong
+lesion lowers the BH cut-off for every voxel. The coarse-to-fine variant
+inherits this defect in its second stage (false clusters in \TsFcRange{} of
+volumes) and did not improve Dice over \Qs{} at 2.5\,mm. For these lesions,
+which only offset intensity, local SSIM was the weaker statistic. \Qs{} at
+4\,mm detected \QDetAll{} of them with mean Dice \QDiceAll, the local
+difference $S_\Delta$ \DiffDetAll{} with \DiffDiceAll, and their calibrated
+combination \CombDetAll{} with \CombDiceAll. The combination detected more
+lesions than SSIM alone and delineated them better on every organ (Wilcoxon
+\CombVsQP{} on per-subject detection and Dice). It detected as many as
+$S_\Delta$ alone and lost Dice only on spine (median \CombDiceCostSpine). On
+anomaly-free volumes, $S_\Delta$ and the combination reported a false
+cluster in \DiffFwerRange{} and \CombFwerRange{} of volumes.
 
 \begin{table*}[t]
 \caption{Detection over nine lesion configurations ($r\in\{4,6,10\}$\,mm,
@@ -138,7 +137,7 @@ checkerboards of amplitude 0.05, and the combination \StructCombFlat{} and
 of SSIM's sensitivity to 10\,mm failures and up to \StructCombLossSix{} on
 6\,mm ones. The local difference saw lost texture mostly in spine
 (\StructDiffMax{} of 10\,mm regions), where smoothing moves the mean at bone
-edges.
+edges. Supplementary Table~S8 gives Dice and voxel AUC.
 
 \begin{table*}[t]
 \caption{Failures that keep the local mean, 30 subjects per organ: share
@@ -150,76 +149,35 @@ detected (\%) by local SSIM (\Qs), the local intensity difference
 \end{table*}
 
 \subsection{Misalignment and the Displacement Field}\label{sec:res-misalignment}
-Under a 2\,mm elastic warp (supplementary Table~S9), a warp-free null
-reported a region a median \MisWarpfreeRatio{} times the lesion's volume,
-with false clusters away from it in \MisWarpfreeFc{} of volumes. A null
-matched to the warp removed that flood; at $\tau=0$ it detected
-\MisTauZeroDetRange{} of the lesions, and deformation tolerance at
-$\tau=3$\,mm raised detection to \MisTauDetRange, with mean Dice
-\MisTauDice. The field $d^*$ returned by the matching, refined to sub-voxel
-precision, pointed a median \DispAngle$^\circ$ from the applied
-displacement, with \DispWithin{} of voxels within $45^\circ$; in the thin
-spine, whose window is most often truncated, direction was recovered less
-well (\DispAngleSpine$^\circ$, \DispWithinSpine). The tolerance bound on
-only \DispBinds{} of the organ.
+Under a 2\,mm elastic warp, a warp-free null reported a region a median
+\MisWarpfreeRatio{} times the lesion's volume, with false clusters away from
+it in \MisWarpfreeFc{} of volumes (10\,mm lesion, $\Delta=0.20$; both
+contrasts in supplementary Table~S9). A null matched to the warp removed
+these false positives. At $\tau=0$ it detected \MisTauZeroDetRange{} of the
+lesions, and deformation tolerance at $\tau=3$\,mm raised detection to
+\MisTauDetRange, with mean Dice \MisTauDice. The field $d^*$ returned by the
+matching, refined to sub-voxel precision, pointed a median
+\DispAngle$^\circ$ away from the applied displacement, with \DispWithin{} of
+voxels within $45^\circ$. In the thin spine, whose window is most often
+truncated, direction was recovered less well (\DispAngleSpine$^\circ$,
+\DispWithinSpine). The tolerance bound was reached on only \DispBinds{} of
+the organ.
 
 \subsection{Generators}
-Table~\ref{tab:generators} scores held-out reconstruction. Retraining with
-axial slicing, all training volumes and held-out model selection raised the
-liver generator's held-out SSIM from \GenLiverVone{} to \GenLiverAdam{}
-(mean training volume: \GenLiverBase); every retrained model beat retrieval
-of the nearest training volume on every held-out liver. The first spine
-generator did not beat the mean of its training volumes (\GenSpineVone{}
-against \GenSpineVoneBase); retrained on 600 volumes, it reached
-\GenSpineAdam{} (mean training volume: \GenSpineBase). Adam was better on
-liver and RMSprop marginally better on brain.
-
 \begin{table}[t]
 \caption{Held-out reconstruction $G(E(x))$ on all held-out patients: 3D
 SSIM over the body, in-body MAE, PSNR, share of patients on which the model
 beats the nearest training volume, and the train--validation PSNR gap.
-First runs used sagittal slices for the slice critics; all others axial.}
+First runs used sagittal slices for the slice critics, all others axial;
+the mean training volume is that of the first run. Checkpoints were
+selected on 24 of these patients (all 11 for brain), so brain scores are
+optimistic.}
 \label{tab:generators}
 \centering\scriptsize
 \input{tables/generators}
 \end{table}
 
-\subsection{Real Generator Output}\label{sec:res-generators}
-On the liver generator's reconstructions of unseen patients, the
-corruption-model null flagged \PubFlagged{} of the analysed tissue in every
-patient (Table~\ref{tab:qstarg}). \QG's omission and
-commission tests reported a false cluster for \QgFwer{} and \QgFwerRef{} of
-lesion-free patients in this assignment of patients to fit, calibration and
-test, and \QgRepFwerAdam{} and \QgRepFwerRefAdam{} averaged over 20 random
-assignments. The generator kept almost none of an inserted lesion
-(\QgKept{} of its contrast for a 15\,mm lesion), and erasing it moved PSNR by
-\QgDpsnr\,dB. The omission test localized \QgOmit{} of 15\,mm erasures at the
-strongest contrast and \QgOmitThree{} at 96\,HU; the commission test found
-\QgCommit{} of strong 15\,mm additions; smaller and weaker failures were
-within this generator's normal error. The first liver generator, whose
-held-out error is larger, localized the same erasures in only \QgOmitVone{}
-of patients: the failures \QG{} can localize are bounded by the generator's
-normal error. The brain and spine generators kept their false-cluster rates
-near the nominal level (Table~\ref{tab:qstarg}); on spine, omissions were
-rarely localized (\QgOmitSpine) because in the wide bone window hypodense
-lesions placed in soft tissue are clipped at the window floor, within the
-generator's normal in-body error (\GenSpineMae\,HU).
-
-MAISI's autoencoder shows the other end of the range. It reconstructed the
-\MaisiN{} livers at a median PSNR of \QgPsnrMaisiA\,dB on the liver cube,
-against \QgPsnrAdam\,dB for our liver generator. In the reported
-assignment the tests' false-cluster rates were \QgFwerMaisiA{} and
-\QgFwerRefMaisiA; over 20 random assignments they averaged
-\QgRepFwerMaisiA{} and \QgRepFwerRefMaisiA. With a normal error this small,
-the tests localized \QgOmitMaisiA{} of 15\,mm and \QgOmitTenMaisiA{} of
-10\,mm omissions at the strongest contrast (our liver generator: \QgOmit{}
-and \QgOmitTenAdam) and \QgCommitTenMaisiA{} of 10\,mm commissions
-(\QgCommitTenAdam); 6\,mm failures stayed within its normal error
-(\QgOmitSixMaisiA). Generated from the patients' labels instead, MAISI's
-output departs from the scan everywhere (liver error \MaisiGenMae{} against
-\MaisiAeMae\,HU), and no injected failure stood out. Over random
-assignments, every test of every generator averaged \QgRepRange.
-
+% defined early so that LaTeX places it before the references
 \begin{table*}[t]
 \caption{\QG{} on unseen patients: share of lesion-free patients with a
 reported cluster for each test (\%, exact 95\% interval), the share of
@@ -232,3 +190,62 @@ Table~S10.}
 \centering\footnotesize
 \input{tables/qstarg}
 \end{table*}
+
+Table~\ref{tab:generators} scores held-out reconstruction. Retraining with
+axial slicing, all training volumes and held-out model selection raised the
+liver generator's held-out SSIM from \GenLiverVone{} to \GenLiverAdam,
+against \GenLiverBase{} for the mean of its 783 training volumes, and every
+retrained model beat retrieval of the nearest training volume on every
+held-out liver. The first spine generator did not beat the mean of its
+training volumes (\GenSpineVone{} against \GenSpineVoneBase). Retrained on
+600 volumes, it reached \GenSpineAdam, against \GenSpineBase{} for the mean
+of those volumes. Adam was better on liver, and RMSprop marginally better on
+brain.
+
+
+\subsection{Real Generator Output}\label{sec:res-generators}
+On the liver generator's reconstructions of unseen patients, the
+corruption-model null flagged \PubFlagged{} of the analysed tissue in every
+patient (Table~\ref{tab:qstarg}). \QG's omission and commission tests
+reported a false cluster for \QgFwer{} and \QgFwerRef{} of lesion-free
+patients in this assignment of patients to fit, calibration and test, and
+for \QgRepFwerAdam{} and \QgRepFwerRefAdam{} averaged over 20 random
+assignments. The generator kept almost none of an inserted lesion
+(\QgKept{} of its contrast for a 15\,mm lesion), and erasing the lesion
+moved PSNR by only \QgDpsnr\,dB. The omission test localized \QgOmit{} of
+15\,mm erasures at the strongest contrast and \QgOmitThree{} at 96\,HU, and
+the commission test found \QgCommit{} of strong 15\,mm additions. Smaller
+and weaker failures were within this generator's normal error. The first
+liver generator, whose held-out error is larger, localized the same
+erasures in only \QgOmitVone{} of patients: what \QG{} can localize is
+bounded by the generator's normal error. The brain and spine generators kept
+their false-cluster rates near the nominal level (Table~\ref{tab:qstarg}).
+On spine, omissions were rarely localized (\QgOmitSpine), because in the
+wide bone window, hypodense lesions placed in soft tissue are clipped at the
+window floor, within the generator's normal in-body error
+(\GenSpineMae\,HU).
+
+MAISI's autoencoder shows the other end of the range. It reconstructed the
+\MaisiN{} livers at a median PSNR of \QgPsnrMaisiA\,dB on the liver cube,
+against \QgPsnrAdam\,dB for our liver generator. In the reported assignment,
+the tests' false-cluster rates were \QgFwerMaisiA{} and \QgFwerRefMaisiA;
+over 20 random assignments they averaged \QgRepFwerMaisiA{} and
+\QgRepFwerRefMaisiA. With a normal error this small, the tests localized
+\QgOmitMaisiA{} of 15\,mm and \QgOmitTenMaisiA{} of 10\,mm omissions at the
+strongest contrast (our liver generator: \QgOmit{} and \QgOmitTenAdam) and
+\QgCommitTenMaisiA{} of 10\,mm commissions (\QgCommitTenAdam), while 6\,mm
+failures stayed within its normal error (\QgOmitSixMaisiA). Generated from
+the patients' labels instead, MAISI's output departs from the scan
+everywhere (liver error \MaisiGenMae{} against \MaisiAeMae\,HU;
+supplementary Table~S11), and no injected failure stood out. Over random
+assignments, every test of every generator averaged \QgRepRange.
+
+Local SSIM of the smoothed volumes, calibrated in the same way, averaged
+\QgSsimRepRange{} over random assignments. It localized none of the
+failures injected for our liver generator, but more of MAISI's 10\,mm
+omissions and commissions than the intensity tests (\QgSsimOmitTenMaisiA{}
+and \QgSsimCommitTenMaisiA, against \QgOmitTenMaisiA{} and
+\QgCommitTenMaisiA; supplementary Table~S10). No test localized flattening,
+the output replaced by its 6\,mm local mean inside a sphere of radius 10 to
+20\,mm, in more than \QgFlatMax{} of any generator's patients.
+
