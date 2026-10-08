@@ -1,0 +1,83 @@
+\documentclass[journal]{IEEEtran}
+% Extended version of the JBHI manuscript (paper/revision): the same study
+% with every figure and table, and no page limit. IEEE journal template,
+% two columns. Compiles with pdfLaTeX (Overleaf's default) or XeLaTeX.
+\usepackage{iftex}
+\ifXeTeX
+  % Tectonic/XeTeX builds: Times clone; pdfLaTeX (Overleaf, IEEE) uses Times
+  \usepackage{fontspec}
+  \setmainfont{texgyretermes}[Extension=.otf, UprightFont=*-regular,
+    BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{makecell}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[caption=false,font=footnotesize]{subfig}
+\usepackage[hidelinks]{hyperref}
+\usepackage{cite}
+
+% Many figures: allow several floats per page, so that each lands near the
+% text that cites it instead of queueing behind the conclusion.
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\dbltopfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.7}
+\renewcommand{\dblfloatpagefraction}{0.7}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setcounter{totalnumber}{4}
+
+\newtheorem{proposition}{Proposition}
+\newcommand{\Qs}{Q$^{*}$}
+\newcommand{\QG}{Q$^{*}$-G}
+\graphicspath{{figures/}}
+
+% Every number quoted in the text and every results table is generated from
+% the result files by paper/revision/make_tables.py and make_supplementary.py;
+% every figure by paper/full/make_figures.py. Nothing below is typed in by hand.
+\input{numbers}
+
+\begin{document}
+% IEEE reference style: more than six authors print as "first author et al."
+\bstctlcite{IEEEexample:BSTcontrol}
+
+\title{Calibrated, Alignment-Tolerant Voxel-Wise Quality Maps for Localizing Failures in 3D Medical Image Synthesis: Extended Version}
+
+\author{Anjan~Bandyopadhyay, Hridam~Biswas, and Krishna~Pratap~Singh%
+\thanks{This work received no external funding.}%
+\thanks{The authors are with the School of Computer Engineering, Kalinga
+Institute of Industrial Technology, Bhubaneswar 751024, India (e-mail:
+anjan.bandyopadhyayfcs@kiit.ac.in; hridambiswas2005@gmail.com;
+krishna03252004@gmail.com). Corresponding author: Anjan Bandyopadhyay.}%
+\thanks{This extended version contains every figure and table of the study.
+The journal version is limited to 14 pages including supplementary
+material.}}
+
+\markboth{Extended version}%
+{Bandyopadhyay \MakeLowercase{\textit{et al.}}: Calibrated Voxel-Wise Quality Maps for 3D Medical Image Synthesis}
+
+\maketitle
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_method}
+\input{sections/04_setup}
+\input{sections/05_results}
+% every results figure before the discussion
+\clearpage
+\input{sections/06_discussion}
+\input{sections/07_conclusion}
+
+\appendices
+\input{sections/08_appendix}
+
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}
