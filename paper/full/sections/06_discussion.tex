@@ -1,0 +1,72 @@
+\section{Discussion}\label{sec:discussion}
+
+\emph{Calibration has to be measured.} The parametric reference
+distribution, the Benjamini--Hochberg cluster-forming step and a threshold
+learned from six null maps each look principled. Together they reported a
+false cluster in \PubFwerRange{} of anomaly-free volumes, and in single
+subjects far more often. Each component has a well-known finite-sample
+defect that an evaluation on one subject does not reveal. The leave-one-out
+construction costs nothing at inference time beyond the null realizations
+the method needs anyway, and it turns the claim ``statistically
+calibrated'' into a statement with a proof (Proposition~\ref{prop:fwer})
+and a measured rate (\CluFwerRange), as permutation inference did for
+functional neuroimaging~\cite{eklund2016cluster}. Forming clusters at a
+fixed, calibrated level also gives the extent threshold a definite meaning:
+the size a null cluster reaches with probability $\alpha$.
+
+\emph{Which statistic to calibrate.} A uniform intensity offset changes
+SSIM mostly through the structure term at the lesion boundary, because the
+luminance term is relative. The anomaly set therefore outlines a
+homogeneous lesion rather than filling it (Fig.~\ref{fig:example}), and a
+local intensity difference detects and delineates such lesions better
+(Table~\ref{tab:detection}). The converse holds for failures that keep the
+local mean, such as the over-smoothing and checkerboard artefacts typical of
+generators (Table~\ref{tab:structure}). Neither statistic suffices, and
+choosing one after seeing the data would void the error control. The
+calibrated maximum combines them without a multiplicity correction, because
+the leave-one-out maps are combined exactly as the assessed map is. Real
+generator output points the same way. Against our liver generator's large
+error, local SSIM localized nothing, whereas against MAISI's small one it
+found more 10\,mm failures than the intensity tests, so their calibrated
+maximum belongs in \QG{} as well.
+
+\emph{Real synthesis output.} A corruption model is useful for validating a
+detector against exact ground truth, but it is not a model of any
+generator's errors, and on real output it flagged \PubFlaggedRange{} of
+tissue. \QG{} replaces it with the generator's own behaviour on unseen
+patients and keeps a finite-sample, patient-level guarantee. Its power is
+bounded by the generator, since a failure can only be localized if it
+stands out from the generator's normal error. For our liver generator that
+error is \GenLiverMae\,HU in-body. MAISI's autoencoder, whose median PSNR is
+\QgPsnrGapMaisiA\,dB higher, let the same tests localize 10\,mm failures and
+nearly twice as many 15\,mm ones. The reference must also be what the
+output is meant to reproduce: MAISI generating from labels follows the
+patient's anatomy but not the scan, and against the scan no failure stood
+out.
+
+\emph{Negative results.} The finite-sample bound on local SSIM is inert
+under per-voxel standardization (Proposition~\ref{prop:m4}). Raw local SSIM
+against a real scan mostly measures noise agreement: an anatomically perfect
+generator would score \NoiseQrawLiver{} on liver, so generated and real CT
+should both be smoothed before they are compared.
+
+\subsection{Limitations and Future Work}
+The controlled protocol uses one corruption model, spherical lesions and
+two kinds of structural failure, so diffuse failures and errors of shape
+are not covered. The calibrated threshold holds for exchangeable null
+realizations. Misregistration that differs systematically between null and
+assessed volumes is outside it, which is why the null must be matched to
+the corruption (Section~\ref{sec:res-misalignment}). \QG{} needs patients
+the generator never saw, at least $\lceil 1/\alpha\rceil-1$ of them for
+calibration, and with few of them its threshold, though valid, varies
+widely between calibration sets; for brain this required a generator
+trained on half the data. \QG{} did not localize flattened output for any
+generator, so it cannot yet see lost texture on real output. Our generators
+are reimplementations evaluated on TotalSegmentator CT, not comparable with
+the base method's published scores on CT-ORG~\cite{rister2020ctorg} and
+HCP~\cite{vanessen2013hcp} MRI, and MAISI's training data probably include
+TotalSegmentator, so its patients cannot be guaranteed unseen. Natural next
+steps are calibrating threshold-free cluster
+enhancement~\cite{smith2009tfce} in the same framework, extending \QG{} to
+MRI and to generators without a reference scan, and validating $d^*$ as a
+label of displaced versus malformed structure.
