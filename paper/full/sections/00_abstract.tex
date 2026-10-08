@@ -1,0 +1,32 @@
+\begin{abstract}
+\emph{Objective:} Scalar fidelity scores rank generative models of
+three-dimensional medical images but cannot show where a synthetic volume
+fails. Voxel-wise similarity maps can, but carry no error control.
+\emph{Methods:} We present \Qs, a quality map that reports an explicit set
+of anomalous voxels at a guaranteed error rate. Local similarity is computed
+in a window defined in millimetres, restricted to the organ and maximized
+over small displacements. Leave-one-out permutation inference against
+simulated anomaly-free volumes bounds the probability of any false cluster
+in finite samples. The same calibration combines structural
+similarity with a local intensity difference, and \QG{} learns the reference
+distribution from a trained generator's errors on patients it never saw.
+\emph{Results:} On 90 computed tomography organs (30 livers, spines and
+brains), a standard parametric calibration reported false clusters in
+\PubFwerRange{} of anomaly-free volumes at a nominal 5\%; \Qs{} did so in
+\CluFwerRange. The combined map detected \CombDetAll{} of synthetic lesions
+and \StructCombChk{} of strong checkerboard artefacts, which an intensity
+difference alone never detected, and tolerated elastic misalignment. On
+real generator output, a corruption-based null flagged \PubFlaggedRange{} of
+tissue, whereas \QG{} kept patient-level false-cluster rates near the
+nominal level. It localized erased 15\,mm lesions in \QgOmit{} of patients
+with a retrained adversarial network and in \QgOmitMaisiA{} with a public
+diffusion model's autoencoder.
+\emph{Conclusion:} Calibration turns voxel-wise similarity into failure maps
+with a stated error rate.
+\emph{Significance:} Generative models of medical images can be audited
+region by region before their synthetic data are used.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Generative models, medical image synthesis, image quality assessment, anomaly localization, permutation inference, conformal inference, structural similarity, computed tomography.
+\end{IEEEkeywords}
