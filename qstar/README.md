@@ -32,7 +32,7 @@ volumes (1,500 per organ), `τ = 0`; 95% intervals resample subjects:
 
 | rule | liver | spine | brain |
 |---|---|---|---|
-| published (normal-theory p, BH clusters, 6 maps) | 9.8% | 12.7% | 11.6% |
+| parametric rule of the draft (normal-theory p, BH clusters, 6 maps) | 9.8% | 12.7% | 11.6% |
 | **Q\* cluster rule** | **5.1% [3.7, 6.4]** | **4.1% [3.0, 5.2]** | **4.7% [3.6, 5.8]** |
 | voxel max-statistic | 4.5% | 3.8% | 5.2% |
 
