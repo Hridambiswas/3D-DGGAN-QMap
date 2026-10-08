@@ -278,6 +278,7 @@ GEN_STUDIES = [("r2_liver_adam", "Liver, Adam (783 vol.)"), ("v1_liver", "Liver,
                ("maisi_ae", "Liver, MAISI autoencoder"), ("maisi_gen", "Liver, MAISI from labels")]
 QG_METHOD = "D-gen"        # omission test (generator context)
 QG_COMMISSION = "D-ref"    # commission test (reference context)
+QG_SSIM = "Q-dn"           # local SSIM of the smoothed volumes, generator context
 
 
 def generator_studies():
@@ -359,6 +360,10 @@ def numbers(S, noise, G):
         N["PubFlagged"] = f"{pct(np.mean(pubs))}\\%" if pubs else r"\textbf{??}"
     else:
         N["QgFwer"] = N["PubFlagged"] = r"\textbf{??}"
+    # share of tissue the corruption-model null flags, over every generator of Table V
+    flagged = [np.mean([p["null"]["published"]["frac"] for p in r["patients"] if "published" in p["null"]])
+               for _, r in G.values() if any("published" in p["null"] for p in r["patients"])]
+    N["PubFlaggedRange"] = rng(flagged) if flagged else r"\textbf{??}"
     if noise:
         for o in ORGANS:
             N[f"NoiseQraw{TITLE[o]}"] = f"{noise[o]['q_raw_median']:.2f}"
@@ -414,7 +419,11 @@ def more_numbers(N, S, G):
     for key, name in (("loo", "Loo"), ("loo_strat", "Strat")):
         for g, gn in (("interior", "Int"), ("border", "Bord")):
             N[f"Exc{name}{gn}Spine"] = f"{sp[key][g]['p001']['value']:.2f}{x}" if key in sp else q
-    corr = [c["tau0"]["m4"]["corr"]["median"] for c in cal.values()]
+    br = cal.get("brain", {}).get("tau0", {}).get("exceed", {})
+    N["ExcLooBordBrain"] = f"{br['loo']['border']['p001']['value']:.2f}{x}" if "loo" in br else q
+    # interior and border of every organ once the pooled null is stratified by n_eff
+    N["ExcStratRange"] = rng(ex("loo_strat", "interior") + ex("loo_strat", "border"), lambda v: f"{v:.2f}{x}")
+    corr =[c["tau0"]["m4"]["corr"]["median"] for c in cal.values()]
     N["MFourCorr"] = f"{min(corr):.5f}" if corr else q
     det = {o: S[o]["detection"]["overall"] for o in ORGANS if S.get(o, {}).get("detection")}
     mean_over = lambda key, k: [d[key][k]["mean"] for d in det.values() if key in d]
@@ -512,7 +521,7 @@ def more_numbers(N, S, G):
     for tag, name in (("r2_liver_adam", "Adam"), ("v1_liver", "Vone"), ("r2_brain_rmsprop_half", "Brain"),
                       ("r2_spine_adam", "Spine"), ("maisi_ae", "MaisiA"), ("maisi_gen", "MaisiB")):
         keys = ("QgN", "QgFwer", "QgFwerRef", "QgOmit", "QgOmitTen", "QgOmitSix", "QgOmitSixThree",
-                "QgCommit", "QgCommitTen", "QgPsnr")
+                "QgCommit", "QgCommitTen", "QgPsnr", "QgSsimOmit", "QgSsimOmitTen", "QgSsimCommitTen", "QgSsimMax")
         if tag not in G:
             for k in keys:
                 N[f"{k}{name}"] = q
@@ -530,13 +539,29 @@ def more_numbers(N, S, G):
         N[f"QgCommit{name}"] = det("commission_r15_d0.8", QG_COMMISSION)
         N[f"QgCommitTen{name}"] = det("commission_r10_d0.5", QG_COMMISSION)
         N[f"QgPsnr{name}"] = f"{np.median([p['psnr'] for p in pts]):.1f}"
+        # the same failures seen by local SSIM of the smoothed volumes
+        N[f"QgSsimOmit{name}"] = det("omission_r15_d0.5", QG_SSIM)
+        N[f"QgSsimOmitTen{name}"] = det("omission_r10_d0.5", QG_SSIM)
+        N[f"QgSsimCommitTen{name}"] = det("commission_r10_d0.5", QG_SSIM)
+        N[f"QgSsimMax{name}"] = f"{pct(max(np.mean([r[QG_SSIM]['det'] for r in f(k)]) for k in pts[0]['failures']))}\\%"
     N["MaisiN"] = N.get("QgNMaisiA", q)
+    # flattening (the output replaced by its 6 mm local mean in a sphere): the
+    # largest share of patients any test localized it in, over every generator
+    flat = [np.mean([p["failures"][k][m]["det"] for p in r["patients"] if k in p["failures"]])
+            for _, r in G.values() for k in r["patients"][0]["failures"] if k.startswith("flattening")
+            for m in (QG_METHOD, QG_COMMISSION, QG_SSIM)]
+    N["QgFlatMax"] = f"{pct(max(flat))}\\%" if flat else q
+    if "r2_liver_adam" in G and "maisi_ae" in G:
+        med = lambda tag: np.median([p["psnr"] for p in G[tag][1]["patients"]])
+        N["QgPsnrGapMaisiA"] = f"{med('maisi_ae') - med('r2_liver_adam'):.1f}"
+    else:
+        N["QgPsnrGapMaisiA"] = q
     ms = load(os.path.join(ROOT, "qstar", "results", "generator", "maisi_stats.json"))
     for key, name in (("recon_mae", "MaisiAeMae"), ("gen_mae", "MaisiGenMae")):
         v = [r[key] for r in ms["patients"] if key in r] if ms else []
         N[name] = f"{np.median(v):.0f}" if v else q
     # false-cluster rates averaged over many random role assignments
-    means = []
+    means, ssim_means = [], []
     for tag, name in (("r2_liver_adam", "Adam"), ("r2_brain_rmsprop_half", "Brain"), ("r2_spine_adam", "Spine"),
                       ("maisi_ae", "MaisiA"), ("maisi_gen", "MaisiB")):
         r = load(os.path.join(ROOT, "qstar", "results", "generator", f"{tag}_null.json"))
@@ -548,8 +573,11 @@ def more_numbers(N, S, G):
             rate = sum(x[m] for x in r["repeats"]) / n
             N[f"{key}{name}"] = f"{pct(rate, 1)}\\%"
             means.append(rate)
+        if QG_SSIM in r["repeats"][0]:
+            ssim_means.append(sum(x[QG_SSIM] for x in r["repeats"]) / n)
         N[f"QgRepN{name}"] = str(len(r["repeats"]))
     N["QgRepRange"] = (f"{pct(min(means), 1)}--{pct(max(means), 1)}\\%" if means else q)
+    N["QgSsimRepRange"] = (f"{pct(min(ssim_means), 1)}--{pct(max(ssim_means), 1)}\\%" if ssim_means else q)
     for o in ORGANS:
         for k in (f"Pub{TITLE[o]}", f"Clu{TITLE[o]}", f"Surf{TITLE[o]}", f"Neff{TITLE[o]}",
                   f"CluRep{TITLE[o]}", f"PubRep{TITLE[o]}", f"MaxRep{TITLE[o]}"):
