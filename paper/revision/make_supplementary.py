@@ -79,7 +79,7 @@ def supp_constants():
 
 CONFIG_COLS = [("volumes", "vol."), ("slice_axis", "axis"), ("optim", "optim."), ("lr_g", r"$\eta_G$"),
                ("lr_d", r"$\eta_D$"), ("lr_e", r"$\eta_E$"), ("batch", "batch"), ("n_critic", r"$n_\mathrm{crit}$"),
-               ("alpha", r"$\alpha_\mathrm{rec}$"), ("adv_norm", "adv.\\ norm."), ("ema", "EMA"),
+               ("alpha", r"$w_\mathrm{rec}$"), ("adv_norm", "adv.\\ norm."), ("ema", "EMA"),
                ("epochs", "epochs")]
 
 
@@ -170,25 +170,30 @@ def supp_qstarg():
     if not G:
         return
     kinds = list(next(iter(G.values()))[1]["patients"][0]["failures"])
-    # failures that no test localized in at least 10% of some generator's
-    # patients carry little information
+    # omissions and commissions that no test localized in at least 10% of some
+    # generator's patients carry little information; flattening stays, since
+    # that no test localizes it is itself the result
     def localized(kind):
+        if kind.startswith("flattening"):
+            return True
         for _, res in G.values():
             f = [p["failures"][kind] for p in res["patients"] if kind in p["failures"]]
-            if f and max(np.mean([x[m]["det"] for x in f]) for m in (mt.QG_METHOD, mt.QG_COMMISSION, "Q-dn")) >= 0.10:
+            if f and max(np.mean([x[m]["det"] for x in f])
+                         for m in (mt.QG_METHOD, mt.QG_COMMISSION, mt.QG_SSIM)) >= 0.10:
                 return True
         return False
     kinds = [k for k in kinds if localized(k)]
     rows = []
     for kind in kinds:
         k, r, *d = kind.split("_")
-        label = {"omission": "omission", "commission": "commission", "flattening": "flattening"}[k]
-        label += f", {r[1:]}\\,mm" + (f", {d[0][1:]}" if d else "")
+        label = f"{k}, {r[1:]}\\,mm" + (f", {d[0][1:]}" if d else "")
         cells = []
         for tag, (_, res) in G.items():
             f = [p["failures"][kind] for p in res["patients"] if kind in p["failures"]]
             m = mt.QG_COMMISSION if k == "commission" else mt.QG_METHOD
-            cells.append(pct(np.mean([x[m]["det"] for x in f])) if f else "--")
+            # the test the paper reports / local SSIM of the smoothed volumes
+            rate = lambda key: pct(np.mean([x[key]["det"] for x in f]))
+            cells.append(f"{rate(m)}/{rate(mt.QG_SSIM)}" if f else "--")
         rows.append(f"{label} & " + " & ".join(cells) + r" \\")
     names = [lab.replace(", ", r"\\") for lab, _ in G.values()]
     write("supp_qstarg", "\n".join([
