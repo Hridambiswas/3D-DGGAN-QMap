@@ -12,5 +12,5 @@
 | Sec. V-D | c_α = (1 − α) quantile of the maximum cluster size over null realisations | Fig. 6: over 6 leave-one-out maps; 6 maps cannot give a finite-sample 5% threshold |
 | slicing axis | "axial" slabs and slices | the first runs sliced along array axis 0, which is sagittal in RAS |
 
-The revision describes what was run in every case; see
-[`../revision/CHANGES.md`](../revision/CHANGES.md).
+The manuscript describes what was run in every case; the evidence for each
+correction is in [`../../qstar/FINDINGS.md`](../../qstar/FINDINGS.md).
