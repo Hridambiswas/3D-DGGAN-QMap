@@ -1,30 +1,25 @@
-# paper — the manuscript, its review, and the revision
+# paper: tables, numbers and figures from the result files
+
+Nothing in the manuscript's results is typed by hand. Every table and every
+number quoted in the text is generated from the result files by the scripts
+here, so the numbers can be checked against the code and the results.
 
 | folder | contents |
 |---|---|
-| [`manuscript/`](manuscript) | the draft the revision starts from (PDF, 21 pages) |
-| [`notes/`](notes) | what the draft claims, section by section, and where it contradicts itself |
-| [`revision/`](revision) | the revised manuscript for IEEE JBHI: LaTeX (IEEEtran), generated tables and numbers, figures |
-| [`revision/CHANGES.md`](revision/CHANGES.md) | every change from the draft to the revision, with the evidence for it |
+| [`revision/`](revision) | `make_tables.py` (main tables and `numbers.tex`), `make_supplementary.py` (supplementary tables), the generated `tables/*.tex`, and the summary figures |
+| [`full/`](full) | `make_figures.py`, which draws every figure (including the 3D renderings) into `full/figures/` |
+| [`notes/`](notes) | what the original draft claimed, section by section, and where it disagreed with the code |
 
-The review that drove the revision is [`qstar/FINDINGS.md`](../qstar/FINDINGS.md);
-the measurements behind each change are in [`system/decisions/`](../system/decisions).
-
-## Target
-
-IEEE Journal of Biomedical and Health Informatics, which published the base
-method (3D-DGGAN, 2024). The revision addresses what would sink the draft
-there: a calibration claim the method did not meet, single-subject
-evaluation, no demonstration on real synthesis output, and text that
-contradicted the code.
-
-## Building the revision
+## Rebuilding
 
 ```bat
 cd paper\revision
-..\..\.venv\Scripts\python make_tables.py      :: tables/*.tex and numbers.tex from the result files
-tectonic -X compile main.tex                   :: or: pdflatex, bibtex, pdflatex, pdflatex
+..\..\.venv\Scripts\python make_tables.py          :: tables/*.tex and numbers.tex
+..\..\.venv\Scripts\python make_supplementary.py   :: tables/supp_*.tex
+cd ..\..
+.venv\Scripts\python paper\full\make_figures.py      :: every figure
 ```
 
-`make_tables.py` is the only way a number enters the results: every table and
-every number quoted in the text is generated from the result files.
+The review that drove the changes from the draft is
+[`qstar/FINDINGS.md`](../qstar/FINDINGS.md); the measurements behind each
+decision are in [`system/decisions/`](../system/decisions).

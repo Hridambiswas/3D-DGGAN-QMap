@@ -1,6 +1,6 @@
 # 3D-DGGAN-QMap
 
-Statistically calibrated voxel-wise quality maps (**Q\***) for 3D medical image
+Statistically calibrated voxel-wise failure maps (**Q\***) for 3D medical image
 synthesis, with a reimplementation of the 3D-DGGAN generator (Kim et al.,
 IEEE JBHI 2024) trained on TotalSegmentator CT of the liver, spine and brain.
 
@@ -11,18 +11,11 @@ millimetres, deformation-tolerant matching, a Monte-Carlo null with
 leave-one-out empirical p-values, and an order-statistic cluster-extent
 threshold.
 
-**Status:** revised manuscript and supplement for the IEEE Journal of
-Biomedical and Health Informatics in [`paper/revision`](paper/revision)
-(`main.pdf` 10 pages, `supplementary.pdf` 4 pages; what is left before
-submission is in
-[`SUBMISSION_CHECKLIST.md`](paper/revision/SUBMISSION_CHECKLIST.md)). An
-extended version with every figure and table (28 pages, 34 figures including
-3D renderings) is in [`paper/full`](paper/full). Both are packaged as
-Overleaf projects in [`paper/overleaf`](paper/overleaf) by
-`paper/make_overleaf.py`. The draft that started the revision is in
-[`paper/manuscript`](paper/manuscript), the review that drove it in
-[`qstar/FINDINGS.md`](qstar/FINDINGS.md), and every change in
-[`CHANGES.md`](paper/revision/CHANGES.md).
+**Status:** the manuscript is under peer review. This repository holds
+everything behind it: the code, the trained weights, every result file, and
+the scripts in [`paper/`](paper) that generate every table, every number and
+every figure from those result files. The review of the original draft that
+shaped the method is in [`qstar/FINDINGS.md`](qstar/FINDINGS.md).
 
 ## Repository layout
 
@@ -40,7 +33,7 @@ Overleaf projects in [`paper/overleaf`](paper/overleaf) by
 | [`graphs/`](graphs) | every figure, per organ and per study, with the scripts that draw them |
 | [`topsis/`](topsis) | TOPSIS rankings of the published 3D GANs and of our runs (kept separate) |
 | [`literature/`](literature) | related work, notes, and the base paper's reported metrics |
-| [`paper/`](paper) | the draft, its inconsistencies, and the revised IEEE JBHI manuscript (LaTeX) |
+| [`paper/`](paper) | the scripts that generate every table, number and figure of the manuscript from the result files |
 
 ## Q\* in one paragraph
 

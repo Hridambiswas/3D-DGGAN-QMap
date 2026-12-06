@@ -2,7 +2,7 @@
 Tables of the supplementary material, from the same result files as the
 manuscript (make_tables.py); nothing is typed by hand.
 
-    python make_supplementary.py      # then compile supplementary.tex
+    python make_supplementary.py
 
 reads   qstar/study_native.py, qstar/study_generator.py   (constants, by parsing)
         qstar/results/native/summary.json
