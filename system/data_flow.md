@@ -17,8 +17,7 @@ are produced locally and are too large to version.
 | noise ceiling | `qstar/study_noise.py` | native crops | `qstar/results/native/noise.json` |
 | Q\*-G | `qstar/study_generator.py` | cubes, weights, split | `qstar/results/generator/<tag>.json` |
 | figures | `graphs/scripts/*.py` | the result files | `graphs/<topic>/*.png`, `paper/revision/figures/*.pdf` |
-| manuscript | `paper/revision/make_tables.py` | the result files | `paper/revision/tables/*.tex`, `numbers.tex` |
-| build | Tectonic or pdfLaTeX | `paper/revision/main.tex` | `paper/revision/main.pdf` |
+| manuscript tables | `paper/revision/make_tables.py` | the result files | `paper/revision/tables/*.tex`, `numbers.tex` |
 
 ## Formats
 

@@ -338,7 +338,7 @@ def structural_failures():
 
 
 def _q_example():
-    """The computation behind Fig. 2 of the JBHI paper (liver s0011, 10 mm
+    """The computation behind the example-map figure (liver s0011, 10 mm
     lesion, contrast 0.10), cached so the null-map and 3D figures share it."""
     path = os.path.join(CACHE, "q_example.npz")
     if os.path.exists(path):
@@ -764,15 +764,14 @@ def geometry():
 
 
 def shared():
-    """numbers.tex, the generated tables and the bibliography, copied from the
-    JBHI version (paper/revision), which generates them, so both papers quote
-    the same numbers."""
+    """numbers.tex and the generated tables, copied from paper/revision,
+    which generates them, so every figure and table quotes the same numbers."""
     src = os.path.join(ROOT, "paper", "revision")
     os.makedirs(os.path.join(HERE, "tables"), exist_ok=True)
-    for f in ["numbers.tex", "references.bib"] + [os.path.join("tables", os.path.basename(t))
+    for f in ["numbers.tex"] + [os.path.join("tables", os.path.basename(t))
                                                   for t in glob.glob(os.path.join(src, "tables", "*.tex"))]:
         shutil.copy(os.path.join(src, f), os.path.join(HERE, f))
-    print("  copied numbers.tex, references.bib and", len(glob.glob(os.path.join(src, "tables", "*.tex"))), "tables")
+    print("  copied numbers.tex and", len(glob.glob(os.path.join(src, "tables", "*.tex"))), "tables")
 
 
 FIGS = {"shared": shared, "existing": existing_graphs, "organs_3d": organs_3d, "organ_planes": organ_planes,
